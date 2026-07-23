@@ -1,0 +1,15 @@
+{
+  "name": "كشف الحقيقة — Unveiled Truth",
+  "short_name": "Unveiled Truth",
+  "description": "لعبة تحقيق سينمائية — كشف الجاني، واجه المشتبه بهم، واحل القضية",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#111310",
+  "theme_color": "#111310",
+  "orientation": "portrait",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

@@ -1,0 +1,4147 @@
+{
+  "_schema_version": "1.2.0",
+  "_schema_notes": "Unveiled Truth – Mystery Investigation Game. All IDs are stable string keys. Connections are bidirectional but stored on both sides for O(1) lookup. Fallback fields prevent UI crashes on missing assets.",
+  "game_meta": {
+    "name": "كشف الحقيقة",
+    "name_en": "Unveiled Truth",
+    "version": "1.0.0",
+    "supported_locales": [
+      "ar",
+      "en"
+    ],
+    "default_locale": "ar"
+  },
+  "cases": [
+    {
+      "id": "case_001",
+      "meta": {
+        "title": "الشيفرة المسروقة",
+        "title_en": "The Stolen Code",
+        "subtitle": "مختبر تقني. سرقة في الظلام. وعالِم مُخدَّر.",
+        "description": "في ليلة ما قبل الإطلاق الكبير لشركة TechNova، تم سرقة الكود المصدري لنموذجها الثوري للذكاء الاصطناعي. وُجد المطور الرئيسي مُخدَّراً على أرضية غرفة الخوادم. ثلاثة مشتبه بهم. لا وقت للأخطاء.",
+        "background_story": "شركة TechNova Labs ناشئة على وشك إطلاق نموذج ذكاء اصطناعي يُحدث ثورة في السوق. لكن قبل 6 ساعات من المؤتمر الصحفي، اختفى الكود بالكامل. المطور الرئيسي \"أليكس بيترز\" وُجد فاقداً للوعي في غرفة الخوادم B في الطابق السفلي.",
+        "difficulty": "medium",
+        "difficulty_score": 2,
+        "estimated_time_minutes": 25,
+        "max_score": 1000,
+        "penalty_wrong_accusation_pts": 150,
+        "theme_tags": [
+          "tech",
+          "corporate",
+          "espionage",
+          "sedative"
+        ],
+        "thumbnail_asset": "assets/cases/case_001/thumbnail.webp",
+        "thumbnail_fallback": "assets/fallback/case_thumbnail_default.webp",
+        "is_locked": false,
+        "unlock_requires_case_id": null,
+        "sort_order": 1
+      },
+      "player_state_defaults": {
+        "score": 1000,
+        "accusations_remaining": 3,
+        "timer_seconds_elapsed": 0,
+        "collected_evidence_ids": [
+          "ev_001",
+          "ev_002",
+          "ev_006",
+          "ev_007",
+          "ev_009"
+        ],
+        "board_placed_evidence_ids": [],
+        "connected_pairs": [],
+        "revealed_evidence_ids": [],
+        "interrogated_suspects": {
+          "sus_001": {
+            "current_stress": 0,
+            "visited_nodes": [],
+            "unlocked_question_ids": []
+          },
+          "sus_002": {
+            "current_stress": 15,
+            "visited_nodes": [],
+            "unlocked_question_ids": []
+          },
+          "sus_003": {
+            "current_stress": 5,
+            "visited_nodes": [],
+            "unlocked_question_ids": []
+          }
+        },
+        "detective_notes": [],
+        "is_completed": false,
+        "completion_rating_stars": null
+      },
+      "accusation_options": {
+        "suspects": [
+          {
+            "id": "sus_001",
+            "display_name": "سوفيا ريس",
+            "avatar_asset": "assets/cases/case_001/suspects/sus_001_avatar.webp",
+            "avatar_fallback": "assets/fallback/suspect_female.webp"
+          },
+          {
+            "id": "sus_002",
+            "display_name": "ماركوس ويب",
+            "avatar_asset": "assets/cases/case_001/suspects/sus_002_avatar.webp",
+            "avatar_fallback": "assets/fallback/suspect_male.webp",
+            "failure_narrative": "ماركوس كان غاضباً بشان الترقية ويبحث عن عمل آخر، لكنه لم يزر غرفة الخوادم ليلة الحادثة ولديه حجة غياب مؤكدة في البار."
+          },
+          {
+            "id": "sus_003",
+            "display_name": "لينا كراوفورد",
+            "avatar_asset": "assets/cases/case_001/suspects/sus_003_avatar.webp",
+            "avatar_fallback": "assets/fallback/suspect_female_2.webp",
+            "failure_narrative": "لينا هي المطورة الرئيسية للكود وكانت صديقة مقربة لأليكس. قدمت مساعدة لسوفيا بحسن نية دون أن تدري بنيتها الإجرامية."
+          }
+        ],
+        "motives": [
+          {
+            "id": "mot_001",
+            "text": "انتقام شخصي",
+            "is_correct": false,
+            "failure_narrative": "لا يوجد دافع انتقامي شخصي في القضية، بل كانت العملية تدور حول التجسس الصناعي مقابل المال."
+          },
+          {
+            "id": "mot_002",
+            "text": "تجسس تجاري لصالح شركة منافسة (Axiom Corp)",
+            "is_correct": true
+          },
+          {
+            "id": "mot_003",
+            "text": "طمع مالي شخصي غير مرتبط بشركة",
+            "is_correct": false,
+            "failure_narrative": "المبلغ المالي الذي تسلمته سوفيا كان دفعة من شركة Axiom Corp المنافسة عبر شركة وهمية وليس طمعاً فردياً مجرداً."
+          },
+          {
+            "id": "mot_004",
+            "text": "الترقي الوظيفي في TechNova",
+            "is_correct": false,
+            "failure_narrative": "سوفيا كانت مستشارة خارجية مؤقتة وليست موظفة دائمة تسعى للترقي داخل الشركة."
+          }
+        ],
+        "methods": [
+          {
+            "id": "meth_001",
+            "text": "اعتداء جسدي مباشر بالمواجهة",
+            "is_correct": false,
+            "failure_narrative": "التقرير الطبي كشف عدم وجود أي آثار لاعتداء جسدي أو صراع على جثة أليكس."
+          },
+          {
+            "id": "meth_002",
+            "text": "تخدير القهوة وسرقة/نسخ الكود عبر USB",
+            "is_correct": true
+          },
+          {
+            "id": "meth_003",
+            "text": "اختراق رقمي عن بُعد دون دخول المكان",
+            "is_correct": false,
+            "failure_narrative": "الجريمة استدعت التسلل الحضوري لغرفة الخوادم واستخدام USB بيومترية بدليل وجود الكوب والآثار المادية."
+          },
+          {
+            "id": "meth_004",
+            "text": "تسميم بطيء عبر الأيام",
+            "is_correct": false,
+            "failure_narrative": "المادة المستخدمة Midazolam هي مهدئ سريع المفعول أُعطي للضحية في نفس الليلة مباشرة."
+          }
+        ],
+        "locations": [
+          {
+            "id": "loc_001",
+            "text": "مكتب المدير التنفيذي",
+            "is_correct": false,
+            "failure_narrative": "مكان الجريمة لم يكن مكتب المدير بل المكان الذي يُحفظ فيه الكود المصدري."
+          },
+          {
+            "id": "loc_002",
+            "text": "غرفة الخوادم B – الطابق السفلي",
+            "is_correct": true
+          },
+          {
+            "id": "loc_003",
+            "text": "قاعة الاجتماعات الرئيسية",
+            "is_correct": false,
+            "failure_narrative": "لم تقع الجريمة في قاعة الاجتماعات بل في المكان المحصن تقنياً."
+          },
+          {
+            "id": "loc_004",
+            "text": "موقف السيارات الخارجي",
+            "is_correct": false,
+            "failure_narrative": "موقف السيارات كان مجرد مكان مرور للمشتبه بهم وليس مسرح الجريمة."
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "id": "ev_001",
+          "type": "video",
+          "title": "لقطات كاميرا المراقبة",
+          "title_en": "Security Camera Footage",
+          "short_desc": "شخص بمعطف داكن يدخل غرفة الخوادم الساعة 11:47 مساءً",
+          "full_desc": "تُظهر اللقطة شخصاً يرتدي معطفاً داكناً يدخل غرفة الخوادم B في الساعة 11:47 مساءً. الصورة ضبابية لكن يمكن ملاحظة تفاصيل في المشية وشكل الجسم والملابس.",
+          "asset": "assets/cases/case_001/evidence/ev_001.webp",
+          "asset_fallback": "assets/fallback/evidence_video.webp",
+          "is_initially_available": true,
+          "is_locked": false,
+          "unlock_condition": null,
+          "found_at_location": "مركز الأمن – شاشات المراقبة",
+          "story_timestamp": "2024-01-15T23:47:00",
+          "board_pin_color": "#ef4444",
+          "tags": [
+            "visual",
+            "timeline",
+            "identity_clue"
+          ],
+          "connections": [
+            {
+              "id": "conn_ev001_ev002",
+              "connects_to_id": "ev_002",
+              "is_bidirectional": true,
+              "reveal_type": "new_evidence",
+              "reveal_payload": {
+                "new_evidence_id": "ev_010",
+                "ui_message": "🔍 تطابق! أحمر الشفاه على الكوب يتطابق مع ما يظهر على المعطف في اللقطة. تم تحسين الصورة رقمياً.",
+                "score_bonus": 50,
+                "sfx_key": "reveal_medium"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ev_002",
+          "type": "physical_object",
+          "title": "كوب قهوة بأثر أحمر شفاه",
+          "title_en": "Coffee Mug – Lipstick Trace",
+          "short_desc": "وُجد بجانب الضحية. يحمل أثر أحمر شفاه ومادة مجهولة.",
+          "full_desc": "كوب قهوة زجاجي وُجد بجانب أليكس على أرض غرفة الخوادم. يحمل أثر أحمر شفاه. التحليل الكيميائي يُثبت وجود تركيز عالٍ من Midazolam (مُهدِّئ طبي قوي) في بقايا القهوة.",
+          "asset": "assets/cases/case_001/evidence/ev_002.webp",
+          "asset_fallback": "assets/fallback/evidence_object.webp",
+          "is_initially_available": true,
+          "is_locked": false,
+          "unlock_condition": null,
+          "found_at_location": "غرفة الخوادم B – بجانب الضحية",
+          "story_timestamp": "2024-01-15T23:50:00",
+          "board_pin_color": "#f59e0b",
+          "tags": [
+            "physical",
+            "method_proof",
+            "key_evidence"
+          ],
+          "connections": [
+            {
+              "id": "conn_ev002_ev001",
+              "connects_to_id": "ev_001",
+              "is_bidirectional": true,
+              "reveal_type": "new_evidence",
+              "reveal_payload": {
+                "new_evidence_id": "ev_010",
+                "ui_message": "🔍 تطابق! أحمر الشفاه على الكوب يتطابق مع ما يظهر على المعطف في اللقطة.",
+                "score_bonus": 50,
+                "sfx_key": "reveal_medium"
+              }
+            },
+            {
+              "id": "conn_ev002_ev007",
+              "connects_to_id": "ev_007",
+              "is_bidirectional": true,
+              "reveal_type": "dialogue_unlock",
+              "reveal_payload": {
+                "suspect_id": "sus_001",
+                "unlocked_question_id": "q_sofia_005",
+                "ui_message": "🔍 الكوب + التقرير الجنائي: مادة Midazolam في الكوب نفسها موجودة في دم الضحية. القهوة هي وسيلة التخدير!",
+                "score_bonus": 75,
+                "sfx_key": "reveal_high"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ev_003",
+          "type": "digital_device",
+          "title": "USB مشفَّرة من سلة المهملات",
+          "title_en": "Encrypted USB Drive – From Trash",
+          "short_desc": "قرص USB وُجد مرمياً في سلة المهملات. مُشفَّر ببروتوكول غير قياسي.",
+          "full_desc": "قرص USB سعة 256GB وُجد مطروحاً في سلة مهملات الطابق السفلي. التشفير المستخدم بروتوكول غير قياسي. الفحص الجنائي يُثبت أن ملفات ضخمة (أكثر من 80GB) نُسخت عليه مؤخراً ثم حُذف أثرها جزئياً.",
+          "asset": "assets/cases/case_001/evidence/ev_003.webp",
+          "asset_fallback": "assets/fallback/evidence_usb.webp",
+          "is_initially_available": false,
+          "is_locked": true,
+          "unlock_condition": {
+            "type": "scene_hotspot",
+            "hotspot_id": "hs_003",
+            "description": "افحص سلة المهملات في الطابق السفلي"
+          },
+          "found_at_location": "سلة مهملات – الطابق السفلي",
+          "story_timestamp": null,
+          "board_pin_color": "#a855f7",
+          "tags": [
+            "digital",
+            "key_evidence",
+            "company_link"
+          ],
+          "connections": [
+            {
+              "id": "conn_ev003_ev005",
+              "connects_to_id": "ev_005",
+              "is_bidirectional": true,
+              "reveal_type": "new_evidence",
+              "reveal_payload": {
+                "new_evidence_id": "ev_011",
+                "ui_message": "💥 دليل حاسم! بروتوكول تشفير الـUSB هو نظام AxiomShield v3.2 المملوك حصرياً لشركة Axiom Corp. لا يمكن الحصول عليه خارجها.",
+                "score_bonus": 100,
+                "sfx_key": "reveal_critical"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ev_004",
+          "type": "document",
+          "title": "رسائل ماركوس مع مكتب التوظيف",
+          "title_en": "Marcus's Job-Hunt Email Thread",
+          "short_desc": "رسائل تُثبت أن ماركوس كان يبحث عن وظيفة خارج الشركة منذ أسبوعين.",
+          "full_desc": "سلسلة بريد إلكتروني بين ماركوس ويب ومكتب توظيف HireElite. التاريخ قبل أسبوعين من الحادثة. يُظهر استياءه من رفض ترقيته لكنه لا يذكر أي نية إجرامية. يمكن استخدام هذا لاستجوابه.",
+          "asset": "assets/cases/case_001/evidence/ev_004.webp",
+          "asset_fallback": "assets/fallback/evidence_document.webp",
+          "is_initially_available": false,
+          "is_locked": true,
+          "unlock_condition": {
+            "type": "scene_hotspot",
+            "hotspot_id": "hs_marcus_pc",
+            "description": "ابحث في كمبيوتر ماركوس بالطابق الأول"
+          },
+          "found_at_location": "كمبيوتر ماركوس – الطابق الأول",
+          "story_timestamp": "2024-01-01T09:00:00",
+          "board_pin_color": "#6b7280",
+          "tags": [
+            "document",
+            "suspect_link_marcus",
+            "red_herring"
+          ],
+          "connections": [
+            {
+              "id": "conn_ev004_ev008",
+              "connects_to_id": "ev_008",
+              "is_bidirectional": true,
+              "reveal_type": "suspect_stress_delta",
+              "reveal_payload": {
+                "suspect_id": "sus_002",
+                "stress_delta": 10,
+                "ui_message": "📊 رسائل ماركوس + التحويل البنكي: التوقيتات متقاربة. لكن هل هو من استلم الأموال؟",
+                "score_bonus": 25,
+                "sfx_key": "reveal_low"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ev_005",
+          "type": "physical_object",
+          "title": "بطاقة زيارة Axiom Corp",
+          "title_en": "Axiom Corp Visitor Badge – Under Sofia's Desk",
+          "short_desc": "بطاقة وصول لشركة Axiom Corp باسم S. Reyes. وُجدت تحت مكتب سوفيا.",
+          "full_desc": "بطاقة وصول بيومترية لشركة Axiom Corp المنافسة باسم 'S. Reyes'. مؤرخة قبل 3 أشهر لكن التحقق الإلكتروني يُثبت أنها ظلت نشطة حتى ليلة الحادثة. طُمس تاريخ الانتهاء بشكل متعمد.",
+          "asset": "assets/cases/case_001/evidence/ev_005.webp",
+          "asset_fallback": "assets/fallback/evidence_badge.webp",
+          "is_initially_available": false,
+          "is_locked": true,
+          "unlock_condition": {
+            "type": "scene_hotspot",
+            "hotspot_id": "hs_005",
+            "description": "فتش تحت مكتب سوفيا"
+          },
+          "found_at_location": "مكتب سوفيا المؤقت – تحت درج المكتب",
+          "story_timestamp": null,
+          "board_pin_color": "#ef4444",
+          "tags": [
+            "physical",
+            "identity_proof",
+            "key_evidence",
+            "company_link"
+          ],
+          "connections": [
+            {
+              "id": "conn_ev005_ev003",
+              "connects_to_id": "ev_003",
+              "is_bidirectional": true,
+              "reveal_type": "new_evidence",
+              "reveal_payload": {
+                "new_evidence_id": "ev_011",
+                "ui_message": "💥 دليل حاسم! تشفير الـUSB حصري لـ Axiom Corp. الـUSB أُعِدَّ داخل Axiom وأُعطي لسوفيا!",
+                "score_bonus": 100,
+                "sfx_key": "reveal_critical"
+              }
+            },
+            {
+              "id": "conn_ev005_ev008",
+              "connects_to_id": "ev_008",
+              "is_bidirectional": true,
+              "reveal_type": "new_evidence",
+              "reveal_payload": {
+                "new_evidence_id": "ev_012",
+                "ui_message": "💥 الرابط الأخير! حساب ReyzConsult البنكي مرتبط بـ Axiom Corp. سوفيا عميلة مأجورة!",
+                "score_bonus": 125,
+                "sfx_key": "reveal_critical"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ev_006",
+          "type": "document",
+          "title": "الرسالة على هاتف الضحية",
+          "title_en": "Threatening Message on Victim's Phone",
+          "short_desc": "آخر رسالة على هاتف أليكس: 'أعرف أنك اكتشفتَ شيئاً. تعال وحدك الساعة 11.'",
+          "full_desc": "آخر رسالة واردة على هاتف أليكس بيترز. وصلت من رقم SIM مدفوعة مسبقاً الساعة 10:30 مساءً. تطلب منه الحضور وحيداً لغرفة الخوادم B. يبدو أن الضحية ذهب طوعياً ظناً أن الأمر آمن.",
+          "asset": "assets/cases/case_001/evidence/ev_006.webp",
+          "asset_fallback": "assets/fallback/evidence_phone.webp",
+          "is_initially_available": true,
+          "is_locked": false,
+          "unlock_condition": null,
+          "found_at_location": "هاتف الضحية أليكس بيترز",
+          "story_timestamp": "2024-01-15T22:30:00",
+          "board_pin_color": "#f59e0b",
+          "tags": [
+            "digital",
+            "premeditation",
+            "timeline"
+          ],
+          "connections": [
+            {
+              "id": "conn_ev006_ev007",
+              "connects_to_id": "ev_007",
+              "is_bidirectional": true,
+              "reveal_type": "dialogue_unlock",
+              "reveal_payload": {
+                "suspect_id": "sus_001",
+                "unlocked_question_id": "q_sofia_004",
+                "ui_message": "🔍 الرسالة + التقرير الجنائي: الضحية استُدرج إلى المكان بعد أن أعدَّ القاتل المُخدِّر مسبقاً. جريمة مُخططة!",
+                "score_bonus": 75,
+                "sfx_key": "reveal_high"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ev_007",
+          "type": "document",
+          "title": "التقرير الجنائي – مادة Midazolam",
+          "title_en": "Forensic Report – Sedative Compound Confirmed",
+          "short_desc": "تقرير المختبر يؤكد وجود مادة Midazolam في دم الضحية بتركيز عالٍ.",
+          "full_desc": "تقرير المختبر الجنائي رقم FR-2024-0047. يُثبت وجود Midazolam (مُهدِّئ طبي يستلزم وصفة) في دم أليكس بتركيز يُسبب فقدان الوعي لمدة 4–6 ساعات. لا آثار لاعتداء جسدي. الجريمة كانت صامتة وسريعة.",
+          "asset": "assets/cases/case_001/evidence/ev_007.webp",
+          "asset_fallback": "assets/fallback/evidence_report.webp",
+          "is_initially_available": true,
+          "is_locked": false,
+          "unlock_condition": null,
+          "found_at_location": "المستشفى – تقرير الطوارئ",
+          "story_timestamp": "2024-01-16T02:00:00",
+          "board_pin_color": "#3b82f6",
+          "tags": [
+            "medical",
+            "method_proof",
+            "key_evidence"
+          ],
+          "connections": [
+            {
+              "id": "conn_ev007_ev002",
+              "connects_to_id": "ev_002",
+              "is_bidirectional": true,
+              "reveal_type": "dialogue_unlock",
+              "reveal_payload": {
+                "suspect_id": "sus_001",
+                "unlocked_question_id": "q_sofia_005",
+                "ui_message": "🔍 الكوب + التقرير: نفس المادة. القهوة هي وسيلة التخدير بالتأكيد!",
+                "score_bonus": 75,
+                "sfx_key": "reveal_high"
+              }
+            },
+            {
+              "id": "conn_ev007_ev006",
+              "connects_to_id": "ev_006",
+              "is_bidirectional": true,
+              "reveal_type": "dialogue_unlock",
+              "reveal_payload": {
+                "suspect_id": "sus_001",
+                "unlocked_question_id": "q_sofia_004",
+                "ui_message": "🔍 الرسالة + التقرير: الجريمة كانت مُدبَّرة بالكامل مسبقاً.",
+                "score_bonus": 75,
+                "sfx_key": "reveal_high"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ev_008",
+          "type": "document",
+          "title": "سجل تحويل بنكي مشبوه",
+          "title_en": "Suspicious Offshore Bank Transfer",
+          "short_desc": "$50,000 حُوِّلت لحساب مجهول في جزر كايمان قبل 48 ساعة من الحادثة.",
+          "full_desc": "سجل من البنك يُظهر تحويلاً إلكترونياً بقيمة $50,000 USD إلى حساب في جزر كايمان باسم شركة 'ReyzConsult LLC'. التاريخ: قبل 48 ساعة من الحادثة بالضبط. تتبع الشركة يُشير إلى كيان وهمي غير نشط.",
+          "asset": "assets/cases/case_001/evidence/ev_008.webp",
+          "asset_fallback": "assets/fallback/evidence_document.webp",
+          "is_initially_available": false,
+          "is_locked": true,
+          "unlock_condition": {
+            "type": "interrogation_stress_gate",
+            "suspect_id": "sus_002",
+            "required_stress_min": 40,
+            "description": "ضغط ماركوس حتى يكشف عن المعاملة المالية التي لاحظها"
+          },
+          "found_at_location": "سجلات البنك – طلب قانوني",
+          "story_timestamp": "2024-01-13T14:00:00",
+          "board_pin_color": "#22c55e",
+          "tags": [
+            "financial",
+            "key_evidence",
+            "company_link"
+          ],
+          "connections": [
+            {
+              "id": "conn_ev008_ev005",
+              "connects_to_id": "ev_005",
+              "is_bidirectional": true,
+              "reveal_type": "new_evidence",
+              "reveal_payload": {
+                "new_evidence_id": "ev_012",
+                "ui_message": "💥 الرابط الأخير! ReyzConsult = Reyes. الحساب البنكي مرتبط بـ Axiom Corp. سوفيا عميلة مأجورة!",
+                "score_bonus": 125,
+                "sfx_key": "reveal_critical"
+              }
+            },
+            {
+              "id": "conn_ev008_ev004",
+              "connects_to_id": "ev_004",
+              "is_bidirectional": true,
+              "reveal_type": "suspect_stress_delta",
+              "reveal_payload": {
+                "suspect_id": "sus_002",
+                "stress_delta": 10,
+                "ui_message": "📊 توقيت رسائل ماركوس والتحويل البنكي متقاربان. لكن هل هو فعلاً المستفيد؟",
+                "score_bonus": 25,
+                "sfx_key": "reveal_low"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ev_009",
+          "type": "document",
+          "title": "تقرير تحليل البصمات",
+          "title_en": "Fingerprint Analysis Report",
+          "short_desc": "بصمات جزئية على مقبض باب غرفة الخوادم. 3 تطابقات جزئية.",
+          "full_desc": "تقرير البصمات FP-2024-0019. بصمات جزئية على مقبض الباب تتطابق مع: ماركوس ويب (له صلاحية دخول رسمية)، لينا كراوفورد (مطورة أولى)، وبصمة ثالثة مجهولة غير مسجلة في قاعدة بيانات الشركة.",
+          "asset": "assets/cases/case_001/evidence/ev_009.webp",
+          "asset_fallback": "assets/fallback/evidence_report.webp",
+          "is_initially_available": true,
+          "is_locked": false,
+          "unlock_condition": null,
+          "found_at_location": "غرفة الخوادم B – مقبض الباب",
+          "story_timestamp": "2024-01-16T01:00:00",
+          "board_pin_color": "#6b7280",
+          "tags": [
+            "forensic",
+            "supporting_evidence",
+            "suspects_link"
+          ],
+          "connections": []
+        },
+        {
+          "id": "ev_010",
+          "type": "video",
+          "title": "لقطة الكاميرا المُحسَّنة – هوية مؤكدة",
+          "title_en": "Enhanced Footage – Identity Confirmed",
+          "short_desc": "دليل مُكتسَب: اللقطة المُحسَّنة تُظهر معطف سوفيا بوضوح.",
+          "full_desc": "بعد تحسين الصورة رقمياً، تتضح تفاصيل المعطف الداكن وشكل الجسم والمشية. تتطابق 100% مع سوفيا ريس التي تُرى بنفس الملابس في تسجيل كاميرا مكتب الاستقبال من صباح اليوم نفسه.",
+          "asset": "assets/cases/case_001/evidence/ev_010.webp",
+          "asset_fallback": "assets/fallback/evidence_video.webp",
+          "is_initially_available": false,
+          "is_locked": true,
+          "unlock_condition": {
+            "type": "board_connection",
+            "required_pair": [
+              "ev_001",
+              "ev_002"
+            ],
+            "description": "اربط لقطات الكاميرا بكوب القهوة على لوحة الأدلة"
+          },
+          "found_at_location": "مُكتسَب من ربط الأدلة",
+          "story_timestamp": null,
+          "board_pin_color": "#ef4444",
+          "tags": [
+            "visual",
+            "culprit_identity",
+            "decisive_evidence"
+          ],
+          "connections": []
+        },
+        {
+          "id": "ev_011",
+          "type": "document",
+          "title": "تقرير الخبير – بصمة Axiom في التشفير",
+          "title_en": "Expert Report – Axiom Encryption Signature",
+          "short_desc": "دليل مُكتسَب: التشفير على الـUSB ملكية حصرية لـ Axiom Corp.",
+          "full_desc": "تقرير الدكتور كيم يُثبت أن بروتوكول تشفير الـUSB هو نظام AxiomShield v3.2 المملوك حصرياً لـ Axiom Corp. لا يمكن الحصول عليه تجارياً. هذا يُثبت مباشرةً أن الـUSB أُعِدَّ داخل Axiom.",
+          "asset": "assets/cases/case_001/evidence/ev_011.webp",
+          "asset_fallback": "assets/fallback/evidence_report.webp",
+          "is_initially_available": false,
+          "is_locked": true,
+          "unlock_condition": {
+            "type": "board_connection",
+            "required_pair": [
+              "ev_003",
+              "ev_005"
+            ],
+            "description": "اربط الـUSB ببطاقة Axiom على لوحة الأدلة"
+          },
+          "found_at_location": "مُكتسَب من ربط الأدلة",
+          "story_timestamp": null,
+          "board_pin_color": "#a855f7",
+          "tags": [
+            "digital",
+            "decisive_evidence",
+            "company_link"
+          ],
+          "connections": []
+        },
+        {
+          "id": "ev_012",
+          "type": "document",
+          "title": "وثيقة الشركة الوهمية ReyzConsult",
+          "title_en": "Shell Company – ReyzConsult LLC",
+          "short_desc": "دليل مُكتسَب: الحساب البنكي مرتبط بشركة وهمية تابعة لـ Axiom Corp.",
+          "full_desc": "وثيقة تجارية رسمية تُثبت أن شركة ReyzConsult LLC المسجلة في جزر كايمان هي شركة وهمية تابعة لـ Axiom Corp. الاسم اختصار واضح لـ Reyes. سوفيا كانت تتلقى دفعات منتظمة من خلال هذا الحساب مقابل عمليات التجسس.",
+          "asset": "assets/cases/case_001/evidence/ev_012.webp",
+          "asset_fallback": "assets/fallback/evidence_document.webp",
+          "is_initially_available": false,
+          "is_locked": true,
+          "unlock_condition": {
+            "type": "board_connection",
+            "required_pair": [
+              "ev_005",
+              "ev_008"
+            ],
+            "description": "اربط بطاقة Axiom بسجل التحويل البنكي"
+          },
+          "found_at_location": "مُكتسَب من ربط الأدلة",
+          "story_timestamp": null,
+          "board_pin_color": "#22c55e",
+          "tags": [
+            "financial",
+            "decisive_evidence",
+            "identity_proof"
+          ],
+          "connections": []
+        }
+      ],
+      "suspects": [
+        {
+          "id": "sus_001",
+          "name": "سوفيا ريس",
+          "name_en": "Sofia Reyes",
+          "role": "مستشارة تقنية خارجية",
+          "bio": "انضمت قبل أسبوعين. متأنقة، واثقة، ومحترفة بشكل لافت. تعرف دائماً ماذا تقول.",
+          "is_guilty": true,
+          "avatar_asset": "assets/cases/case_001/suspects/sus_001_avatar.webp",
+          "avatar_fallback": "assets/fallback/suspect_female.webp",
+          "chat_bg_asset": "assets/cases/case_001/suspects/sus_001_chat_bg.webp",
+          "stress_meter": {
+            "initial_value": 0,
+            "current_value": 0,
+            "max_value": 100,
+            "confession_threshold": 85,
+            "breakdown_threshold": 95,
+            "decay_rate_per_idle_second": 0.05,
+            "ui_color_low": "#22c55e",
+            "ui_color_mid": "#f59e0b",
+            "ui_color_high": "#ef4444"
+          },
+          "dialogue_tree": {
+            "initial_node_id": "s1_greeting",
+            "fallback_node_id": "s1_no_comment",
+            "nodes": {
+              "s1_greeting": {
+                "speaker": "suspect",
+                "text": "محقق، أنا هنا لأتعاون بالكامل. هذا الوضع مُؤسِف جداً. أليكس زميل رائع.",
+                "emotion": "calm",
+                "options": [
+                  {
+                    "id": "q_sofia_001",
+                    "label": "📍 أين كنتِ ليلة الحادثة (11 مساءً – 12 منتصف الليل)؟",
+                    "stress_delta": 10,
+                    "requires_evidence_ids": [],
+                    "requires_connection_pairs": [],
+                    "is_locked": false,
+                    "next_node_id": "s1_alibi",
+                    "reveals": null
+                  },
+                  {
+                    "id": "q_sofia_002",
+                    "label": "🔍 ما طبيعة عملك مع TechNova بالتحديد؟",
+                    "stress_delta": 5,
+                    "requires_evidence_ids": [],
+                    "requires_connection_pairs": [],
+                    "is_locked": false,
+                    "next_node_id": "s1_work_role",
+                    "reveals": null
+                  }
+                ]
+              },
+              "s1_alibi": {
+                "speaker": "suspect",
+                "text": "كنت في غرفتي بالفندق. فاتورة خدمة الغرفة تُثبت ذلك من الساعة 11:30. يمكنك التحقق بنفسك.",
+                "emotion": "composed",
+                "options": [
+                  {
+                    "id": "q_sofia_003",
+                    "label": "🏢 هل لديكِ أي علاقة بشركة Axiom Corp؟",
+                    "stress_delta": 20,
+                    "requires_evidence_ids": [],
+                    "requires_connection_pairs": [],
+                    "is_locked": false,
+                    "next_node_id": "s1_axiom_denial",
+                    "reveals": null
+                  },
+                  {
+                    "id": "q_sofia_004",
+                    "label": "🔴 [يتطلب: ربط الرسالة + التقرير الجنائي] الضحية استُدرج للمكان وأُخدِّر بدم بارد.",
+                    "stress_delta": 30,
+                    "requires_evidence_ids": [
+                      "ev_006",
+                      "ev_007"
+                    ],
+                    "requires_connection_pairs": [
+                      [
+                        "ev_006",
+                        "ev_007"
+                      ]
+                    ],
+                    "is_locked": true,
+                    "next_node_id": "s1_pressure_1",
+                    "reveals": null
+                  }
+                ]
+              },
+              "s1_work_role": {
+                "speaker": "suspect",
+                "text": "أُقيِّم البنية التحتية التقنية. وصولي محدود لأنظمة بعينها فقط. لا أتدخل في الكود.",
+                "emotion": "professional",
+                "options": [
+                  {
+                    "id": "q_sofia_003",
+                    "label": "🏢 هل لديكِ أي علاقة بشركة Axiom Corp؟",
+                    "stress_delta": 20,
+                    "requires_evidence_ids": [],
+                    "requires_connection_pairs": [],
+                    "is_locked": false,
+                    "next_node_id": "s1_axiom_denial",
+                    "reveals": null
+                  }
+                ]
+              },
+              "s1_axiom_denial": {
+                "speaker": "suspect",
+                "text": "Axiom Corp؟ بالطبع لا. أنا مستشارة مستقلة، عملي لحسابي الخاص فقط.",
+                "emotion": "firm",
+                "options": [
+                  {
+                    "id": "q_sofia_005",
+                    "label": "☕ [يتطلب: ربط الكوب + التقرير] الكوب الذي وُجد بجانب الضحية يحمل بصمة شفتيكِ ومادة Midazolam.",
+                    "stress_delta": 35,
+                    "requires_evidence_ids": [
+                      "ev_002",
+                      "ev_007"
+                    ],
+                    "requires_connection_pairs": [
+                      [
+                        "ev_002",
+                        "ev_007"
+                      ]
+                    ],
+                    "is_locked": true,
+                    "next_node_id": "s1_pressure_2",
+                    "reveals": null
+                  },
+                  {
+                    "id": "q_sofia_006",
+                    "label": "🪪 [يتطلب: ev_005] وجدنا بطاقة Axiom Corp تحت مكتبكِ باسمك.",
+                    "stress_delta": 40,
+                    "requires_evidence_ids": [
+                      "ev_005"
+                    ],
+                    "requires_connection_pairs": [],
+                    "is_locked": true,
+                    "next_node_id": "s1_badge_confrontation",
+                    "reveals": null
+                  }
+                ]
+              },
+              "s1_pressure_1": {
+                "speaker": "suspect",
+                "text": "هذا... تزامن غريب. لكنني لم أكن هناك. الفاتورة تُثبت ذلك.",
+                "emotion": "nervous",
+                "options": [
+                  {
+                    "id": "q_sofia_006",
+                    "label": "🪪 [يتطلب: ev_005] وجدنا بطاقة Axiom Corp تحت مكتبكِ.",
+                    "stress_delta": 40,
+                    "requires_evidence_ids": [
+                      "ev_005"
+                    ],
+                    "requires_connection_pairs": [],
+                    "is_locked": true,
+                    "next_node_id": "s1_badge_confrontation",
+                    "reveals": null
+                  }
+                ]
+              },
+              "s1_pressure_2": {
+                "speaker": "suspect",
+                "text": "أنا... لا أعرف كيف وصل ذلك الكوب هناك. ربما شاركنا في اجتماع مبكر...",
+                "emotion": "panicking",
+                "options": [
+                  {
+                    "id": "q_sofia_007",
+                    "label": "💥 [يتطلب: ev_011] الـUSB يحمل بروتوكول تشفير Axiom الحصري وحسابك البنكي استلم $50K.",
+                    "stress_delta": 50,
+                    "requires_evidence_ids": [
+                      "ev_011"
+                    ],
+                    "requires_connection_pairs": [],
+                    "is_locked": true,
+                    "next_node_id": "s1_near_confession",
+                    "reveals": null
+                  }
+                ]
+              },
+              "s1_badge_confrontation": {
+                "speaker": "suspect",
+                "text": "تلك البطاقة كانت لمهمة عمل قديمة! لا علاقة لها بما حدث على الإطلاق!",
+                "emotion": "defensive",
+                "options": [
+                  {
+                    "id": "q_sofia_007b",
+                    "label": "💻 [يتطلب: ev_011] خبير التشفير يُثبت أن الـUSB يحمل بروتوكول Axiom الحصري.",
+                    "stress_delta": 45,
+                    "requires_evidence_ids": [
+                      "ev_011"
+                    ],
+                    "requires_connection_pairs": [],
+                    "is_locked": true,
+                    "next_node_id": "s1_near_confession",
+                    "reveals": null
+                  }
+                ]
+              },
+              "s1_near_confession": {
+                "speaker": "suspect",
+                "text": "أنا... لا أستطيع... هذا كثير جداً...",
+                "emotion": "breaking_down",
+                "options": [
+                  {
+                    "id": "q_sofia_final",
+                    "label": "⚖️ اعترفي الآن. كل الأدلة تُثبت أنك خدَّرتِ أليكس وسرقتِ الكود لصالح Axiom.",
+                    "stress_delta": 20,
+                    "requires_evidence_ids": [],
+                    "requires_connection_pairs": [],
+                    "is_locked": false,
+                    "next_node_id": "s1_confession",
+                    "reveals": null
+                  }
+                ]
+              },
+              "s1_confession": {
+                "speaker": "suspect",
+                "text": "حسناً... نعم! أنا عملت لـ Axiom. أرسلوني منذ شهر تحت غطاء المستشارة. كانت المهمة الحصول على الكود قبل الإطلاق. اكتشف أليكس دخولي غير المصرح به ليلتها، فاضطررت... خدَّرت القهوة. أنا آسفة...",
+                "emotion": "confession",
+                "is_confession_node": true,
+                "options": []
+              },
+              "s1_no_comment": {
+                "speaker": "suspect",
+                "text": "ليس لديَّ ما أضيفه الآن.",
+                "emotion": "closed",
+                "options": []
+              }
+            }
+          },
+          "confession": {
+            "required_stress_min": 85,
+            "required_node_id": "s1_near_confession",
+            "is_triggered_by_node": "s1_confession"
+          }
+        },
+        {
+          "id": "sus_002",
+          "name": "ماركوس ويب",
+          "name_en": "Marcus Webb",
+          "role": "مدير تقنية المعلومات",
+          "bio": "في الشركة 4 سنوات. رُفض طلب ترقيته الشهر الماضي. منزعج ومتوتر بشكل واضح منذ الحادثة.",
+          "is_guilty": false,
+          "avatar_asset": "assets/cases/case_001/suspects/sus_002_avatar.webp",
+          "avatar_fallback": "assets/fallback/suspect_male.webp",
+          "chat_bg_asset": "assets/cases/case_001/suspects/sus_002_chat_bg.webp",
+          "stress_meter": {
+            "initial_value": 15,
+            "current_value": 15,
+            "max_value": 100,
+            "confession_threshold": 70,
+            "breakdown_threshold": 85,
+            "decay_rate_per_idle_second": 0.08,
+            "ui_color_low": "#22c55e",
+            "ui_color_mid": "#f59e0b",
+            "ui_color_high": "#ef4444"
+          },
+          "dialogue_tree": {
+            "initial_node_id": "s2_greeting",
+            "fallback_node_id": "s2_no_comment",
+            "nodes": {
+              "s2_greeting": {
+                "speaker": "suspect",
+                "text": "أنا غاضب من الشركة، نعم. لكنني لم أفعل شيئاً. رُفضت ترقيتي ظلماً لكن هذا لا يعني أنني مجرم.",
+                "emotion": "anxious",
+                "options": [
+                  {
+                    "id": "q_marcus_001",
+                    "label": "📧 [يتطلب: ev_004] لماذا كنتَ تبحث عن وظيفة في شركة أخرى؟",
+                    "stress_delta": 15,
+                    "requires_evidence_ids": [
+                      "ev_004"
+                    ],
+                    "requires_connection_pairs": [],
+                    "is_locked": true,
+                    "next_node_id": "s2_job_hunting",
+                    "reveals": null
+                  },
+                  {
+                    "id": "q_marcus_002",
+                    "label": "📍 أين كنتَ ليلة الحادثة؟",
+                    "stress_delta": 10,
+                    "requires_evidence_ids": [],
+                    "requires_connection_pairs": [],
+                    "is_locked": false,
+                    "next_node_id": "s2_alibi",
+                    "reveals": null
+                  }
+                ]
+              },
+              "s2_alibi": {
+                "speaker": "suspect",
+                "text": "كنت في بار 'The Anchor' حتى منتصف الليل تقريباً. لديَّ شهود. بعدها ذهبت للمنزل مباشرةً.",
+                "emotion": "defensive",
+                "options": [
+                  {
+                    "id": "q_marcus_003",
+                    "label": "👁️ هل لاحظتَ أي شيء مريب قبل الحادثة؟",
+                    "stress_delta": 20,
+                    "requires_evidence_ids": [],
+                    "requires_connection_pairs": [],
+                    "is_locked": false,
+                    "next_node_id": "s2_saw_sofia",
+                    "reveals": {
+                      "type": "unlock_evidence_hint",
+                      "hint_evidence_id": "ev_008",
+                      "ui_message": "ماركوس يُلمح إلى معاملة مالية مريبة لاحظها على الشبكة الداخلية!"
+                    }
+                  }
+                ]
+              },
+              "s2_job_hunting": {
+                "speaker": "suspect",
+                "text": "بعد رفض ترقيتي بدأت أفكر في مستقبلي. هذا حقي! لكنني لم أسرق شيئاً ولم أؤذِ أحداً.",
+                "emotion": "frustrated",
+                "options": [
+                  {
+                    "id": "q_marcus_003",
+                    "label": "👁️ هل لاحظتَ أي شيء مريب قبل الحادثة؟",
+                    "stress_delta": 20,
+                    "requires_evidence_ids": [],
+                    "requires_connection_pairs": [],
+                    "is_locked": false,
+                    "next_node_id": "s2_saw_sofia",
+                    "reveals": {
+                      "type": "unlock_evidence_hint",
+                      "hint_evidence_id": "ev_008",
+                      "ui_message": "ماركوس يُلمح إلى معاملات مالية مريبة لاحظها على الشبكة!"
+                    }
+                  }
+                ]
+              },
+              "s2_saw_sofia": {
+                "speaker": "suspect",
+                "text": "في الحقيقة... رأيت سوفيا تخرج من مبنى الشركة الساعة 12 تقريباً وأنا كنت في موقف السيارات. كانت تحمل حقيبة كبيرة وكانت مستعجلة جداً. ظننت الأمر عادياً وقتها.",
+                "emotion": "revealing",
+                "is_key_witness_node": true,
+                "options": [],
+                "auto_unlocks_evidence_id": "ev_008"
+              },
+              "s2_no_comment": {
+                "speaker": "suspect",
+                "text": "لا أريد الحديث أكثر من هذا.",
+                "emotion": "closed",
+                "options": []
+              }
+            }
+          },
+          "confession": {
+            "required_stress_min": 70,
+            "required_node_id": "s2_saw_sofia",
+            "is_triggered_by_node": "s2_saw_sofia"
+          }
+        },
+        {
+          "id": "sus_003",
+          "name": "لينا كراوفورد",
+          "name_en": "Lena Crawford",
+          "role": "المطورة الأولى",
+          "bio": "صاحبة الكود الأصلي. خلافات مع الإدارة حول حقوق الملكية الفكرية. لكن أليكس صديقها المقرب.",
+          "is_guilty": false,
+          "avatar_asset": "assets/cases/case_001/suspects/sus_003_avatar.webp",
+          "avatar_fallback": "assets/fallback/suspect_female_2.webp",
+          "chat_bg_asset": "assets/cases/case_001/suspects/sus_003_chat_bg.webp",
+          "stress_meter": {
+            "initial_value": 5,
+            "current_value": 5,
+            "max_value": 100,
+            "confession_threshold": 80,
+            "breakdown_threshold": 92,
+            "decay_rate_per_idle_second": 0.03,
+            "ui_color_low": "#22c55e",
+            "ui_color_mid": "#f59e0b",
+            "ui_color_high": "#ef4444"
+          },
+          "dialogue_tree": {
+            "initial_node_id": "s3_greeting",
+            "fallback_node_id": "s3_no_comment",
+            "nodes": {
+              "s3_greeting": {
+                "speaker": "suspect",
+                "text": "أليكس أفضل شخص عملت معه في حياتي. من يفعل هذا؟ أخبرني، كيف أساعد؟",
+                "emotion": "worried",
+                "options": [
+                  {
+                    "id": "q_lena_001",
+                    "label": "📍 أين كنتِ ليلة الحادثة؟",
+                    "stress_delta": 5,
+                    "requires_evidence_ids": [],
+                    "requires_connection_pairs": [],
+                    "is_locked": false,
+                    "next_node_id": "s3_alibi",
+                    "reveals": null
+                  },
+                  {
+                    "id": "q_lena_002",
+                    "label": "🔑 هل أعطيتِ سوفيا صلاحية دخول لغرفة الخوادم؟",
+                    "stress_delta": 15,
+                    "requires_evidence_ids": [],
+                    "requires_connection_pairs": [],
+                    "is_locked": false,
+                    "next_node_id": "s3_sofia_access",
+                    "reveals": null
+                  }
+                ]
+              },
+              "s3_alibi": {
+                "speaker": "suspect",
+                "text": "كنت في شقتي أكمل العمل. كاميرا الأمن في مبنى الشقق وسجلات الإنترنت تُثبت أنني لم أغادر.",
+                "emotion": "calm",
+                "options": [
+                  {
+                    "id": "q_lena_002",
+                    "label": "🔑 هل أعطيتِ سوفيا صلاحية دخول لغرفة الخوادم؟",
+                    "stress_delta": 15,
+                    "requires_evidence_ids": [],
+                    "requires_connection_pairs": [],
+                    "is_locked": false,
+                    "next_node_id": "s3_sofia_access",
+                    "reveals": null
+                  }
+                ]
+              },
+              "s3_sofia_access": {
+                "speaker": "suspect",
+                "text": "نعم... أعطيتها وصولاً مؤقتاً لمراجعة ملفات التوثيق فقط. وثقت بها. الله، هل ما حدث كان بسببي؟",
+                "emotion": "guilt",
+                "is_key_witness_node": true,
+                "options": [],
+                "reveals": {
+                  "type": "dialogue_unlock_in_other_suspect",
+                  "suspect_id": "sus_001",
+                  "unlocked_question_id": "q_sofia_003",
+                  "ui_message": "لينا كشفت أن سوفيا حصلت على وصول داخلي بطريقة شرعية تماماً!"
+                }
+              },
+              "s3_no_comment": {
+                "speaker": "suspect",
+                "text": "هذا كل ما يمكنني قوله.",
+                "emotion": "closed",
+                "options": []
+              }
+            }
+          },
+          "confession": {
+            "required_stress_min": 80,
+            "required_node_id": "s3_sofia_access",
+            "is_triggered_by_node": "s3_sofia_access"
+          }
+        }
+      ],
+      "crime_scene": {
+        "id": "scene_001",
+        "name": "مقر TechNova Labs",
+        "rooms": [
+          {
+            "id": "room_server",
+            "name": "غرفة الخوادم B",
+            "bg_asset": "assets/cases/case_001/scenes/room_server_bg.webp",
+            "bg_fallback": "assets/fallback/scene_server_room.webp",
+            "hotspots": [
+              {
+                "id": "hs_001",
+                "label": "الكوب على الأرض",
+                "x_percent": 35,
+                "y_percent": 72,
+                "reveals_evidence_id": "ev_002",
+                "tooltip": "اضغط لفحص الكوب",
+                "is_examined": false,
+                "is_locked": false,
+                "unlock_condition": null
+              },
+              {
+                "id": "hs_002",
+                "label": "مقبض باب الخوادم",
+                "x_percent": 87,
+                "y_percent": 48,
+                "reveals_evidence_id": "ev_009",
+                "tooltip": "خذ بصمات الأصابع",
+                "is_examined": false,
+                "is_locked": false,
+                "unlock_condition": null
+              },
+              {
+                "id": "hs_003",
+                "label": "سلة المهملات",
+                "x_percent": 10,
+                "y_percent": 82,
+                "reveals_evidence_id": "ev_003",
+                "tooltip": "فتش سلة المهملات",
+                "is_examined": false,
+                "is_locked": false,
+                "unlock_condition": null
+              }
+            ]
+          },
+          {
+            "id": "room_sofia_office",
+            "name": "مكتب سوفيا المؤقت",
+            "bg_asset": "assets/cases/case_001/scenes/room_office_bg.webp",
+            "bg_fallback": "assets/fallback/scene_office.webp",
+            "hotspots": [
+              {
+                "id": "hs_005",
+                "label": "تحت درج المكتب",
+                "x_percent": 18,
+                "y_percent": 88,
+                "reveals_evidence_id": "ev_005",
+                "tooltip": "فتش تحت الدرج",
+                "is_examined": false,
+                "is_locked": false,
+                "unlock_condition": null
+              }
+            ]
+          },
+          {
+            "id": "room_marcus_office",
+            "name": "مكتب ماركوس",
+            "bg_asset": "assets/cases/case_001/scenes/room_marcus_bg.webp",
+            "bg_fallback": "assets/fallback/scene_office.webp",
+            "hotspots": [
+              {
+                "id": "hs_marcus_pc",
+                "label": "كمبيوتر ماركوس",
+                "x_percent": 50,
+                "y_percent": 42,
+                "reveals_evidence_id": "ev_004",
+                "tooltip": "افحص البريد الإلكتروني",
+                "is_examined": false,
+                "is_locked": false,
+                "unlock_condition": null
+              }
+            ]
+          }
+        ]
+      },
+      "solution": {
+        "culprit_id": "sus_001",
+        "motive_id": "mot_002",
+        "method_id": "meth_002",
+        "location_id": "loc_002",
+        "full_explanation": "سوفيا ريس عميلة لـ Axiom Corp المنافسة. جُنِّدت خصيصاً وتسللت لـ TechNova تحت غطاء مستشارة. حصلت على وصول داخلي شرعي من لينا بحسن نية. ليلة الحادثة اكتشف أليكس دخولي غير المصرح به للبيانات الحساسة. أرسلت إليه رسالة من SIM مجهولة تستدعيه لغرفة الخوادم منفرداً. أعدَّت قهوة مُخدَّرة بـ Midazolam. بعد إغمائه نسخت الكود الكامل على USB مُشفَّر بتقنية Axiom الحصرية وغادرت الشركة قبل منتصف الليل. مبلغ $50,000 أُودع في حساب ReyzConsult الوهمي قبل يومين كدفعة مقدمة على العملية.",
+        "rating_criteria": [
+          {
+            "id": "perfect",
+            "condition": {
+              "all_correct": true,
+              "min_score": 800
+            },
+            "label": "محقق من الدرجة الأولى!",
+            "message": "حللت القضية بدقة استثنائية مع الحفاظ على أعلى النقاط.",
+            "stars": 3
+          },
+          {
+            "id": "good",
+            "condition": {
+              "all_correct": true,
+              "min_score": 500
+            },
+            "label": "قضية مُغلَقة",
+            "message": "وصلت للحل الصحيح. بقليل من التركيز كنت ستُوفر وقتاً أقصر.",
+            "stars": 2
+          },
+          {
+            "id": "solved",
+            "condition": {
+              "all_correct": true,
+              "min_score": 0
+            },
+            "label": "العدالة تحققت",
+            "message": "وصلت للحل في النهاية! التحقيق أحياناً يأخذ وقته.",
+            "stars": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "case_002",
+      "meta": {
+        "title": "الغرفة المغلقة",
+        "title_en": "The Locked Room",
+        "subtitle": "متحف عريق، جريمة في قاعة محكمة الإغلاق، وأمين متحف مخدوع.",
+        "description": "في متحف \"التراث\" الشهير، عُثر على الدكتور رشيد الجابري، أمين المتحف المخضرم، مقتولاً داخل قاعة العرض الرئيسية. الباب كان مغلقاً من الداخل بمزلاج حديدي، ولم يُعثر على أي أثر للدخول أو الخروج. اللوحة الأكثر قيمة في المتحف، \"الملهمة\" لرينوار، ما زالت معلقة على الحائط، لكن الأدلة تشير إلى عبث حديث بها. ثلاثة مشتبه بهم، كل منهم يخفي سراً.",
+        "background_story": "متحف \"التراث\" هو صرح ثقافي عريق يضم مجموعة نادرة من اللوحات الكلاسيكية. الدكتور رشيد الجابري يدير المتحف منذ 25 عاماً، وكان معروفاً بتشدده في الحفاظ على التراث. قبل أسبوع من الحادثة، اكتشف الدكتور رشيد أن لوحة \"الملهمة\"، وهي تحفة رينوار، قد استُبدلت بنسخة مزيّفة، وبدأ تحقيقاً داخلياً. في ليلة 22 يناير، عُثر عليه مقتولاً داخل القاعة الرئيسية، وكان الباب مغلقاً من الداخل، مما جعل القضية تبدو وكأنها انتحار أو حادث، لكن الأدلة كشفت أنها جريمة قتل مدبرة عبر خدعة الخيط والمزلاج.",
+        "difficulty": "hard",
+        "difficulty_score": 3,
+        "estimated_time_minutes": 35,
+        "max_score": 1200,
+        "penalty_wrong_accusation_pts": 200,
+        "theme_tags": [
+          "museum",
+          "art",
+          "locked_room",
+          "forgery",
+          "murder"
+        ],
+        "thumbnail_asset": "assets/cases/case_002/thumbnail.webp",
+        "thumbnail_fallback": "assets/fallback/case_thumbnail_default.webp",
+        "is_locked": false,
+        "unlock_requires_case_id": null,
+        "sort_order": 2
+      },
+      "player_state_defaults": {
+        "score": 1200,
+        "accusations_remaining": 3,
+        "timer_seconds_elapsed": 0,
+        "collected_evidence_ids": [
+          "ev_101",
+          "ev_104"
+        ],
+        "board_placed_evidence_ids": [],
+        "connected_pairs": [],
+        "revealed_evidence_ids": [],
+        "interrogated_suspects": {
+          "sus_101": {
+            "current_stress": 0,
+            "visited_nodes": [],
+            "unlocked_question_ids": []
+          },
+          "sus_102": {
+            "current_stress": 10,
+            "visited_nodes": [],
+            "unlocked_question_ids": []
+          },
+          "sus_103": {
+            "current_stress": 0,
+            "visited_nodes": [],
+            "unlocked_question_ids": []
+          }
+        },
+        "detective_notes": [],
+        "is_completed": false,
+        "completion_rating_stars": null
+      },
+      "accusation_options": {
+        "suspects": [
+          {
+            "id": "sus_101",
+            "display_name": "سارة الخطيب",
+            "avatar_asset": "assets/cases/case_002/suspects/sus_101_avatar.webp",
+            "avatar_fallback": "assets/fallback/suspect_female.webp"
+          },
+          {
+            "id": "sus_102",
+            "display_name": "كريم منصور",
+            "avatar_asset": "assets/cases/case_002/suspects/sus_102_avatar.webp",
+            "avatar_fallback": "assets/fallback/suspect_male.webp",
+            "failure_narrative": "كريم هو من كشف التزوير وأبلغ الدكتور رشيد مسبقاً، وكان غادر المتحف الساعة 11:50 مساءً قبل وقوع الجريمة بدقائق دون الاقتراب من المزلاج."
+          },
+          {
+            "id": "sus_103",
+            "display_name": "فادي نور",
+            "avatar_asset": "assets/cases/case_002/suspects/sus_103_avatar.webp",
+            "avatar_fallback": "assets/fallback/suspect_male_2.webp",
+            "failure_narrative": "فادي هو حارس الأمن الليلي الذي لاحظ خيط النايلون وشاهد حركة سارة المريبة عند الباب. لا يملك أي مصلحة في تزوير اللوحات."
+          }
+        ],
+        "motives": [
+          {
+            "id": "mot_101",
+            "text": "الانتقام بسبب التهديد بالفصل الوظيفي فقط",
+            "is_correct": false,
+            "failure_narrative": "الدافع لم يكن مجرد خلاف وظيفي عادي، بل الخوف من افتضاح أمر تزوير وسرقة اللوحة النادرة وتقديمها للمحاكمة."
+          },
+          {
+            "id": "mot_102",
+            "text": "الرغبة في سرقة اللوحة الأصلية في نفس ليلة الجريمة",
+            "is_correct": false,
+            "failure_narrative": "اللوحة الأصلية كانت مقتطعة ومخبأة في المخزن منذ أكثر من أسبوعين، والجريمة تم ارتكابها لمنع كشف الجاني."
+          },
+          {
+            "id": "mot_103",
+            "text": "منع الضحية من كشف سرقة وتزوير اللوحة الأثرية وتقديمها للقضاء",
+            "is_correct": true
+          },
+          {
+            "id": "mot_104",
+            "text": "خلاف شخصي قديم بين العائلتين",
+            "is_correct": false,
+            "failure_narrative": "لا يوجد أي تاريخ لخلافات عائلية بين الضحية والمشتبه بهم."
+          }
+        ],
+        "methods": [
+          {
+            "id": "meth_101",
+            "text": "باغتيال الضحية بطعنة خلفية غادرة أثناء انشغاله بفحص اللوحة المزيفة ثم إغلاق الباب بالمزلاج من الخارج بواسطة خيط النايلون",
+            "is_correct": true
+          },
+          {
+            "id": "meth_102",
+            "text": "تسميم المشروب بالمنوم ثم إغلاق الباب تلقائياً",
+            "is_correct": false,
+            "failure_narrative": "التقرير الطبي الشرعي أكد تماماً خلو دم الضحية من أي مواد مخدرة أو سموم، ولم تكن الجريمة بالتسميم."
+          },
+          {
+            "id": "meth_103",
+            "text": "خنق الضحية باستخدام خيط نايلون دقيق",
+            "is_correct": false,
+            "failure_narrative": "خيط النايلون استُخدم كآلية حيلة ميكانيكية لإغلاق المزلاج من الخارج، وليس كأداة لخنق الضحية."
+          },
+          {
+            "id": "meth_104",
+            "text": "إطلاق رصاصة من مسدس كاتم للصوت من فتحة الباب",
+            "is_correct": false,
+            "failure_narrative": "سبب الوفاة المباشر كان طعنة نافذة بسكين في الظهر وليس طلقاً نارياً."
+          }
+        ],
+        "locations": [
+          {
+            "id": "loc_101",
+            "text": "قاعة العرض الرئيسية – متحف التراث",
+            "is_correct": true
+          },
+          {
+            "id": "loc_102",
+            "text": "مخزن المتحف الخلفي",
+            "is_correct": false,
+            "failure_narrative": "المخزن كان مكان تخزين اللوحة الأصلية المخبأة، ولكن الجريمة وقعت في قاعة العرض."
+          },
+          {
+            "id": "loc_103",
+            "text": "غرفة حراسة الأمن",
+            "is_correct": false,
+            "failure_narrative": "غرفة الحراسة تحتوي السجلات والكاميرات ولم تكن مسرح الجريمة."
+          },
+          {
+            "id": "loc_104",
+            "text": "مكتب الدكتور رشيد في الطابق العلوي",
+            "is_correct": false,
+            "failure_narrative": "مكتب الدكتور رشيد يحوي البريد والملفات وليس مكان العثور على الجثة."
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "id": "ev_101",
+          "type": "document",
+          "title": "تقرير الطب الشرعي",
+          "title_en": "Forensic Report",
+          "short_desc": "الوفاة بسبب طعنة نافذة في الظهر أثناء الانحناء. خلو الدم تماماً من المخدرات والسموم.",
+          "full_desc": "تقرير الطب الشرعي رقم FR-2024-0122. يُثبت أن سبب الوفاة هو طعنة واحدة نافذة من الخلف في المنطقة الظهرية اخترقت الرئة اليسرى مباشرة أثناء انحناء الضحية للأمام. وقت الوفاة يُقدر بين 11:55 مساءً و12:15 صباحاً. التحليل السموم الكيميائي أكد خلو الدم تماماً (100%) من أي عقاقير أو مخدرات أو كحول. السلاح المستخدم هو سكين عريض لم يُعثر عليه في مسرح الجريمة.",
+          "asset": "assets/cases/case_002/evidence/ev_101.webp",
+          "asset_fallback": "assets/fallback/evidence_report.webp",
+          "is_initially_available": true,
+          "is_locked": false,
+          "unlock_condition": null,
+          "found_at_location": "المشرحة – تقرير الطبيب الشرعي",
+          "story_timestamp": "2024-01-23T08:00:00",
+          "board_pin_color": "#3b82f6",
+          "tags": [
+            "medical",
+            "timeline",
+            "key_evidence"
+          ],
+          "connections": [
+            {
+              "id": "conn_ev101_ev102",
+              "connects_to_id": "ev_102",
+              "is_bidirectional": true,
+              "reveal_type": "new_evidence",
+              "reveal_payload": {
+                "new_evidence_id": "ev_110",
+                "ui_message": "🔍 تزامن التوقيت: كاميرات المراقبة تُظهر خروج سارة بعد الوفاة بدقائق، وتوقيت الطعنة يتطابق مع تواجدها بالقاعة.",
+                "score_bonus": 50,
+                "sfx_key": "reveal_medium"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ev_102",
+          "type": "video",
+          "title": "تسجيلات كاميرات المراقبة",
+          "title_en": "Security Camera Footage",
+          "short_desc": "لقطات تظهر سارة وكريم يدخلان ويخرجان من المتحف في أوقات متقاربة.",
+          "full_desc": "تسجيلات كاميرات الأمن من مدخل المتحف الرئيسي وممرات الطابق الأرضي. تظهر سارة الخطيب تدخل الساعة 11:45 مساءً وتخرج الساعة 12:10 صباحاً. كما يظهر كريم منصور يدخل الساعة 11:30 مساءً ويخرج الساعة 11:50 مساءً. لا تظهر أي لقطات لأي شخص آخر خلال تلك الفترة.",
+          "asset": "assets/cases/case_002/evidence/ev_102.webp",
+          "asset_fallback": "assets/fallback/evidence_video.webp",
+          "is_initially_available": false,
+          "is_locked": true,
+          "unlock_condition": {
+            "type": "scene_hotspot",
+            "hotspot_id": "hs_102",
+            "description": "افحص خادم الكاميرات في غرفة الأمن"
+          },
+          "found_at_location": "غرفة حراسة الأمن – خادم الكاميرات",
+          "story_timestamp": "2024-01-22T23:30:00",
+          "board_pin_color": "#ef4444",
+          "tags": [
+            "visual",
+            "timeline",
+            "identity_clue"
+          ],
+          "connections": [
+            {
+              "id": "conn_ev102_ev101",
+              "connects_to_id": "ev_101",
+              "is_bidirectional": true,
+              "reveal_type": "new_evidence",
+              "reveal_payload": {
+                "new_evidence_id": "ev_110",
+                "ui_message": "🔍 التوقيتات متطابقة: سارة كانت في المكان وقت الوفاة، وكريم غادر قبلها بـ 20 دقيقة.",
+                "score_bonus": 50,
+                "sfx_key": "reveal_medium"
+              }
+            },
+            {
+              "id": "conn_ev102_ev103",
+              "connects_to_id": "ev_103",
+              "is_bidirectional": true,
+              "reveal_type": "new_evidence",
+              "reveal_payload": {
+                "new_evidence_id": "ev_110",
+                "ui_message": "🔍 كاميرات المراقبة لم تلتقط دخول أي شخص آخر، والمزلاج أُغلق من الخارج بمهارة!",
+                "score_bonus": 75,
+                "sfx_key": "reveal_high"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ev_103",
+          "type": "physical_object",
+          "title": "خيط نايلون وآلية المزلاج",
+          "title_en": "Nylon Thread & Latch Mechanism",
+          "short_desc": "خيط نايلون دقيق عُثر عليه متشابكاً في مزلاج الباب الحديدي.",
+          "full_desc": "خيط نايلون شديد التحمل بطول 35 سم، عُثر عليه متشابكاً في آلية المزلاج الحديدي للباب الرئيسي. التحليل الفني يُثبت إمكانية ربط الخيط بالمزلاج وتمريره من الفتحة السفلى للباب ثم سحبه من الخارج لإغلاق المزلاج بعد مغادرة القاتل. هذا يحل لغز الغرفة المغلقة بالكامل.",
+          "asset": "assets/cases/case_002/evidence/ev_103.webp",
+          "asset_fallback": "assets/fallback/evidence_object.webp",
+          "is_initially_available": false,
+          "is_locked": true,
+          "unlock_condition": {
+            "type": "scene_hotspot",
+            "hotspot_id": "hs_103",
+            "description": "افحص مزلاج الباب في قاعة العرض"
+          },
+          "found_at_location": "قاعة العرض الرئيسية – مزلاج الباب",
+          "story_timestamp": null,
+          "board_pin_color": "#f59e0b",
+          "tags": [
+            "physical",
+            "method_proof",
+            "key_evidence"
+          ],
+          "connections": [
+            {
+              "id": "conn_ev103_ev109",
+              "connects_to_id": "ev_109",
+              "is_bidirectional": true,
+              "reveal_type": "new_evidence",
+              "reveal_payload": {
+                "new_evidence_id": "ev_110",
+                "ui_message": "💥 دليل قاطع: الخيط + بصمات سارة على المزلاج = سارة هي من دبرت آلية إغلاق الغرفة من الخارج!",
+                "score_bonus": 100,
+                "sfx_key": "reveal_critical"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ev_104",
+          "type": "physical_object",
+          "title": "عدسة مكبرة وأدوات فحص اللوحة",
+          "title_en": "Magnifying Glass & Inspection Tools",
+          "short_desc": "عدسة مكبرة مكسورة الإطار بجانب الجثة أمام اللوحة المزيفة، تحمل أليافاً من معطف سارة.",
+          "full_desc": "عدسة مكبرة دقيقة خاصة بفحص الآثار الفنية عُثر عليها ملقاة ومكسورة بجانب الجثة أمام لوحة \"الملهمة\". الفحص المجهري كشف وجود ألياف قماشية حمراء من معطف سارة الخطيب معلقة بإطار العدسة المكسور، مما يُثبت وجود صراع أو احتكاك مباشر أثناء قيام الضحية بملاحظة تفاصيل التزوير.",
+          "asset": "assets/cases/case_002/evidence/ev_104.webp",
+          "asset_fallback": "assets/fallback/evidence_object.webp",
+          "is_initially_available": true,
+          "is_locked": false,
+          "unlock_condition": null,
+          "found_at_location": "قاعة العرض الرئيسية – أمام اللوحة المزيفة",
+          "story_timestamp": null,
+          "board_pin_color": "#f59e0b",
+          "tags": [
+            "physical",
+            "method_proof",
+            "identity_clue"
+          ],
+          "connections": [
+            {
+              "id": "conn_ev104_ev106",
+              "connects_to_id": "ev_106",
+              "is_bidirectional": true,
+              "reveal_type": "dialogue_unlock",
+              "reveal_payload": {
+                "suspect_id": "sus_101",
+                "unlocked_question_id": "q_sarah_004",
+                "ui_message": "🔍 العدسة المكبرة + رسالة التهديد: الضحية كان يفحص التزوير عندما داهمته سارة من الخلف!",
+                "score_bonus": 75,
+                "sfx_key": "reveal_high"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ev_105",
+          "type": "document",
+          "title": "مذكرة ترميم – اللوحة مزيفة",
+          "title_en": "Restoration Note – Painting is a Forgery",
+          "short_desc": "وثيقة من كريم منصور تؤكد أن لوحة \"الملهمة\" المعروضة حالياً هي نسخة مزيفة منذ 3 أشهر.",
+          "full_desc": "تقرير ترميم داخلي موقّع من كريم منصور بتاريخ 15 أكتوبر 2023، يُفيد بأن لوحة \"الملهمة\" المعروضة في المتحف هي نسخة مزيّفة حديثة، وأن اللوحة الأصلية تم سحبها واستبدالها سراُ. التقرير موجه للدكتور رشيد الجابري.",
+          "asset": "assets/cases/case_002/evidence/ev_105.webp",
+          "asset_fallback": "assets/fallback/evidence_document.webp",
+          "is_initially_available": false,
+          "is_locked": true,
+          "unlock_condition": {
+            "type": "scene_hotspot",
+            "hotspot_id": "hs_105",
+            "description": "افحص ملفات الترميم في مخزن المتحف"
+          },
+          "found_at_location": "مخزن المتحف – ملفات الترميم",
+          "story_timestamp": "2023-10-15T14:00:00",
+          "board_pin_color": "#a855f7",
+          "tags": [
+            "document",
+            "key_evidence",
+            "motivation"
+          ],
+          "connections": [
+            {
+              "id": "conn_ev105_ev108",
+              "connects_to_id": "ev_108",
+              "is_bidirectional": true,
+              "reveal_type": "new_evidence",
+              "reveal_payload": {
+                "new_evidence_id": "ev_112",
+                "ui_message": "💥 مذكرة الترميم + اللوحة الأصلية المخبأة = دليل مادي على أن سارة هي من استبدلت اللوحة وقامت بإخفائها!",
+                "score_bonus": 100,
+                "sfx_key": "reveal_critical"
+              }
+            },
+            {
+              "id": "conn_ev105_ev107",
+              "connects_to_id": "ev_107",
+              "is_bidirectional": true,
+              "reveal_type": "suspect_stress_delta",
+              "reveal_payload": {
+                "suspect_id": "sus_102",
+                "stress_delta": 20,
+                "ui_message": "📊 كريم أبلغ الضحية بالتزوير، مما أثار ذعر القاتل.",
+                "score_bonus": 25,
+                "sfx_key": "reveal_low"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ev_106",
+          "type": "document",
+          "title": "رسالة تهديد من سارة إلى رشيد",
+          "title_en": "Threatening Email from Sarah to Rashid",
+          "short_desc": "بريد إلكتروني من سارة الخطيب إلى الدكتور رشيد تهدده بمنعه من إبلاغ النيابة.",
+          "full_desc": "بريد إلكتروني مؤرخ قبل يومين من الحادثة، من سارة الخطيب إلى الدكتور رشيد الجابري، نصه: \"إذا لم تتوقف عن تتبع ملفات التزوير وإلغاء قرار قراراتك، فسأدمر سمعتك وسمعة المتحف\". الرسالة تؤكد الدافع القاطع للجريمة.",
+          "asset": "assets/cases/case_002/evidence/ev_106.webp",
+          "asset_fallback": "assets/fallback/evidence_document.webp",
+          "is_initially_available": false,
+          "is_locked": true,
+          "unlock_condition": {
+            "type": "scene_hotspot",
+            "hotspot_id": "hs_106",
+            "description": "افتح البريد الإلكتروني في كمبيوتر الدكتور رشيد"
+          },
+          "found_at_location": "خوادم البريد الإلكتروني – حساب سارة",
+          "story_timestamp": "2024-01-20T09:00:00",
+          "board_pin_color": "#ef4444",
+          "tags": [
+            "digital",
+            "premeditation",
+            "motivation"
+          ],
+          "connections": [
+            {
+              "id": "conn_ev106_ev104",
+              "connects_to_id": "ev_104",
+              "is_bidirectional": true,
+              "reveal_type": "dialogue_unlock",
+              "reveal_payload": {
+                "suspect_id": "sus_101",
+                "unlocked_question_id": "q_sarah_004",
+                "ui_message": "🔍 العدسة المكبرة + الرسالة: المواجهة كانت حتمية ليلة الحادثة.",
+                "score_bonus": 75,
+                "sfx_key": "reveal_high"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ev_107",
+          "type": "digital_device",
+          "title": "سجل المكالمات الهاتفية",
+          "title_en": "Phone Call Log",
+          "short_desc": "مكالمة من سارة إلى كريم الساعة 10:30 مساءً ليلة الحادثة.",
+          "full_desc": "سجل المكالمات من هاتف سارة الخطيب: مكالمة واحدة لكريم منصور في الساعة 10:30 مساءً. كريم يؤكد أن سارة سألته عن مكان حفظ اللوحة الأصلية وإذا ما كان الدكتور رشيد يتفحصها ليلتها.",
+          "asset": "assets/cases/case_002/evidence/ev_107.webp",
+          "asset_fallback": "assets/fallback/evidence_phone.webp",
+          "is_initially_available": false,
+          "is_locked": true,
+          "unlock_condition": {
+            "type": "scene_hotspot",
+            "hotspot_id": "hs_107",
+            "description": "افحص سجل المكالمات في غرفة الأمن"
+          },
+          "found_at_location": "غرفة حراسة الأمن – سجلات الهاتف",
+          "story_timestamp": "2024-01-22T22:30:00",
+          "board_pin_color": "#22c55e",
+          "tags": [
+            "digital",
+            "timeline",
+            "suspect_link"
+          ],
+          "connections": [
+            {
+              "id": "conn_ev107_ev105",
+              "connects_to_id": "ev_105",
+              "is_bidirectional": true,
+              "reveal_type": "suspect_stress_delta",
+              "reveal_payload": {
+                "suspect_id": "sus_102",
+                "stress_delta": 20,
+                "ui_message": "📊 مكالمة سارة لكريم كانت للاستعلام عن موعد تواجد الضحية بمفرده مع اللوحة.",
+                "score_bonus": 25,
+                "sfx_key": "reveal_low"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ev_108",
+          "type": "physical_object",
+          "title": "اللوحة الأصلية المخبأة",
+          "title_en": "Hidden Original Painting",
+          "short_desc": "لوحة \"الملهمة\" الأصلية عُثر عليها مخبأة في صندوق خلف رفوف المخزن.",
+          "full_desc": "لوحة رينوار الأصلية ملفوفة بقطعة قماش ومخفية داخل صندوق خشبي خلف رفوف المخزن. الفحص أثبت وجود بصمات أصابع سارة الخطيب على زوايا إطار اللوحة الخشبي الأصلي.",
+          "asset": "assets/cases/case_002/evidence/ev_108.webp",
+          "asset_fallback": "assets/fallback/evidence_painting.webp",
+          "is_initially_available": false,
+          "is_locked": true,
+          "unlock_condition": {
+            "type": "scene_hotspot",
+            "hotspot_id": "hs_108",
+            "description": "فتش صندوق المخزن خلف الرفوف"
+          },
+          "found_at_location": "مخزن المتحف – صندوق خلف الرفوف",
+          "story_timestamp": null,
+          "board_pin_color": "#a855f7",
+          "tags": [
+            "physical",
+            "key_evidence",
+            "motivation"
+          ],
+          "connections": [
+            {
+              "id": "conn_ev108_ev105",
+              "connects_to_id": "ev_105",
+              "is_bidirectional": true,
+              "reveal_type": "new_evidence",
+              "reveal_payload": {
+                "new_evidence_id": "ev_112",
+                "ui_message": "💥 اللوحة الأصلية + مذكرة الترميم = تأكيد جريمة السرقة والتزوير!",
+                "score_bonus": 100,
+                "sfx_key": "reveal_critical"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ev_109",
+          "type": "forensic",
+          "title": "تقرير بصمات المزلاج",
+          "title_en": "Latch Fingerprint Report",
+          "short_desc": "بصمات سارة الخطيب على السطح الداخلي لمزلاج الباب.",
+          "full_desc": "تقرير البصمات الجنائي FP-2024-0025. عُثر على بصمة سبابة سارة الخطيب واضحة ومطبوعة بضغط قوي على مزلاج الباب الحديدي. وجود بصمتها على المزلاج المغلق من الداخل بينما خرجت هي من المتحف يُثبت استخدامها لخدعة خيط النايلون.",
+          "asset": "assets/cases/case_002/evidence/ev_109.webp",
+          "asset_fallback": "assets/fallback/evidence_report.webp",
+          "is_initially_available": false,
+          "is_locked": true,
+          "unlock_condition": {
+            "type": "board_connection",
+            "required_pair": [
+              "ev_103",
+              "ev_102"
+            ],
+            "description": "اربط خيط النايلون بكاميرات المراقبة"
+          },
+          "found_at_location": "مُكتسَب من ربط الأدلة",
+          "story_timestamp": null,
+          "board_pin_color": "#6b7280",
+          "tags": [
+            "forensic",
+            "culprit_identity",
+            "decisive_evidence"
+          ],
+          "connections": [
+            {
+              "id": "conn_ev109_ev103",
+              "connects_to_id": "ev_103",
+              "is_bidirectional": true,
+              "reveal_type": "new_evidence",
+              "reveal_payload": {
+                "new_evidence_id": "ev_110",
+                "ui_message": "💥 الخيط + بصمات سارة = الدليل القاطع على تنفيذ خدعة الغرفة المغلقة!",
+                "score_bonus": 100,
+                "sfx_key": "reveal_critical"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ev_110",
+          "type": "document",
+          "title": "تقرير الخبير – آلية الإغلاق المؤكدة",
+          "title_en": "Expert Report – Confirmed Locking Mechanism",
+          "short_desc": "تقرير يوضح بالتفصيل كيفية استخدام خيط النايلون لإغلاق الباب من الخارج.",
+          "full_desc": "تقرير الدكتور سامي الجنائي: يُثبت بالتجربة الميدانية أن خيط النايلون المربوط بالمزلاج تم تمريره أسفل الفتحة الخشبية للباب، ثم سحبه من الخارج بعد الخروج لإغلاق المزلاج، مما أوجد وهم \"الغرفة المغلقة من الداخل\".",
+          "asset": "assets/cases/case_002/evidence/ev_110.webp",
+          "asset_fallback": "assets/fallback/evidence_report.webp",
+          "is_initially_available": false,
+          "is_locked": true,
+          "unlock_condition": {
+            "type": "board_connection",
+            "required_pair": [
+              "ev_103",
+              "ev_109"
+            ],
+            "description": "اربط خيط النايلون ببصمات المزلاج"
+          },
+          "found_at_location": "مُكتسَب من ربط الأدلة",
+          "story_timestamp": null,
+          "board_pin_color": "#f59e0b",
+          "tags": [
+            "method_proof",
+            "decisive_evidence"
+          ],
+          "connections": []
+        },
+        {
+          "id": "ev_111",
+          "type": "document",
+          "title": "اعتراف سارة الخطيب",
+          "title_en": "Sarah Al-Khatib Confession",
+          "short_desc": "اعتراف كتابي من سارة بقتل الدكتور رشيد وتدبير عملية الإغلاق.",
+          "full_desc": "اعتراف خطي موقّع من سارة الخطيب: \"أنا سارة الخطيب اعترف بأنني باغتّ الدكتور رشيد بطعنة سكين أثناء فصصه للوحة المزيفة بالعدسة المكبرة بعد أن اكتشف سرقتي للوحة الأصلية. ثم استخدمت خيط النايلون لإغلاق المزلاج من الخارج لجعلها تبدو جريمة مستحيلة.\"",
+          "asset": "assets/cases/case_002/evidence/ev_111.webp",
+          "asset_fallback": "assets/fallback/evidence_document.webp",
+          "is_initially_available": false,
+          "is_locked": true,
+          "unlock_condition": {
+            "type": "interrogation_stress_gate",
+            "suspect_id": "sus_101",
+            "required_stress_min": 85,
+            "description": "الوصول إلى عقدة الاعتراف في حوار سارة"
+          },
+          "found_at_location": "مُكتسَب من الاستجواب",
+          "story_timestamp": null,
+          "board_pin_color": "#ef4444",
+          "tags": [
+            "confession",
+            "decisive_evidence"
+          ],
+          "connections": []
+        },
+        {
+          "id": "ev_112",
+          "type": "document",
+          "title": "تقرير خبير الفن – تأكيد التزوير",
+          "title_en": "Art Expert Report – Forgery Confirmed",
+          "short_desc": "تقرير خبير الفن يؤكد أن اللوحة المعروضة مزيفة والأصلية بالمخزن تحمل بصمات سارة.",
+          "full_desc": "تقرير الدكتور فؤاد عادل: يؤكد أن اللوحة المعروضة هي نسخة مزيفة حديثة، بينما اللوحة المخبأة في صندوق المخزن هي الأصلية وتحمل بصمات سارة الخطيب.",
+          "asset": "assets/cases/case_002/evidence/ev_112.webp",
+          "asset_fallback": "assets/fallback/evidence_document.webp",
+          "is_initially_available": false,
+          "is_locked": true,
+          "unlock_condition": {
+            "type": "board_connection",
+            "required_pair": [
+              "ev_105",
+              "ev_108"
+            ],
+            "description": "اربط مذكرة الترميم باللوحة المخبأة"
+          },
+          "found_at_location": "مُكتسَب من ربط الأدلة",
+          "story_timestamp": null,
+          "board_pin_color": "#a855f7",
+          "tags": [
+            "document",
+            "motivation",
+            "decisive_evidence"
+          ],
+          "connections": []
+        }
+      ],
+      "suspects": [
+        {
+          "id": "sus_101",
+          "name": "سارة الخطيب",
+          "name_en": "Sarah Al-Khatib",
+          "role": "نائبة أمين المتحف",
+          "bio": "طموحة ومحترفة. كانت تسعى لبيع اللوحة الأصلية في السوق السوداء. عندما اكتشف الدكتور رشيد التزوير، قررت التخلص منه.",
+          "is_guilty": true,
+          "avatar_asset": "assets/cases/case_002/suspects/sus_101_avatar.webp",
+          "avatar_fallback": "assets/fallback/suspect_female.webp",
+          "chat_bg_asset": "assets/cases/case_002/suspects/sus_101_chat_bg.webp",
+          "stress_meter": {
+            "initial_value": 0,
+            "current_value": 0,
+            "max_value": 100,
+            "confession_threshold": 85,
+            "breakdown_threshold": 95,
+            "decay_rate_per_idle_second": 0.05,
+            "ui_color_low": "#22c55e",
+            "ui_color_mid": "#f59e0b",
+            "ui_color_high": "#ef4444"
+          },
+          "dialogue_tree": {
+            "initial_node_id": "s1_greeting",
+            "fallback_node_id": "s1_no_comment",
+            "nodes": {
+              "s1_greeting": {
+                "speaker": "suspect",
+                "text": "أنا مصدومة لما حدث للدكتور رشيد. كان معلماً لي. أنا هنا لمساعدتك في التحقيق.",
+                "emotion": "calm",
+                "options": [
+                  {
+                    "id": "q_sarah_001",
+                    "label": "📍 أين كنتِ ليلة الحادثة بين 11:45 و12:10؟",
+                    "stress_delta": 10,
+                    "requires_evidence_ids": [],
+                    "requires_connection_pairs": [],
+                    "is_locked": false,
+                    "next_node_id": "s1_alibi",
+                    "reveals": null
+                  },
+                  {
+                    "id": "q_sarah_002",
+                    "label": "✉️ [يتطلب: ev_106] هل أرسلتِ رسالة تهديد إلى الدكتور رشيد؟",
+                    "stress_delta": 15,
+                    "requires_evidence_ids": [
+                      "ev_106"
+                    ],
+                    "requires_connection_pairs": [],
+                    "is_locked": true,
+                    "next_node_id": "s1_email_confront",
+                    "reveals": null
+                  }
+                ]
+              },
+              "s1_alibi": {
+                "speaker": "suspect",
+                "text": "كنت أراجع بعض الملفات في مكتبي، ثم مررت بقاعة العرض لفحص الإضاءة قبل الخروج.",
+                "emotion": "composed",
+                "options": [
+                  {
+                    "id": "q_sarah_003",
+                    "label": "🔍 هل تعرفين شيئاً عن تزوير لوحة \"الملهمة\"؟",
+                    "stress_delta": 20,
+                    "requires_evidence_ids": [],
+                    "requires_connection_pairs": [],
+                    "is_locked": false,
+                    "next_node_id": "s1_forgery_denial",
+                    "reveals": null
+                  },
+                  {
+                    "id": "q_sarah_004",
+                    "label": "🔍 [يتطلب: ev_104] العدسة المكبرة المكسورة بجانب الجثة تحمل أليافاً من معطفكِ.",
+                    "stress_delta": 30,
+                    "requires_evidence_ids": [
+                      "ev_104"
+                    ],
+                    "requires_connection_pairs": [],
+                    "is_locked": true,
+                    "next_node_id": "s1_pressure_1",
+                    "reveals": null
+                  }
+                ]
+              },
+              "s1_email_confront": {
+                "speaker": "suspect",
+                "text": "كنت غاضبة من بعض قراراته الإدارية، لكن الرسالة لم تكن تعني القتل إطلاقاً!",
+                "emotion": "defensive",
+                "options": [
+                  {
+                    "id": "q_sarah_003",
+                    "label": "🔍 تعليقك على تزوير اللوحة؟",
+                    "stress_delta": 20,
+                    "requires_evidence_ids": [],
+                    "requires_connection_pairs": [],
+                    "is_locked": false,
+                    "next_node_id": "s1_forgery_denial",
+                    "reveals": null
+                  }
+                ]
+              },
+              "s1_forgery_denial": {
+                "speaker": "suspect",
+                "text": "تزوير؟ هذا ادعاء خطير. اللوحة معروضة أمام الجميع ولم يشتكِ أحد.",
+                "emotion": "firm",
+                "options": [
+                  {
+                    "id": "q_sarah_005",
+                    "label": "🧵 [يتطلب: ev_103 + ev_109] وجدنا خيط نايلون وبصماتك على مزلاج الباب.",
+                    "stress_delta": 40,
+                    "requires_evidence_ids": [
+                      "ev_103",
+                      "ev_109"
+                    ],
+                    "requires_connection_pairs": [
+                      [
+                        "ev_103",
+                        "ev_109"
+                      ]
+                    ],
+                    "is_locked": true,
+                    "next_node_id": "s1_pressure_2",
+                    "reveals": null
+                  }
+                ]
+              },
+              "s1_pressure_1": {
+                "speaker": "suspect",
+                "text": "ربما لمست العدسة المكبرة في وقت سابق من النهار... أنا أساعد في تنظيف المعروضات دائماً!",
+                "emotion": "nervous",
+                "options": [
+                  {
+                    "id": "q_sarah_005",
+                    "label": "🧵 [يتطلب: ev_103 + ev_109] وبصماتك وخيط النايلون على المزلاج؟",
+                    "stress_delta": 40,
+                    "requires_evidence_ids": [
+                      "ev_103",
+                      "ev_109"
+                    ],
+                    "requires_connection_pairs": [
+                      [
+                        "ev_103",
+                        "ev_109"
+                      ]
+                    ],
+                    "is_locked": true,
+                    "next_node_id": "s1_pressure_2",
+                    "reveals": null
+                  }
+                ]
+              },
+              "s1_pressure_2": {
+                "speaker": "suspect",
+                "text": "أنا... لا أفهم كيف وصلت بصماتي إلى المزلاج من الداخل بينما كنت في الخارج!",
+                "emotion": "panicking",
+                "options": [
+                  {
+                    "id": "q_sarah_006",
+                    "label": "💥 [يتطلب: ev_112] اللوحة الأصلية وُجدت في المخزن وعليها بصماتك المباشرة.",
+                    "stress_delta": 50,
+                    "requires_evidence_ids": [
+                      "ev_112"
+                    ],
+                    "requires_connection_pairs": [],
+                    "is_locked": true,
+                    "next_node_id": "s1_near_confession",
+                    "reveals": null
+                  }
+                ]
+              },
+              "s1_near_confession": {
+                "speaker": "suspect",
+                "text": "أنا... لم أعد أستطيع الإنكار... كان سيبلغ عني ويمحو مستقبلي بالكامل...",
+                "emotion": "breaking_down",
+                "options": [
+                  {
+                    "id": "q_sarah_final",
+                    "label": "⚖️ اعترفي الآن بالقتل وتدبير خدعة الغرفة المغلقة.",
+                    "stress_delta": 20,
+                    "requires_evidence_ids": [],
+                    "requires_connection_pairs": [],
+                    "is_locked": false,
+                    "next_node_id": "s1_confession",
+                    "reveals": null
+                  }
+                ]
+              },
+              "s1_confession": {
+                "speaker": "suspect",
+                "text": "حسناً... أنا من فعلها! استبدلت اللوحة الأصلية بالنسخة المزيفة لبيعها، لكنه اكتشف ذلك بالعدسة المكبرة. باغتُّه بطعنة سكين من الخلف أثناء انحنائه يفحص اللوحة، ثم استخدمت خيط النايلون لغلق المزلاج من الخارج وتركته ليظن الجميع أنها معجزة مغلقة. أنا نادمة...",
+                "emotion": "confession",
+                "is_confession_node": true,
+                "options": []
+              },
+              "s1_no_comment": {
+                "speaker": "suspect",
+                "text": "لن أضيف أي شيء آخر بدون حضور المحامي.",
+                "emotion": "closed",
+                "options": []
+              }
+            }
+          },
+          "confession": {
+            "required_stress_min": 85,
+            "required_node_id": "s1_near_confession",
+            "is_triggered_by_node": "s1_confession"
+          }
+        },
+        {
+          "id": "sus_102",
+          "name": "كريم منصور",
+          "name_en": "Karim Mansour",
+          "role": "خبير ترميم اللوحات",
+          "bio": "خبير ترميم مرموق. اكتشف التزوير وأبلغ الدكتور رشيد فوراً.",
+          "is_guilty": false,
+          "avatar_asset": "assets/cases/case_002/suspects/sus_102_avatar.webp",
+          "avatar_fallback": "assets/fallback/suspect_male.webp",
+          "chat_bg_asset": "assets/cases/case_002/suspects/sus_102_chat_bg.webp",
+          "stress_meter": {
+            "initial_value": 10,
+            "current_value": 10,
+            "max_value": 100,
+            "confession_threshold": 70,
+            "breakdown_threshold": 85,
+            "decay_rate_per_idle_second": 0.08,
+            "ui_color_low": "#22c55e",
+            "ui_color_mid": "#f59e0b",
+            "ui_color_high": "#ef4444"
+          },
+          "dialogue_tree": {
+            "initial_node_id": "s2_greeting",
+            "fallback_node_id": "s2_no_comment",
+            "nodes": {
+              "s2_greeting": {
+                "speaker": "suspect",
+                "text": "رشيد كان صديقاً قديماً. كشفت له التزوير لمساعدته، لا لإيذائه.",
+                "emotion": "anxious",
+                "options": [
+                  {
+                    "id": "q_karim_001",
+                    "label": "📄 [يتطلب: ev_105] متى اكتشفت تزوير اللوحة بالضبط؟",
+                    "stress_delta": 15,
+                    "requires_evidence_ids": [
+                      "ev_105"
+                    ],
+                    "requires_connection_pairs": [],
+                    "is_locked": true,
+                    "next_node_id": "s2_forgery_explain",
+                    "reveals": null
+                  },
+                  {
+                    "id": "q_karim_002",
+                    "label": "📍 متى غادرت المتحف ليلة الحادثة؟",
+                    "stress_delta": 10,
+                    "requires_evidence_ids": [],
+                    "requires_connection_pairs": [],
+                    "is_locked": false,
+                    "next_node_id": "s2_alibi",
+                    "reveals": null
+                  }
+                ]
+              },
+              "s2_alibi": {
+                "speaker": "suspect",
+                "text": "غادرت الساعة 11:50 مساءً تماماً. الكاميرات تُسجل خروجي من الباب المخصص للعاملين.",
+                "emotion": "defensive",
+                "options": [
+                  {
+                    "id": "q_karim_003",
+                    "label": "📞 [يتطلب: ev_107] ما طبيعة اتصالات سارة بك قبل الحادثة؟",
+                    "stress_delta": 20,
+                    "requires_evidence_ids": [
+                      "ev_107"
+                    ],
+                    "requires_connection_pairs": [],
+                    "is_locked": true,
+                    "next_node_id": "s2_phone_call",
+                    "reveals": null
+                  }
+                ]
+              },
+              "s2_forgery_explain": {
+                "speaker": "suspect",
+                "text": "اكتشفت التزوير أثناء الفحص الدواري وصنعت تقريراً للضحية. سارة كانت تسألني بإلحاح عن التقرير.",
+                "emotion": "frustrated",
+                "options": []
+              },
+              "s2_phone_call": {
+                "speaker": "suspect",
+                "text": "سارة اتصلت بي تسأل إن كان الدكتور رشيد يتفحص اللوحة ليلتها بمفرده. شعرت بريبة لكنني لم أتوقع القتل!",
+                "emotion": "revealing",
+                "is_key_witness_node": true,
+                "options": [],
+                "auto_unlocks_evidence_id": "ev_108"
+              },
+              "s2_no_comment": {
+                "speaker": "suspect",
+                "text": "ليس لدي أي معلومات إضافية.",
+                "emotion": "closed",
+                "options": []
+              }
+            }
+          },
+          "confession": {
+            "required_stress_min": 70,
+            "required_node_id": "s2_phone_call",
+            "is_triggered_by_node": "s2_phone_call"
+          }
+        },
+        {
+          "id": "sus_103",
+          "name": "فادي نور",
+          "name_en": "Fadi Noor",
+          "role": "حارس أمن المتحف",
+          "bio": "حارس أمن ليلي يقظ لاحظ التفاصيل الدقيقة وحركة المشتبه بهم.",
+          "is_guilty": false,
+          "avatar_asset": "assets/cases/case_002/suspects/sus_103_avatar.webp",
+          "avatar_fallback": "assets/fallback/suspect_male_2.webp",
+          "chat_bg_asset": "assets/cases/case_002/suspects/sus_103_chat_bg.webp",
+          "stress_meter": {
+            "initial_value": 0,
+            "current_value": 0,
+            "max_value": 100,
+            "confession_threshold": 80,
+            "breakdown_threshold": 92,
+            "decay_rate_per_idle_second": 0.03,
+            "ui_color_low": "#22c55e",
+            "ui_color_mid": "#f59e0b",
+            "ui_color_high": "#ef4444"
+          },
+          "dialogue_tree": {
+            "initial_node_id": "s3_greeting",
+            "fallback_node_id": "s3_no_comment",
+            "nodes": {
+              "s3_greeting": {
+                "speaker": "suspect",
+                "text": "أنا كنت في جولة الحراسة. رأيت سارة وهي تخرج على غير عادتها من الباب الرئيسي.",
+                "emotion": "calm",
+                "options": [
+                  {
+                    "id": "q_fadi_001",
+                    "label": "👁️ ماذا لاحظت عند خروج سارة؟",
+                    "stress_delta": 5,
+                    "requires_evidence_ids": [],
+                    "requires_connection_pairs": [],
+                    "is_locked": false,
+                    "next_node_id": "s3_witness",
+                    "reveals": null
+                  }
+                ]
+              },
+              "s3_witness": {
+                "speaker": "suspect",
+                "text": "توقفت عند الباب للحظات وكانت تسحب شيئاً من أسفل المقبض، ثم قطعت خيطاً صغيراً ودسته في جيبها.",
+                "emotion": "observant",
+                "is_key_witness_node": true,
+                "options": [],
+                "reveals": {
+                  "type": "dialogue_unlock_in_other_suspect",
+                  "suspect_id": "sus_101",
+                  "unlocked_question_id": "q_sarah_005",
+                  "ui_message": "شهادة فادي تؤكد استخدام سارة لخدعة خيط النايلون!"
+                }
+              },
+              "s3_no_comment": {
+                "speaker": "suspect",
+                "text": "هذا كل ما شاهدته.",
+                "emotion": "closed",
+                "options": []
+              }
+            }
+          },
+          "confession": {
+            "required_stress_min": 80,
+            "required_node_id": "s3_witness",
+            "is_triggered_by_node": "s3_witness"
+          }
+        }
+      ],
+      "crime_scene": {
+        "id": "scene_002",
+        "name": "متحف التراث",
+        "rooms": [
+          {
+            "id": "room_gallery",
+            "name": "قاعة العرض الرئيسية",
+            "bg_asset": "assets/cases/case_002/scenes/room_gallery_bg.webp",
+            "bg_fallback": "assets/fallback/scene_gallery.webp",
+            "hotspots": [
+              {
+                "id": "hs_101",
+                "label": "موقع الجثة والتقرير",
+                "x_percent": 45,
+                "y_percent": 55,
+                "reveals_evidence_id": "ev_101",
+                "tooltip": "افحص موقع القتل",
+                "is_examined": false,
+                "is_locked": false,
+                "unlock_condition": null
+              },
+              {
+                "id": "hs_103",
+                "label": "مزلاج الباب",
+                "x_percent": 85,
+                "y_percent": 38,
+                "reveals_evidence_id": "ev_103",
+                "tooltip": "افحص آلية المزلاج وخيط النايلون",
+                "is_examined": false,
+                "is_locked": false,
+                "unlock_condition": null
+              },
+              {
+                "id": "hs_104",
+                "label": "العدسة المكبرة المكسورة",
+                "x_percent": 32,
+                "y_percent": 64,
+                "reveals_evidence_id": "ev_104",
+                "tooltip": "افحص العدسة المكبرة أمام اللوحة",
+                "is_examined": false,
+                "is_locked": false,
+                "unlock_condition": null
+              }
+            ]
+          },
+          {
+            "id": "room_storage",
+            "name": "مخزن المتحف",
+            "bg_asset": "assets/cases/case_002/scenes/room_storage_bg.webp",
+            "bg_fallback": "assets/fallback/scene_storage.webp",
+            "hotspots": [
+              {
+                "id": "hs_105",
+                "label": "ملفات الترميم",
+                "x_percent": 20,
+                "y_percent": 30,
+                "reveals_evidence_id": "ev_105",
+                "tooltip": "افحص تقارير الترميم",
+                "is_examined": false,
+                "is_locked": false,
+                "unlock_condition": null
+              },
+              {
+                "id": "hs_108",
+                "label": "الصندوق المخبأ خلف الرفوف",
+                "x_percent": 75,
+                "y_percent": 60,
+                "reveals_evidence_id": "ev_108",
+                "tooltip": "افتح الصندوق الخشبي",
+                "is_examined": false,
+                "is_locked": false,
+                "unlock_condition": null
+              }
+            ]
+          },
+          {
+            "id": "room_security",
+            "name": "غرفة حراسة الأمن",
+            "bg_asset": "assets/cases/case_002/scenes/room_security_bg.webp",
+            "bg_fallback": "assets/fallback/scene_security_room.webp",
+            "hotspots": [
+              {
+                "id": "hs_102",
+                "label": "خادم الكاميرات",
+                "x_percent": 40,
+                "y_percent": 45,
+                "reveals_evidence_id": "ev_102",
+                "tooltip": "افحص تسجيلات الكاميرا",
+                "is_examined": false,
+                "is_locked": false,
+                "unlock_condition": null
+              },
+              {
+                "id": "hs_107",
+                "label": "سجل المكالمات",
+                "x_percent": 65,
+                "y_percent": 30,
+                "reveals_evidence_id": "ev_107",
+                "tooltip": "اطلع على سجلات الهاتف",
+                "is_examined": false,
+                "is_locked": false,
+                "unlock_condition": null
+              }
+            ]
+          },
+          {
+            "id": "room_office",
+            "name": "مكتب الدكتور رشيد",
+            "bg_asset": "assets/cases/case_002/scenes/room_office_bg.webp",
+            "bg_fallback": "assets/fallback/scene_office.webp",
+            "hotspots": [
+              {
+                "id": "hs_106",
+                "label": "كمبيوتر البريد الإلكتروني",
+                "x_percent": 30,
+                "y_percent": 35,
+                "reveals_evidence_id": "ev_106",
+                "tooltip": "افتح البريد الإلكتروني",
+                "is_examined": false,
+                "is_locked": false,
+                "unlock_condition": null
+              }
+            ]
+          }
+        ]
+      },
+      "solution": {
+        "culprit_id": "sus_101",
+        "motive_id": "mot_103",
+        "method_id": "meth_101",
+        "location_id": "loc_101",
+        "full_explanation": "سارة الخطيب قامت بسرقة وتزوير لوحة \"الملهمة\" لرينوار. وعندما أكتشف الدكتور رشيد التزوير بالعدسة المكبرة وبدأ بإعداد ملف لإحالتها للنيابة، استغلت وجوده بمفرده في قاعة العرض ليلاً وباغتته بطعنة سكين غادرة في الظهر أثناء انحنائه لفحص اللوحة. بعد ذلك خرجت وقامت بتركيب خيط نايلون دقيق في المزلاج وسحبه من أسفل فتحة الباب لإغلاق المزلاج من الداخل وإيهام الجميع بحدوث الجريمة في غرفة مغلقة.",
+        "rating_criteria": [
+          {
+            "id": "perfect",
+            "condition": {
+              "all_correct": true,
+              "min_score": 1000
+            },
+            "label": "محقق أسطوري!",
+            "message": "حللت قضية الغرفة المغلقة بدقة متناهية ودون الوقوع في الخدع البصرية.",
+            "stars": 3
+          },
+          {
+            "id": "good",
+            "condition": {
+              "all_correct": true,
+              "min_score": 600
+            },
+            "label": "قضية مغلقة بإتقان",
+            "message": "توصلت للجاني الحقيقي وآلية الجريمة بنجاح.",
+            "stars": 2
+          },
+          {
+            "id": "solved",
+            "condition": {
+              "all_correct": true,
+              "min_score": 0
+            },
+            "label": "الحقيقة ظهرت",
+            "message": "تم كشف غموض القضية بالكامل.",
+            "stars": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "case_003",
+      "meta": {
+        "title": "لحن الخيانة الأخير",
+        "title_en": "The Final Melody of Betrayal",
+        "subtitle": "أوبرا ملكية، ضوء خافت، وسوبرانو تسقط على المسرح.",
+        "description": "أثناء العرض الليلي الافتتاحي لأوبرا \"أورفيوس والجحيم\"، انهارت السوبرانو الشهيرة ليلى رشدي في منتصف الأغنية النهائية، وسرعان ما تبين أنها ماتت مسمومة. كانت زجاجة الماء الخاصة بها بجانبها خلف الكواليس. ثلاثة مشتبه بهم: المايسترو المتحكم، المغنية البديلة، ومدير الأعمال المتوتر.",
+        "background_story": "دار الأوبرا الملكية تستعد لأكبر عرض في الموسم. ليلى رشدي، السوبرانو الأولى، كانت في حالة ممتازة قبل العرض. لكن في الساعة 10:15 مساءً، تسقط فجأة وتتوفى على المسرح. تشير التحاليل الأولية إلى سم عصبي شديد المفعول وضع في زجاجة الماء الخاصة بها خلف الكواليس قبل دقائق من صعودها.",
+        "difficulty": "hard",
+        "difficulty_score": 3,
+        "estimated_time_minutes": 40,
+        "max_score": 1300,
+        "penalty_wrong_accusation_pts": 200,
+        "theme_tags": [
+          "opera",
+          "poison",
+          "backstage",
+          "jealousy",
+          "debt"
+        ],
+        "thumbnail_asset": "assets/cases/case_003/thumbnail.webp",
+        "thumbnail_fallback": "assets/fallback/case_thumbnail_default.webp",
+        "is_locked": false,
+        "unlock_requires_case_id": null,
+        "sort_order": 3
+      },
+      "player_state_defaults": {
+        "score": 1300,
+        "accusations_remaining": 3,
+        "timer_seconds_elapsed": 0,
+        "collected_evidence_ids": [
+          "ev_201",
+          "ev_208"
+        ],
+        "board_placed_evidence_ids": [],
+        "connected_pairs": [],
+        "revealed_evidence_ids": [],
+        "interrogated_suspects": {
+          "sus_201": {
+            "current_stress": 0,
+            "visited_nodes": [],
+            "unlocked_question_ids": []
+          },
+          "sus_202": {
+            "current_stress": 5,
+            "visited_nodes": [],
+            "unlocked_question_ids": []
+          },
+          "sus_203": {
+            "current_stress": 10,
+            "visited_nodes": [],
+            "unlocked_question_ids": []
+          }
+        },
+        "detective_notes": [],
+        "is_completed": false,
+        "completion_rating_stars": null
+      },
+      "accusation_options": {
+        "suspects": [
+          {
+            "id": "sus_201",
+            "display_name": "أدريان لوبيز",
+            "avatar_asset": "assets/cases/case_003/suspects/sus_201_avatar.webp",
+            "avatar_fallback": "assets/fallback/suspect_male.webp",
+            "failure_narrative": "المايسترو أدريان كان متسلطاً وغاضباً بشأن الأداء، ولكن الماصة التي في جيبه يحوي زيتاً لمعايرة الآلات الموسيقية ولم يقترب من زجاجة الماء."
+          },
+          {
+            "id": "sus_202",
+            "display_name": "إيلاريا كوفاكس",
+            "avatar_asset": "assets/cases/case_003/suspects/sus_202_avatar.webp",
+            "avatar_fallback": "assets/fallback/suspect_female.webp"
+          },
+          {
+            "id": "sus_203",
+            "display_name": "خالد العطار",
+            "avatar_asset": "assets/cases/case_003/suspects/sus_203_avatar.webp",
+            "avatar_fallback": "assets/fallback/suspect_male_2.webp",
+            "failure_narrative": "خالد العطار كان العقل المدبر والمحرض المالي الذي وقّع العقد الاحتياطي مع إيلاريا، ولكنه لم يقم بوضع السم بنفسه خلف الكواليس بل كانت إيلاريا هي المنفذة الجنائية المباشرة."
+          }
+        ],
+        "motives": [
+          {
+            "id": "mot_201",
+            "text": "غيرة فنية ورغبة في إفساد العرض الموسيقي فقط",
+            "is_correct": false,
+            "failure_narrative": "الدافع يتجاوز مجرد الغيرة الفنية إلى مؤامرة مالية مدروسة للحصول على العقد المالي الضخم والاستحواذ على دور السوبرانو الأولى."
+          },
+          {
+            "id": "mot_202",
+            "text": "الرغبة في إزاحة السوبرانو الأولى وصعود البديلة بنية الحصول على العقد المالي الضخم",
+            "is_correct": true
+          },
+          {
+            "id": "mot_203",
+            "text": "إخفاء عمليات اختلاس مالية من تذاكر العرض",
+            "is_correct": false,
+            "failure_narrative": "مبيعات التذاكر كانت مسجلة بالنظام ومراجعة، ولا توجد سرقة لمبيعات التذاكر."
+          },
+          {
+            "id": "mot_204",
+            "text": "انتقام شخصي من إدارة دار الأوبرا",
+            "is_correct": false,
+            "failure_narrative": "لم يكن القتل موجهاً ضد إدارة الأوبرا بل كان يستهدف استبدال الضحية ليلى."
+          }
+        ],
+        "methods": [
+          {
+            "id": "meth_201",
+            "text": "حقن السم أثناء مكالمة هاتفية خلف الكواليس",
+            "is_correct": false,
+            "failure_narrative": "السم لم يُحقن عن طريق الإبر المباشرة بل وضع في شراب الضحية."
+          },
+          {
+            "id": "meth_202",
+            "text": "دَسّ سم التترودوتوكسين في زجاجة الماء الخاصة بالضحية خلف الكواليس بواسطة ماصة دقيقة",
+            "is_correct": true
+          },
+          {
+            "id": "meth_203",
+            "text": "تعديل الميكروفون لإطلاق غاز سام مع الصوت",
+            "is_correct": false,
+            "failure_narrative": "الميكروفون سجل الهمس الصوتي فقط ولم يحوِ أي غازات سامة."
+          },
+          {
+            "id": "meth_204",
+            "text": "تبديل كأس النبيذ المسرحي على خشبة المسرح",
+            "is_correct": false,
+            "failure_narrative": "النبيذ المسرحي كان سائلاً صورياً ملوناً وخالياً من السموم، والسم كان زجاجة الماء في الكواليس."
+          }
+        ],
+        "locations": [
+          {
+            "id": "loc_201",
+            "text": "المسرح الرئيسي – لحظة الأداء",
+            "is_correct": false,
+            "failure_narrative": "المسرح الرئيسي هو المكان الذي انهارت فيه الضحية بعد امتصاص السم، لكن جريمة التسميم الفعلية تمت في غرفة الماكياج."
+          },
+          {
+            "id": "loc_202",
+            "text": "غرفة ماكياج السوبرانو – خلف الكواليس",
+            "is_correct": true
+          },
+          {
+            "id": "loc_203",
+            "text": "غرفة التحكم بالإضاءة والصوت",
+            "is_correct": false,
+            "failure_narrative": "غرفة الإضاءة والصوت لم يشهد التواجد الجنائي للمنفذة."
+          },
+          {
+            "id": "loc_204",
+            "text": "موقف السيارات الملحق بالأوبرا",
+            "is_correct": false,
+            "failure_narrative": "موقف السيارات كان لتنقل الموظفين فقط."
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "id": "ev_201",
+          "type": "document",
+          "title": "تقرير السموم الشرعي",
+          "title_en": "Toxicology Report",
+          "short_desc": "مادة التترودوتوكسين موجودة بتركيز عالٍ في دم الضحية وزجاجة الماء. الوفاة عند الساعة 22:15.",
+          "full_desc": "التقرير السمي رقم TOX-2024-0045. أكد وجود مادة التترودوتوكسين (سم عصبي سريع التأثير مأخوذ من سمك الفهقة) في دم الضحية وزجاجة ماء المسرح. زمن الانهيار على المسرح 22:15 مساءً، وتأثير هذا السم يظهر بعد 10 دقائق بالضبط من تناوله.",
+          "asset": "assets/cases/case_003/evidence/ev_201.webp",
+          "asset_fallback": "assets/fallback/evidence_report.webp",
+          "is_initially_available": true,
+          "is_locked": false,
+          "unlock_condition": null,
+          "found_at_location": "المختبر الجنائي – تقرير السموم",
+          "story_timestamp": "2024-02-10T14:00:00",
+          "board_pin_color": "#3b82f6",
+          "tags": [
+            "medical",
+            "method_proof",
+            "key_evidence"
+          ],
+          "connections": [
+            {
+              "id": "conn_ev201_ev202",
+              "connects_to_id": "ev_202",
+              "is_bidirectional": true,
+              "reveal_type": "new_evidence",
+              "reveal_payload": {
+                "new_evidence_id": "ev_210",
+                "ui_message": "🔍 تطابق التوقيتات! الكاميرا تُظهر إيلاريا تفتح زجاجة الماء في الساعة 22:05، أي قبل 10 دقائق من سقوط ليلى في 22:15!",
+                "score_bonus": 50,
+                "sfx_key": "reveal_medium"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ev_202",
+          "type": "video",
+          "title": "تسجيلات كاميرات الكواليس",
+          "title_en": "Backstage Camera Footage",
+          "short_desc": "مقطع يظهر إيلاريا تقترب من طاولة الماكياج وتفتح زجاجة الماء في الساعة 22:05.",
+          "full_desc": "تسجيل كاميرا ممر غرف الماكياج في الساعة 22:05 مساءً (قبل 10 دقائق من الوفاة). يُظهر إيلاريا كوفاكس تقترب من طاولة ليلى، تفتح غطاء زجاجة الماء، وتُدخل ماصة دقيقة من جيبها ثم تُعيد الغطاء وتنسحب بسرعة.",
+          "asset": "assets/cases/case_003/evidence/ev_202.webp",
+          "asset_fallback": "assets/fallback/evidence_video.webp",
+          "is_initially_available": false,
+          "is_locked": true,
+          "unlock_condition": {
+            "type": "scene_hotspot",
+            "hotspot_id": "hs_202",
+            "description": "افحص كاميرات ممر الكواليس"
+          },
+          "found_at_location": "غرفة المراقبة – كاميرات الكواليس",
+          "story_timestamp": "2024-02-09T22:05:00",
+          "board_pin_color": "#ef4444",
+          "tags": [
+            "visual",
+            "timeline",
+            "identity_clue"
+          ],
+          "connections": [
+            {
+              "id": "conn_ev202_ev201",
+              "connects_to_id": "ev_201",
+              "is_bidirectional": true,
+              "reveal_type": "new_evidence",
+              "reveal_payload": {
+                "new_evidence_id": "ev_210",
+                "ui_message": "🔍 توقيت وضع السم في 22:05 يفسر تماماً انهيار ليلى على المسرح في 22:15!",
+                "score_bonus": 50,
+                "sfx_key": "reveal_medium"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ev_203",
+          "type": "physical_object",
+          "title": "ماصة زيوت المايسترو",
+          "title_en": "Maestro Oils Pipette",
+          "short_desc": "ماصة في جيب معطف المايسترو بها بقايا زيت صيانة الآلات وليس فيها أي سموم.",
+          "full_desc": "ماصة بلاستيكية صغيرة وُجدت بجيب المايسترو أدريان. التقرير الجنائي ينفي وجود أي مواد سمية بها، وإنما زيوت معدنية خفيفة تُستخدم لتشحيم مفاتيح الآلات الموسيقية.",
+          "asset": "assets/cases/case_003/evidence/ev_203.webp",
+          "asset_fallback": "assets/fallback/evidence_object.webp",
+          "is_initially_available": false,
+          "is_locked": true,
+          "unlock_condition": {
+            "type": "scene_hotspot",
+            "hotspot_id": "hs_203",
+            "description": "افحص معطف المايسترو في غرفة الملابس"
+          },
+          "found_at_location": "غرفة ملابس المايسترو",
+          "story_timestamp": null,
+          "board_pin_color": "#f59e0b",
+          "tags": [
+            "physical",
+            "red_herring"
+          ],
+          "connections": []
+        },
+        {
+          "id": "ev_204",
+          "type": "document",
+          "title": "رسائل المايسترو الإدارية",
+          "title_en": "Maestro Administrative Emails",
+          "short_desc": "رسائل بريد إلكتروني حادة حول انضباط المواعيد في الأوركسترا.",
+          "full_desc": "بريد إلكتروني موجه من أدريان للفرقة يشدد فيه على الالتزام بالنوتة، ولا يحوي أي تهديدات جنائية.",
+          "asset": "assets/cases/case_003/evidence/ev_204.webp",
+          "asset_fallback": "assets/fallback/evidence_document.webp",
+          "is_initially_available": false,
+          "is_locked": true,
+          "unlock_condition": {
+            "type": "scene_hotspot",
+            "hotspot_id": "hs_204",
+            "description": "افتح كمبيوتر المايسترو في مكتبه"
+          },
+          "found_at_location": "مكتب المايسترو – البريد",
+          "story_timestamp": "2024-02-08T11:00:00",
+          "board_pin_color": "#a855f7",
+          "tags": [
+            "digital",
+            "red_herring"
+          ],
+          "connections": []
+        },
+        {
+          "id": "ev_205",
+          "type": "document",
+          "title": "كشف حساب خالد العطار",
+          "title_en": "Khalid Al-Attar's Bank Statement",
+          "short_desc": "تحويل إلكتروني بمبلغ 100,000 دولار لحساب إيلاريا كوفاكس.",
+          "full_desc": "كشف حساب بنكي يثبت تحويل مبلغ $100,000 من خالد العطار إلى إيلاريا كوفاكس قبل أسبوع من العرض تحت بند \"خدمات استشارية خاصة\".",
+          "asset": "assets/cases/case_003/evidence/ev_205.webp",
+          "asset_fallback": "assets/fallback/evidence_document.webp",
+          "is_initially_available": false,
+          "is_locked": true,
+          "unlock_condition": {
+            "type": "interrogation_stress_gate",
+            "suspect_id": "sus_203",
+            "required_stress_min": 40,
+            "description": "الضغط على خالد ليكشف أسباب التحويل المالي"
+          },
+          "found_at_location": "سجلات البنك – حساب خالد",
+          "story_timestamp": "2024-02-02T16:30:00",
+          "board_pin_color": "#22c55e",
+          "tags": [
+            "financial",
+            "key_evidence",
+            "motivation"
+          ],
+          "connections": [
+            {
+              "id": "conn_ev205_ev207",
+              "connects_to_id": "ev_207",
+              "is_bidirectional": true,
+              "reveal_type": "new_evidence",
+              "reveal_payload": {
+                "new_evidence_id": "ev_210",
+                "ui_message": "💥 التحويل البنكي + العقد البديل: دليل المؤامرة المباشرة بين خالد وإيلاريا!",
+                "score_bonus": 100,
+                "sfx_key": "reveal_critical"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ev_206",
+          "type": "digital_device",
+          "title": "تسجيل الصوت من الميكروفون",
+          "title_en": "Microphone Audio Recording",
+          "short_desc": "تسجيل الميكروفون اللاسلكي يلتقط همساً خافتاً خلف الكواليس.",
+          "full_desc": "تسجيل ميكروفون ليلى اللاسلكي قبل صعودها للمسرح مباشرةً يلتقط صوت إيلاريا وهي تقول خفية: \"اشربي ماءكِ جيداً ليرتاح صوتكِ\".",
+          "asset": "assets/cases/case_003/evidence/ev_206.webp",
+          "asset_fallback": "assets/fallback/evidence_digital.webp",
+          "is_initially_available": false,
+          "is_locked": true,
+          "unlock_condition": {
+            "type": "board_connection",
+            "required_pair": [
+              "ev_202",
+              "ev_201"
+            ],
+            "description": "اربط تسجيل الكاميرا بتقرير السموم"
+          },
+          "found_at_location": "مُكتسَب من ربط الأدلة",
+          "story_timestamp": null,
+          "board_pin_color": "#ef4444",
+          "tags": [
+            "audio",
+            "culprit_identity",
+            "decisive_evidence"
+          ],
+          "connections": []
+        },
+        {
+          "id": "ev_207",
+          "type": "document",
+          "title": "العقد السرّي بين خالد وإيلاريا",
+          "title_en": "Secret Contract – Khalid & Ilaria",
+          "short_desc": "عقد يضمن تعيين إيلاريا كسوبرانو أولى بنسبة 40% من العائدات فور استبعاد ليلى.",
+          "full_desc": "عقد قانوني غير مسجل وُجد في حقيبة خالد، ينص على استبدال ليلى بإيلاريا وتوفير شرط جزائي ضخم يُدفَع لإيلاريا في حال حصول أي طارئ لليلى.",
+          "asset": "assets/cases/case_003/evidence/ev_207.webp",
+          "asset_fallback": "assets/fallback/evidence_document.webp",
+          "is_initially_available": false,
+          "is_locked": true,
+          "unlock_condition": {
+            "type": "scene_hotspot",
+            "hotspot_id": "hs_207",
+            "description": "افحص حقيبة خالد في غرفة الملابس"
+          },
+          "found_at_location": "حقيبة خالد – غرفة الملابس",
+          "story_timestamp": "2024-01-30T15:00:00",
+          "board_pin_color": "#a855f7",
+          "tags": [
+            "document",
+            "key_evidence",
+            "conspiracy"
+          ],
+          "connections": [
+            {
+              "id": "conn_ev207_ev205",
+              "connects_to_id": "ev_205",
+              "is_bidirectional": true,
+              "reveal_type": "new_evidence",
+              "reveal_payload": {
+                "new_evidence_id": "ev_210",
+                "ui_message": "💥 العقد السرّي يؤكد التواطؤ المالي والجنائي القاطع!",
+                "score_bonus": 100,
+                "sfx_key": "reveal_critical"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ev_208",
+          "type": "physical_object",
+          "title": "زجاجة الماء المصابة بالسم",
+          "title_en": "Poisoned Water Bottle",
+          "short_desc": "زجاجة ماء شفافة عُثر عليها بطاولة الماكياج وتحمل بصمة سبابة إيلاريا على العنق.",
+          "full_desc": "زجاجة ماء بلاستيكية كان يُفترض أن تشرب منها ليلى قبل أداء الفصل الأخير. التحليل الجنائي كشف وجود بصمة واضحة لسبابة إيلاريا كوفاكس بالقرب من غطاء الزجاجة وبقايا التترودوتوكسين.",
+          "asset": "assets/cases/case_003/evidence/ev_208.webp",
+          "asset_fallback": "assets/fallback/evidence_object.webp",
+          "is_initially_available": true,
+          "is_locked": false,
+          "unlock_condition": null,
+          "found_at_location": "غرفة الماكياج – طاولة الضحية",
+          "story_timestamp": null,
+          "board_pin_color": "#f59e0b",
+          "tags": [
+            "physical",
+            "method_proof",
+            "identity_clue"
+          ],
+          "connections": [
+            {
+              "id": "conn_ev208_ev202",
+              "connects_to_id": "ev_202",
+              "is_bidirectional": true,
+              "reveal_type": "dialogue_unlock",
+              "reveal_payload": {
+                "suspect_id": "sus_202",
+                "unlocked_question_id": "q_ilaria_003",
+                "ui_message": "🔍 بصمة إيلاريا على الزجاجة وتواجدها بالكاميرا يُحاصرانها بالدليل!",
+                "score_bonus": 30,
+                "sfx_key": "reveal_low"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ev_209",
+          "type": "document",
+          "title": "رسالة نصية بين إيلاريا وخالد",
+          "title_en": "Text Message – Ilaria & Khalid",
+          "short_desc": "رسالة قبل العرض من إيلاريا لخالد: \"تم تجهيز الزجاجة، استعد لتقديم العقد الجديد\".",
+          "full_desc": "رسالة نصية مسترجعة من هاتف إيلاريا مرسلة إلى خالد العطار في الساعة 21:55 مساءً: \"تم تجهيز الزجاجة، استعد لتقديم العقد الجديد في الصباح\".",
+          "asset": "assets/cases/case_003/evidence/ev_209.webp",
+          "asset_fallback": "assets/fallback/evidence_document.webp",
+          "is_initially_available": false,
+          "is_locked": true,
+          "unlock_condition": {
+            "type": "scene_hotspot",
+            "hotspot_id": "hs_209",
+            "description": "افحص هاتف إيلاريا في غرفة الماكياج"
+          },
+          "found_at_location": "هاتف إيلاريا – الرسائل",
+          "story_timestamp": "2024-02-09T21:55:00",
+          "board_pin_color": "#ef4444",
+          "tags": [
+            "digital",
+            "conspiracy",
+            "decisive_evidence"
+          ],
+          "connections": []
+        },
+        {
+          "id": "ev_210",
+          "type": "document",
+          "title": "تقرير المطابقة الجنائية الكاملة",
+          "title_en": "Full Forensic Match Report",
+          "short_desc": "تطابق كامل بين التوقيت، بصمات إيلاريا، الماصة والتحويل المالي من خالد.",
+          "full_desc": "التقرير الشامل للجريمة: إيلاريا كوفاكس قامت بدس سم التترودوتوكسين في زجاجة ماء ليلى الساعة 22:05 بتحريض ومقابل $100,000 من مدير الأعمال خالد العطار.",
+          "asset": "assets/cases/case_003/evidence/ev_210.webp",
+          "asset_fallback": "assets/fallback/evidence_report.webp",
+          "is_initially_available": false,
+          "is_locked": true,
+          "unlock_condition": {
+            "type": "board_connection",
+            "required_pair": [
+              "ev_205",
+              "ev_207"
+            ],
+            "description": "اربط التحويل البنكي بالعقد السرّي"
+          },
+          "found_at_location": "مُكتسَب من ربط الأدلة",
+          "story_timestamp": null,
+          "board_pin_color": "#ef4444",
+          "tags": [
+            "decisive_evidence",
+            "culprit_identity"
+          ],
+          "connections": []
+        }
+      ],
+      "suspects": [
+        {
+          "id": "sus_201",
+          "name": "أدريان لوبيز",
+          "name_en": "Adrian Lopez",
+          "role": "المايسترو وقائد الأوركسترا",
+          "bio": "قائد أوركسترا متطلب وصارم. يركز تماماً على جودة الأداء الموسيقي ولا علاقة له بالسموم.",
+          "is_guilty": false,
+          "avatar_asset": "assets/cases/case_003/suspects/sus_201_avatar.webp",
+          "avatar_fallback": "assets/fallback/suspect_male.webp",
+          "chat_bg_asset": "assets/cases/case_003/suspects/sus_201_chat_bg.webp",
+          "stress_meter": {
+            "initial_value": 0,
+            "current_value": 0,
+            "max_value": 100,
+            "confession_threshold": 70,
+            "breakdown_threshold": 85,
+            "decay_rate_per_idle_second": 0.05,
+            "ui_color_low": "#22c55e",
+            "ui_color_mid": "#f59e0b",
+            "ui_color_high": "#ef4444"
+          },
+          "dialogue_tree": {
+            "initial_node_id": "s1_greeting",
+            "fallback_node_id": "s1_no_comment",
+            "nodes": {
+              "s1_greeting": {
+                "speaker": "suspect",
+                "text": "انهيار ليلى على المسرح دمر الافتتاحية. لم أكن أتخيل أن يدس أحدهم سموم في الكواليس!",
+                "emotion": "calm",
+                "options": [
+                  {
+                    "id": "q_maestro_001",
+                    "label": "🎵 ما سبب وجود الماصة في معطفك؟",
+                    "stress_delta": 10,
+                    "requires_evidence_ids": [
+                      "ev_203"
+                    ],
+                    "requires_connection_pairs": [],
+                    "is_locked": true,
+                    "next_node_id": "s1_pipette_explain",
+                    "reveals": null
+                  }
+                ]
+              },
+              "s1_pipette_explain": {
+                "speaker": "suspect",
+                "text": "هذه الماصة نستخدمها لتقطير الزيوت الدقيقة للآلات الخشبية والنفخية، يمكنك فحصها طليعياً فهي خالية من أي سم!",
+                "emotion": "defensive",
+                "options": []
+              },
+              "s1_no_comment": {
+                "speaker": "suspect",
+                "text": "يجب أن أعود لقيادة التمارين.",
+                "emotion": "closed",
+                "options": []
+              }
+            }
+          },
+          "confession": {
+            "required_stress_min": 70,
+            "required_node_id": "s1_pipette_explain",
+            "is_triggered_by_node": "s1_pipette_explain"
+          }
+        },
+        {
+          "id": "sus_202",
+          "name": "إيلاريا كوفاكس",
+          "name_en": "Ilaria Kovacs",
+          "role": "المغنية البديلة",
+          "bio": "مغنية سوبرانو طموحة تغار من شهرة ليلى. اتفقت مع خالد على التخلص من ليلى لتأخذ مكانها مقابل 100 ألف دولار.",
+          "is_guilty": true,
+          "avatar_asset": "assets/cases/case_003/suspects/sus_202_avatar.webp",
+          "avatar_fallback": "assets/fallback/suspect_female.webp",
+          "chat_bg_asset": "assets/cases/case_003/suspects/sus_202_chat_bg.webp",
+          "stress_meter": {
+            "initial_value": 5,
+            "current_value": 5,
+            "max_value": 100,
+            "confession_threshold": 85,
+            "breakdown_threshold": 95,
+            "decay_rate_per_idle_second": 0.06,
+            "ui_color_low": "#22c55e",
+            "ui_color_mid": "#f59e0b",
+            "ui_color_high": "#ef4444"
+          },
+          "dialogue_tree": {
+            "initial_node_id": "s2_greeting",
+            "fallback_node_id": "s2_no_comment",
+            "nodes": {
+              "s2_greeting": {
+                "speaker": "suspect",
+                "text": "أنا حزينة جداً من أجل ليلى... كنت أستعد للحلول بدلاً منها إذا شعرت بالتعب فقط.",
+                "emotion": "calm",
+                "options": [
+                  {
+                    "id": "q_ilaria_001",
+                    "label": "📍 أين كنتِ عند الساعة 22:05 ليلاً؟",
+                    "stress_delta": 10,
+                    "requires_evidence_ids": [],
+                    "requires_connection_pairs": [],
+                    "is_locked": false,
+                    "next_node_id": "s2_alibi",
+                    "reveals": null
+                  }
+                ]
+              },
+              "s2_alibi": {
+                "speaker": "suspect",
+                "text": "كنت أحضر إحماء الصباح في الممر قرب غرفة الماكياج.",
+                "emotion": "composed",
+                "options": [
+                  {
+                    "id": "q_ilaria_003",
+                    "label": "📹 [يتطلب: ev_202 + ev_208] الكاميرا تُظهر فتحك لزجاجة ماء ليلى في 22:05 وبصمتك عليها!",
+                    "stress_delta": 35,
+                    "requires_evidence_ids": [
+                      "ev_202",
+                      "ev_208"
+                    ],
+                    "requires_connection_pairs": [
+                      [
+                        "ev_202",
+                        "ev_208"
+                      ]
+                    ],
+                    "is_locked": true,
+                    "next_node_id": "s2_pressure_1",
+                    "reveals": null
+                  }
+                ]
+              },
+              "s2_pressure_1": {
+                "speaker": "suspect",
+                "text": "أنا... فقط عدلت وضع الزجاجة على الطاولة لم أضع شيئاً بها!",
+                "emotion": "nervous",
+                "options": [
+                  {
+                    "id": "q_ilaria_004",
+                    "label": "💬 [يتطلب: ev_209] ورسالتك لخالد \"تم تجهيز الزجاجة استعد للعقد\"؟",
+                    "stress_delta": 40,
+                    "requires_evidence_ids": [
+                      "ev_209"
+                    ],
+                    "requires_connection_pairs": [],
+                    "is_locked": true,
+                    "next_node_id": "s2_near_confession",
+                    "reveals": null
+                  }
+                ]
+              },
+              "s2_near_confession": {
+                "speaker": "suspect",
+                "text": "أنا... خالد هو من خطط لكل شيء والدفع لي... لم أرد قتلها بل إبعادها عن العرض فقط!",
+                "emotion": "breaking_down",
+                "options": [
+                  {
+                    "id": "q_ilaria_final",
+                    "label": "⚖️ اعترفي الآن بالتسميم المباشر.",
+                    "stress_delta": 20,
+                    "requires_evidence_ids": [],
+                    "requires_connection_pairs": [],
+                    "is_locked": false,
+                    "next_node_id": "s2_confession",
+                    "reveals": null
+                  }
+                ]
+              },
+              "s2_confession": {
+                "speaker": "suspect",
+                "text": "حسناً! أنا من وضعت التترودوتوكسين في زجاجة ماء ليلى الساعة 22:05 باستخدام ماصة دقيقة. خالد العطار هو من حول لي $100,000 ووعدني بالعقد الجديد... أنا نادمة جداً.",
+                "emotion": "confession",
+                "is_confession_node": true,
+                "options": []
+              },
+              "s2_no_comment": {
+                "speaker": "suspect",
+                "text": "لن أقول كلمة إضافية.",
+                "emotion": "closed",
+                "options": []
+              }
+            }
+          },
+          "confession": {
+            "required_stress_min": 85,
+            "required_node_id": "s2_near_confession",
+            "is_triggered_by_node": "s2_confession"
+          }
+        },
+        {
+          "id": "sus_203",
+          "name": "خالد العطار",
+          "name_en": "Khalid Al-Attar",
+          "role": "مدير أعمال ليلى",
+          "bio": "مدير أعمال جشع. خطط للتخلص من ليلى ودفع المبلغ لإيلاريا لتوقيع عقد إدارة أكثر ربحية.",
+          "is_guilty": false,
+          "avatar_asset": "assets/cases/case_003/suspects/sus_203_avatar.webp",
+          "avatar_fallback": "assets/fallback/suspect_male_2.webp",
+          "chat_bg_asset": "assets/cases/case_003/suspects/sus_203_chat_bg.webp",
+          "stress_meter": {
+            "initial_value": 10,
+            "current_value": 10,
+            "max_value": 100,
+            "confession_threshold": 75,
+            "breakdown_threshold": 90,
+            "decay_rate_per_idle_second": 0.07,
+            "ui_color_low": "#22c55e",
+            "ui_color_mid": "#f59e0b",
+            "ui_color_high": "#ef4444"
+          },
+          "dialogue_tree": {
+            "initial_node_id": "s3_greeting",
+            "fallback_node_id": "s3_no_comment",
+            "nodes": {
+              "s3_greeting": {
+                "speaker": "suspect",
+                "text": "خسارة ليلى كبحت أعمالي، أنا مدير أعمالها ولدَي العقود.",
+                "emotion": "worried",
+                "options": [
+                  {
+                    "id": "q_khalid_001",
+                    "label": "💰 ما سبب تحويل $100,000 لإيلاريا كوفاكس قبل أيام؟",
+                    "stress_delta": 25,
+                    "requires_evidence_ids": [
+                      "ev_205"
+                    ],
+                    "requires_connection_pairs": [],
+                    "is_locked": true,
+                    "next_node_id": "s3_money_confront",
+                    "reveals": null
+                  }
+                ]
+              },
+              "s3_money_confront": {
+                "speaker": "suspect",
+                "text": "كانت دفعة مقدماً لاتفاقية تدريب واستبدال إذا اعتزلت ليلى! لم أكن أعلم أن إيلاريا ستلجأ للتسميم!",
+                "emotion": "panicking",
+                "options": []
+              },
+              "s3_no_comment": {
+                "speaker": "suspect",
+                "text": "تحدث مع محامي الخاص.",
+                "emotion": "closed",
+                "options": []
+              }
+            }
+          },
+          "confession": {
+            "required_stress_min": 75,
+            "required_node_id": "s3_money_confront",
+            "is_triggered_by_node": "s3_money_confront"
+          }
+        }
+      ],
+      "crime_scene": {
+        "id": "scene_003",
+        "name": "دار الأوبرا الملكية",
+        "rooms": [
+          {
+            "id": "room_main_stage",
+            "name": "المسرح الرئيسي",
+            "bg_asset": "assets/cases/case_003/scenes/room_main_stage_bg.webp",
+            "bg_fallback": "assets/fallback/scene_stage.webp",
+            "hotspots": [
+              {
+                "id": "hs_201",
+                "label": "موقع انهيار الضحية",
+                "x_percent": 50,
+                "y_percent": 60,
+                "reveals_evidence_id": "ev_201",
+                "tooltip": "افحص موقع سقوط ليلى",
+                "is_examined": false,
+                "is_locked": false,
+                "unlock_condition": null
+              }
+            ]
+          },
+          {
+            "id": "room_dressing_room",
+            "name": "غرفة ماكياج ليلى",
+            "bg_asset": "assets/cases/case_003/scenes/room_dressing_bg.webp",
+            "bg_fallback": "assets/fallback/scene_dressing.webp",
+            "hotspots": [
+              {
+                "id": "hs_202",
+                "label": "كاميرا ممر الكواليس",
+                "x_percent": 30,
+                "y_percent": 25,
+                "reveals_evidence_id": "ev_202",
+                "tooltip": "افحص تسجيل الكاميرا",
+                "is_examined": false,
+                "is_locked": false,
+                "unlock_condition": null
+              },
+              {
+                "id": "hs_208",
+                "label": "زجاجة الماء على الطاولة",
+                "x_percent": 55,
+                "y_percent": 65,
+                "reveals_evidence_id": "ev_208",
+                "tooltip": "افحص زجاجة الماء",
+                "is_examined": false,
+                "is_locked": false,
+                "unlock_condition": null
+              },
+              {
+                "id": "hs_209",
+                "label": "هاتف إيلاريا",
+                "x_percent": 75,
+                "y_percent": 45,
+                "reveals_evidence_id": "ev_209",
+                "tooltip": "افحص رسائل الهاتف",
+                "is_examined": false,
+                "is_locked": false,
+                "unlock_condition": null
+              }
+            ]
+          },
+          {
+            "id": "room_maestro_office",
+            "name": "مكتب المايسترو",
+            "bg_asset": "assets/cases/case_003/scenes/room_office_bg.webp",
+            "bg_fallback": "assets/fallback/scene_office.webp",
+            "hotspots": [
+              {
+                "id": "hs_204",
+                "label": "كمبيوتر المايسترو",
+                "x_percent": 40,
+                "y_percent": 35,
+                "reveals_evidence_id": "ev_204",
+                "tooltip": "افحص الرسائل الإدارية",
+                "is_examined": false,
+                "is_locked": false,
+                "unlock_condition": null
+              },
+              {
+                "id": "hs_203",
+                "label": "معطف المايسترو",
+                "x_percent": 75,
+                "y_percent": 60,
+                "reveals_evidence_id": "ev_203",
+                "tooltip": "افحص جيب المعطف",
+                "is_examined": false,
+                "is_locked": false,
+                "unlock_condition": null
+              }
+            ]
+          },
+          {
+            "id": "room_storage",
+            "name": "غرفة الملابس والتجهيزات",
+            "bg_asset": "assets/cases/case_003/scenes/room_storage_bg.webp",
+            "bg_fallback": "assets/fallback/scene_storage.webp",
+            "hotspots": [
+              {
+                "id": "hs_207",
+                "label": "حقيبة خالد الجلدية",
+                "x_percent": 55,
+                "y_percent": 70,
+                "reveals_evidence_id": "ev_207",
+                "tooltip": "فتش حقيبة مدير الأعمال",
+                "is_examined": false,
+                "is_locked": false,
+                "unlock_condition": null
+              }
+            ]
+          }
+        ]
+      },
+      "solution": {
+        "culprit_id": "sus_202",
+        "motive_id": "mot_202",
+        "method_id": "meth_202",
+        "location_id": "loc_202",
+        "full_explanation": "إيلاريا كوفاكس قامت بدس سم التترودوتوكسين في زجاجة ماء السوبرانو الأولى ليلى رشدي في غرفة الماكياج الساعة 22:05 ليلاً باستخدام ماصة دقيقة. تم ذلك بتنسيق ومؤامرة مالية مع مدير الأعمال خالد العطار الذي حول لها $100,000 لتأخذ مكان ليلى وتوقع عقداً جديداً معه. وظهرت أعراض السم على المسرح الساعة 22:15 بعد 10 دقائق بالضبط مما أدى لوفاة ليلى.",
+        "rating_criteria": [
+          {
+            "id": "perfect",
+            "condition": {
+              "all_correct": true,
+              "min_score": 1100
+            },
+            "label": "محقق أوبرا عبقري!",
+            "message": "كشفت مؤامرة الكواليس وتطابق التوقيتات بالكامل.",
+            "stars": 3
+          },
+          {
+            "id": "good",
+            "condition": {
+              "all_correct": true,
+              "min_score": 700
+            },
+            "label": "أداء متميز",
+            "message": "توصلت للحل الصحيح وإدانة القاتلة.",
+            "stars": 2
+          },
+          {
+            "id": "solved",
+            "condition": {
+              "all_correct": true,
+              "min_score": 0
+            },
+            "label": "إغلاق القضية",
+            "message": "تمت معاقبة الجناة وتحقيق العدالة.",
+            "stars": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "case_004",
+      "meta": {
+        "title": "لغز الأعماق المظلمة",
+        "title_en": "The Dark Depths Mystery",
+        "subtitle": "يخت فاخر، انقطاع كهرباء، وملياردير يختفي في عرض البحر.",
+        "description": "على متن اليخت \"بحر الأحلام\"، انقطع التيار الكهربائي فجأة لمدة 12 دقيقة. عند عودة الأنوار، اختفى الملياردير إبراهيم السعدي من غرفة نومه، ولم يُعثر له على أثر. بقعة دماء كبيرة على الأرض، وآثار سحب جسم ثقيل تؤدي للرافعة الهيدروليكية. ثلاثة مشتبه بهم: زوجته الشابة، قبطان اليخت، والمستشار المالي.",
+        "background_story": "إبراهيم السعدي، قطب الأعمال البحرية، كان يتهيأ لتوقيع صفقة ضخمة. في منتصف الليل أثناء رحلة اليخت في المياه العميقة، حدث انقطاع مفاجئ للكهرباء لمدة 12 دقيقة. عُثر في غرفته على بقعة دم كبيرة وآثار سحب نحو الرافعة الهيدروليكية الخلفية، بينما اختفى جسد إبراهيم تماماً في البحر.",
+        "difficulty": "insane",
+        "difficulty_score": 4,
+        "estimated_time_minutes": 50,
+        "max_score": 1500,
+        "penalty_wrong_accusation_pts": 250,
+        "theme_tags": [
+          "yacht",
+          "disappearance",
+          "diving",
+          "hydraulics",
+          "finance"
+        ],
+        "thumbnail_asset": "assets/cases/case_004/thumbnail.webp",
+        "thumbnail_fallback": "assets/fallback/case_thumbnail_default.webp",
+        "is_locked": false,
+        "unlock_requires_case_id": null,
+        "sort_order": 4
+      },
+      "player_state_defaults": {
+        "score": 1500,
+        "accusations_remaining": 3,
+        "timer_seconds_elapsed": 0,
+        "collected_evidence_ids": [
+          "ev_301",
+          "ev_303",
+          "ev_306",
+          "ev_308"
+        ],
+        "board_placed_evidence_ids": [],
+        "connected_pairs": [],
+        "revealed_evidence_ids": [],
+        "interrogated_suspects": {
+          "sus_301": {
+            "current_stress": 0,
+            "visited_nodes": [],
+            "unlocked_question_ids": []
+          },
+          "sus_302": {
+            "current_stress": 10,
+            "visited_nodes": [],
+            "unlocked_question_ids": []
+          },
+          "sus_303": {
+            "current_stress": 5,
+            "visited_nodes": [],
+            "unlocked_question_ids": []
+          }
+        },
+        "detective_notes": [],
+        "is_completed": false,
+        "completion_rating_stars": null
+      },
+      "accusation_options": {
+        "suspects": [
+          {
+            "id": "sus_301",
+            "display_name": "ناديا السعدي",
+            "avatar_asset": "assets/cases/case_004/suspects/sus_301_avatar.webp",
+            "avatar_fallback": "assets/fallback/suspect_female.webp",
+            "failure_narrative": "ناديا الزوجة كانت تشعر بالإهمال ولديهما شجار عاطفي، ولكنها تفتقر تماماً للمهارات الميكانيكية لتشغيل الرافعة الهيدروليكية أو سحب جثة ثقيلة، والدليل الجنائي على الرافعة يخص زياد."
+          },
+          {
+            "id": "sus_302",
+            "display_name": "سمير القبطان",
+            "avatar_asset": "assets/cases/case_004/suspects/sus_302_avatar.webp",
+            "avatar_fallback": "assets/fallback/suspect_male.webp",
+            "failure_narrative": "القبطان سمير يملك مهارات تشغيل اليخت وكان يحرس غرفة المحركات وقت انقطاع التيار لإصلاح العطل، والقفاز الممزق سُرق منه قبل أيام ولم تُسجل بصماته على الرافعة."
+          },
+          {
+            "id": "sus_303",
+            "display_name": "زياد المستشار",
+            "avatar_asset": "assets/cases/case_004/suspects/sus_303_avatar.webp",
+            "avatar_fallback": "assets/fallback/suspect_male_2.webp"
+          }
+        ],
+        "motives": [
+          {
+            "id": "mot_301",
+            "text": "الحصول على ثروة الملياردير عبر الإرث المباشر",
+            "is_correct": false,
+            "failure_narrative": "القاتل زياد ليس وريثاً شرعياً لإبراهيم، وبالتالي لا يستفيد من الإرث بل كان دافعه التستر على الاختلاس."
+          },
+          {
+            "id": "mot_302",
+            "text": "إخفاء اختلاس أموال الصفقة البحرية البالغة 500,000 دولار بعد مواجهة الضحية له",
+            "is_correct": true
+          },
+          {
+            "id": "mot_303",
+            "text": "خلاف حول ملكية اليخت والشركات التابعة",
+            "is_correct": false,
+            "failure_narrative": "زياد مستشار مالي بعقد وليس شريكاً في الملكية القانونية لليخت."
+          },
+          {
+            "id": "mot_304",
+            "text": "الرغبة في الهروب مع شريك سرّي",
+            "is_correct": false,
+            "failure_narrative": "لم تكن الجريمة بهدف الهروب الجماعي بل للتغطية على سرقة حسابات الشركة."
+          }
+        ],
+        "methods": [
+          {
+            "id": "meth_301",
+            "text": "إغراق الضحية في البحر وهو حيّ بعد خنقه",
+            "is_correct": false,
+            "failure_narrative": "بقعة الدم الكثيفة بالغرفة تؤكد تعرض الضحية لطعن حاد وسيلان دموي حاد قبل السحب وليس مجرد خنق."
+          },
+          {
+            "id": "meth_302",
+            "text": "طعن الضحية في غرفته أثناء انقطاع الكهرباء ثم سحبه للرافعة الهيدروليكية وإلقائه في أعماق البحر",
+            "is_correct": true
+          },
+          {
+            "id": "meth_303",
+            "text": "احتجاز الضحية في خزان المياه السفلي",
+            "is_correct": false,
+            "failure_narrative": "خزانات المياه فُحصت وكانت نظيفة تماماً وآثار السحب تؤدي مباشرة للسطح الخلفي والرافعة."
+          },
+          {
+            "id": "meth_304",
+            "text": "مهاجمة الضحية بطلق ناري مسدس",
+            "is_correct": false,
+            "failure_narrative": "لم يُسمع أي صوت إطلاق نار، وبقعة الدم ونمطها يتطابقان مع طعن بسلاح حاد."
+          }
+        ],
+        "locations": [
+          {
+            "id": "loc_301",
+            "text": "غرفة نوم إبراهيم – مكان الاعتداء والتخطيط",
+            "is_correct": true
+          },
+          {
+            "id": "loc_302",
+            "text": "مطعم اليخت العلوي",
+            "is_correct": false,
+            "failure_narrative": "مطعم اليخت كان فارغاً ولم تُسجل فيه أي أحداث ليلية."
+          },
+          {
+            "id": "loc_303",
+            "text": "غرفة المحركات",
+            "is_correct": false,
+            "failure_narrative": "غرفة المحركات كان يتواجد بها القبطان لإعادة التيار الكهربائي."
+          },
+          {
+            "id": "loc_304",
+            "text": "مخزن المؤن بالمطبخ",
+            "is_correct": false,
+            "failure_narrative": "مخزن المطبخ لم يكن مسرح الجريمة."
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "id": "ev_301",
+          "type": "forensic",
+          "title": "تقرير بقعة الدم",
+          "title_en": "Bloodstain Report",
+          "short_desc": "بقعة دم بقطر 30 سم على سجادة غرفة إبراهيم تطابق فصيلته.",
+          "full_desc": "تقرير الأدلة الجنائية: بقعة دم غزيرة على السجادة بجانب السرير. تحليل DNA يثبت أنها تعود لإبراهيم السعدي. شكل البقعة يدل على نزيف حاد ناتج عن طعن بسلاح حاد أثناء الاستلقاء.",
+          "asset": "assets/cases/case_004/evidence/ev_301.webp",
+          "asset_fallback": "assets/fallback/evidence_report.webp",
+          "is_initially_available": true,
+          "is_locked": false,
+          "unlock_condition": null,
+          "found_at_location": "غرفة نوم إبراهيم",
+          "story_timestamp": "2024-03-01T00:15:00",
+          "board_pin_color": "#ef4444",
+          "tags": [
+            "forensic",
+            "key_evidence",
+            "violence"
+          ],
+          "connections": [
+            {
+              "id": "conn_ev301_ev302",
+              "connects_to_id": "ev_302",
+              "is_bidirectional": true,
+              "reveal_type": "new_evidence",
+              "reveal_payload": {
+                "new_evidence_id": "ev_309",
+                "ui_message": "🔍 بقعة الدم + آثار السحب: الضحية أُصيب بالطغنة في غرفته ثم سُحب جسده للخارج!",
+                "score_bonus": 50,
+                "sfx_key": "reveal_medium"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ev_302",
+          "type": "physical_object",
+          "title": "آثار سحب نحو الرافعة",
+          "title_en": "Drag Marks to Crane",
+          "short_desc": "آثار سحب جسم ثقيل تنتهي عند قاعدة الرافعة الهيدروليكية بمؤخرة اليخت.",
+          "full_desc": "آثار احتكاك وأنسجة قماشية ممتدة من باب غرفة إبراهيم عبر الممر حتى حافة الرافعة الهيدروليكية في مؤخرة السفينة. الرافعة أُعيد فتحها وإغلاقها أثناء انقطاع التيار.",
+          "asset": "assets/cases/case_004/evidence/ev_302.webp",
+          "asset_fallback": "assets/fallback/evidence_object.webp",
+          "is_initially_available": false,
+          "is_locked": true,
+          "unlock_condition": {
+            "type": "scene_hotspot",
+            "hotspot_id": "hs_302",
+            "description": "افحص سطح اليخت الخلفي"
+          },
+          "found_at_location": "سطح اليخت الخلفي",
+          "story_timestamp": null,
+          "board_pin_color": "#f59e0b",
+          "tags": [
+            "physical",
+            "method_proof",
+            "key_evidence"
+          ],
+          "connections": [
+            {
+              "id": "conn_ev302_ev301",
+              "connects_to_id": "ev_301",
+              "is_bidirectional": true,
+              "reveal_type": "new_evidence",
+              "reveal_payload": {
+                "new_evidence_id": "ev_309",
+                "ui_message": "🔍 خط السحب يربط مباشرة بين غرفة النوم والرافعة الخلفية!",
+                "score_bonus": 50,
+                "sfx_key": "reveal_medium"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ev_303",
+          "type": "document",
+          "title": "سجل النظام الهيدروليكي والكهربائي",
+          "title_en": "Hydraulic & Electrical System Log",
+          "short_desc": "انقطاع التيار 12 دقيقة، وتسجيل تشغيل يدوي للرافعة الهيدروليكية في الدقيقة 6.",
+          "full_desc": "سجل الصندوق الأسود الرقمي لليخت: انقطع التيار في 00:05 واستمر حتى 00:17. وفي الدقيقة 00:11 تسجل لوحة الرافعة الهيدروليكية عملية خفض وحمول زنتها 85 كجم نحو البحر.",
+          "asset": "assets/cases/case_004/evidence/ev_303.webp",
+          "asset_fallback": "assets/fallback/evidence_document.webp",
+          "is_initially_available": true,
+          "is_locked": false,
+          "unlock_condition": null,
+          "found_at_location": "غرفة المحركات – لوحة التحكم",
+          "story_timestamp": "2024-03-01T00:05:00",
+          "board_pin_color": "#3b82f6",
+          "tags": [
+            "digital",
+            "timeline",
+            "key_evidence"
+          ],
+          "connections": []
+        },
+        {
+          "id": "ev_304",
+          "type": "physical_object",
+          "title": "سلك الرافعة الفولاذي",
+          "title_en": "Steel Crane Cable",
+          "short_desc": "سلك الرافعة يحتوي على أثر حبل مربوط إضافي لتسهيل التخلص من الثقل.",
+          "full_desc": "سلك الرافعة الهيدروليكية الفولاذي الممتد للبحر وُجد عليه آثار شحم حديث وبصمات جزئية مطبوعة على المكبس اليدوي للرافعة.",
+          "asset": "assets/cases/case_004/evidence/ev_304.webp",
+          "asset_fallback": "assets/fallback/evidence_object.webp",
+          "is_initially_available": false,
+          "is_locked": true,
+          "unlock_condition": {
+            "type": "scene_hotspot",
+            "hotspot_id": "hs_304",
+            "description": "افحص الرافعة الهيدروليكية"
+          },
+          "found_at_location": "سطح اليخت – الرافعة",
+          "story_timestamp": null,
+          "board_pin_color": "#f59e0b",
+          "tags": [
+            "physical",
+            "method_proof"
+          ],
+          "connections": []
+        },
+        {
+          "id": "ev_305",
+          "type": "document",
+          "title": "كشف حساب تحويلات زياد السرية",
+          "title_en": "Ziad's Secret Transfers Statement",
+          "short_desc": "تحويل بقيمة $500,000 من حساب شركة إبراهيم لحساب زياد في سويسرا.",
+          "full_desc": "وثيقة بنكية كشفت استيلاء زياد المستشار المالي على 500,000 دولار من أموال صفقة إبراهيم البحرية وتحويلها لحسابه الخاص قبل 3 أيام من الرحلة.",
+          "asset": "assets/cases/case_004/evidence/ev_305.webp",
+          "asset_fallback": "assets/fallback/evidence_document.webp",
+          "is_initially_available": false,
+          "is_locked": true,
+          "unlock_condition": {
+            "type": "interrogation_stress_gate",
+            "suspect_id": "sus_303",
+            "required_stress_min": 40,
+            "description": "مواجهة زياد بالسجلات المالية"
+          },
+          "found_at_location": "سجلات البنك – حساب زياد",
+          "story_timestamp": "2024-02-26T10:00:00",
+          "board_pin_color": "#22c55e",
+          "tags": [
+            "financial",
+            "key_evidence",
+            "motivation"
+          ],
+          "connections": [
+            {
+              "id": "conn_ev305_ev307",
+              "connects_to_id": "ev_307",
+              "is_bidirectional": true,
+              "reveal_type": "new_evidence",
+              "reveal_payload": {
+                "new_evidence_id": "ev_311",
+                "ui_message": "💥 تحويل الـ $500k + التسجيل الصوتي = الدافع الحاسم لقتله قبل التفتيش!",
+                "score_bonus": 100,
+                "sfx_key": "reveal_critical"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ev_306",
+          "type": "document",
+          "title": "رسالة عتاب من الزوجة ناديا",
+          "title_en": "Wife Nadia Note",
+          "short_desc": "رسالة عتاب من ناديا لإبراهيم تشتكي فيها غيابه عن البيت.",
+          "full_desc": "رسالة شخصية وُجدت بجانب السرير تظهر استياء ناديا من كثرة سفريات إبراهيم ولكنها خالية من أي تهديد.",
+          "asset": "assets/cases/case_004/evidence/ev_306.webp",
+          "asset_fallback": "assets/fallback/evidence_document.webp",
+          "is_initially_available": true,
+          "is_locked": false,
+          "unlock_condition": null,
+          "found_at_location": "غرفة نوم إبراهيم",
+          "story_timestamp": "2024-02-28T18:00:00",
+          "board_pin_color": "#ef4444",
+          "tags": [
+            "red_herring"
+          ],
+          "connections": []
+        },
+        {
+          "id": "ev_307",
+          "type": "digital_device",
+          "title": "تسجيل مواجهة إبراهيم لزياد",
+          "title_en": "Recorded Confrontation Audio",
+          "short_desc": "تسجيل صوتي على هاتف إبراهيم يواجه فيه زياد بكتشف الاختلاس ويعده بإبلاغ الشرطة.",
+          "full_desc": "تسجيل مسجل على هاتف إبراهيم في عصر يوم الجريمة: إبراهيم يصرخ في زياد قائلاً: \"اكتشفت أمر ن تحويل نصف مليون دولار! عند العودة للماء سأضعك في السجن!\".",
+          "asset": "assets/cases/case_004/evidence/ev_307.webp",
+          "asset_fallback": "assets/fallback/evidence_phone.webp",
+          "is_initially_available": false,
+          "is_locked": true,
+          "unlock_condition": {
+            "type": "scene_hotspot",
+            "hotspot_id": "hs_307",
+            "description": "افحص هاتف زياد أو كمبيوتر إبراهيم"
+          },
+          "found_at_location": "كمبيوتر إبراهيم المحمول",
+          "story_timestamp": "2024-02-29T16:00:00",
+          "board_pin_color": "#22c55e",
+          "tags": [
+            "audio",
+            "motivation",
+            "key_evidence"
+          ],
+          "connections": [
+            {
+              "id": "conn_ev307_ev305",
+              "connects_to_id": "ev_305",
+              "is_bidirectional": true,
+              "reveal_type": "new_evidence",
+              "reveal_payload": {
+                "new_evidence_id": "ev_311",
+                "ui_message": "💥 مواجهة الاختلاس أدت لمخطط القتل الفوري أثناء رحلة اليخت!",
+                "score_bonus": 75,
+                "sfx_key": "reveal_high"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ev_308",
+          "type": "physical_object",
+          "title": "قفاز الغوص الخاص بالرافعة",
+          "title_en": "Diving Glove on Crane",
+          "short_desc": "قفاز غوص مطاطي عليه أثر عرق وبصمة وراثية لزياد بالقرب من الرافعة.",
+          "full_desc": "قفاز غوص نيوبرين عُثر عليه مطروحاً قرب صندوق الرافعة. الفحص الجنائي أثبت وجود بصمة وراثية لزياد داخل القفاز وبقعة دم صغرى لإبراهيم على الجزء الخارجي.",
+          "asset": "assets/cases/case_004/evidence/ev_308.webp",
+          "asset_fallback": "assets/fallback/evidence_object.webp",
+          "is_initially_available": true,
+          "is_locked": false,
+          "unlock_condition": null,
+          "found_at_location": "سطح اليخت – بجانب الرافعة",
+          "story_timestamp": null,
+          "board_pin_color": "#6b7280",
+          "tags": [
+            "physical",
+            "identity_clue",
+            "supporting_evidence"
+          ],
+          "connections": []
+        },
+        {
+          "id": "ev_309",
+          "type": "forensic",
+          "title": "تقرير الحمض النووي على الرافعة",
+          "title_en": "DNA Report on Crane Control",
+          "short_desc": "بصمات وراثية مؤكدة لزياد على مقبض التشغيل اليدوي للرافعة.",
+          "full_desc": "تقرير المعمل الجنائي البحري: خلايا بشرية وعرق مطابقتان لزياد بنسبة 99.9% على ذراع التشغيل اليدوي للرافعة الهيدروليكية التي استُخدمت لإنزال الجثة.",
+          "asset": "assets/cases/case_004/evidence/ev_309.webp",
+          "asset_fallback": "assets/fallback/evidence_report.webp",
+          "is_initially_available": false,
+          "is_locked": true,
+          "unlock_condition": {
+            "type": "board_connection",
+            "required_pair": [
+              "ev_301",
+              "ev_302"
+            ],
+            "description": "اربط بقعة الدم بآثار السحب"
+          },
+          "found_at_location": "مُكتسَب من ربط الأدلة",
+          "story_timestamp": null,
+          "board_pin_color": "#ef4444",
+          "tags": [
+            "forensic",
+            "culprit_identity",
+            "decisive_evidence"
+          ],
+          "connections": []
+        },
+        {
+          "id": "ev_310",
+          "type": "document",
+          "title": "تقرير إعادة تركيب مسرح الجريمة",
+          "title_en": "Crime Scene Reconstruction",
+          "short_desc": "إثبات كامل لكيفية تنفيذ طعن إبراهيم وسحبه للرافعة وإلقائه.",
+          "full_desc": "التقرير الفني الشامل: الجاني استغل انقطاع التيار الكهربائي في الساعة 00:05 لتسلل لغرفة إبراهيم وطعنه بسلاح حاد، ثم سحبه بقفازات الغوص للرافعة وإلقائه في البحر العميق.",
+          "asset": "assets/cases/case_004/evidence/ev_310.webp",
+          "asset_fallback": "assets/fallback/evidence_report.webp",
+          "is_initially_available": false,
+          "is_locked": true,
+          "unlock_condition": {
+            "type": "board_connection",
+            "required_pair": [
+              "ev_303",
+              "ev_308"
+            ],
+            "description": "اربط سجل الهيدروليك بقفاز الغوص"
+          },
+          "found_at_location": "مُكتسَب من ربط الأدلة",
+          "story_timestamp": null,
+          "board_pin_color": "#f59e0b",
+          "tags": [
+            "method_proof",
+            "decisive_evidence"
+          ],
+          "connections": []
+        },
+        {
+          "id": "ev_311",
+          "type": "document",
+          "title": "اعتراف زياد بالمؤامرة والجريمة",
+          "title_en": "Ziad's Full Confession",
+          "short_desc": "اعتراف خطي رسمي لزياد بقتل الملياردير إبراهيم وتصفية جثته.",
+          "full_desc": "اعتراف خطي موقّع من زياد: \"أنا زياد اعترف بأنني اختلست 500 ألف دولار من صفقة إبراهيم. وعندما اكتشف الأمر وهددني بالسجن، قمت بطعنه في غرفته أثناء الظلام وسحبته للرافعة الهيدروليكية وألقيته في البحر.\"",
+          "asset": "assets/cases/case_004/evidence/ev_311.webp",
+          "asset_fallback": "assets/fallback/evidence_document.webp",
+          "is_initially_available": false,
+          "is_locked": true,
+          "unlock_condition": {
+            "type": "interrogation_stress_gate",
+            "suspect_id": "sus_303",
+            "required_stress_min": 80,
+            "description": "الوصول لعقدة الاعتراف بالحوار"
+          },
+          "found_at_location": "مُكتسَب من الاستجواب",
+          "story_timestamp": null,
+          "board_pin_color": "#22c55e",
+          "tags": [
+            "confession",
+            "decisive_evidence"
+          ],
+          "connections": []
+        }
+      ],
+      "suspects": [
+        {
+          "id": "sus_301",
+          "name": "ناديا السعدي",
+          "name_en": "Nadia Al-Saadi",
+          "role": "زوجة إبراهيم",
+          "bio": "زوجة شابة. لا تملك أي خلفية ميكانيكية أو قدرة على التعامل مع الرافعة.",
+          "is_guilty": false,
+          "avatar_asset": "assets/cases/case_004/suspects/sus_301_avatar.webp",
+          "avatar_fallback": "assets/fallback/suspect_female.webp",
+          "chat_bg_asset": "assets/cases/case_004/suspects/sus_301_chat_bg.webp",
+          "stress_meter": {
+            "initial_value": 0,
+            "current_value": 0,
+            "max_value": 100,
+            "confession_threshold": 70,
+            "breakdown_threshold": 85,
+            "decay_rate_per_idle_second": 0.05,
+            "ui_color_low": "#22c55e",
+            "ui_color_mid": "#f59e0b",
+            "ui_color_high": "#ef4444"
+          },
+          "dialogue_tree": {
+            "initial_node_id": "s1_greeting",
+            "fallback_node_id": "s1_no_comment",
+            "nodes": {
+              "s1_greeting": {
+                "speaker": "suspect",
+                "text": "أنا مرعوبة... كيف يختفي إبراهيم وسط البحر بهذه الطريقة؟",
+                "emotion": "calm",
+                "options": [
+                  {
+                    "id": "q_nadia_001",
+                    "label": "📍 أين كنتِ أثناء انقطاع الكهرباء؟",
+                    "stress_delta": 10,
+                    "requires_evidence_ids": [],
+                    "requires_connection_pairs": [],
+                    "is_locked": false,
+                    "next_node_id": "s1_alibi",
+                    "reveals": null
+                  }
+                ]
+              },
+              "s1_alibi": {
+                "speaker": "suspect",
+                "text": "كنت في الصالون العلوي أحاول الاتصال بالطاقم لمعرفة سبب الظلام.",
+                "emotion": "composed",
+                "options": []
+              },
+              "s1_no_comment": {
+                "speaker": "suspect",
+                "text": "لا أستطيع التحدث أكثر من ذلك.",
+                "emotion": "closed",
+                "options": []
+              }
+            }
+          },
+          "confession": {
+            "required_stress_min": 70,
+            "required_node_id": "s1_alibi",
+            "is_triggered_by_node": "s1_alibi"
+          }
+        },
+        {
+          "id": "sus_302",
+          "name": "سمير القبطان",
+          "name_en": "Samir the Captain",
+          "role": "قبطان اليخت",
+          "bio": "قبطان متمرس قاد اليخت لسنوات. حاول إصلاح العطل الكهربائي فور حدوثه.",
+          "is_guilty": false,
+          "avatar_asset": "assets/cases/case_004/suspects/sus_302_avatar.webp",
+          "avatar_fallback": "assets/fallback/suspect_male.webp",
+          "chat_bg_asset": "assets/cases/case_004/suspects/sus_302_chat_bg.webp",
+          "stress_meter": {
+            "initial_value": 10,
+            "current_value": 10,
+            "max_value": 100,
+            "confession_threshold": 75,
+            "breakdown_threshold": 90,
+            "decay_rate_per_idle_second": 0.06,
+            "ui_color_low": "#22c55e",
+            "ui_color_mid": "#f59e0b",
+            "ui_color_high": "#ef4444"
+          },
+          "dialogue_tree": {
+            "initial_node_id": "s2_greeting",
+            "fallback_node_id": "s2_no_comment",
+            "nodes": {
+              "s2_greeting": {
+                "speaker": "suspect",
+                "text": "انقطاع التيار كان بسبب قفل كهربائي مفاجئ، وكنت في غرفة المحركات طوال الـ 12 دقيقة.",
+                "emotion": "worried",
+                "options": [
+                  {
+                    "id": "q_captain_001",
+                    "label": "🔧 من يستطيع تشغيل الرافعة الهيدروليكية بدون كهرباء؟",
+                    "stress_delta": 15,
+                    "requires_evidence_ids": [
+                      "ev_303"
+                    ],
+                    "requires_connection_pairs": [],
+                    "is_locked": true,
+                    "next_node_id": "s2_crane_explain",
+                    "reveals": null
+                  }
+                ]
+              },
+              "s2_crane_explain": {
+                "speaker": "suspect",
+                "text": "الرافعة بها ذراع يدوي للطوارئ يعلمه الجميع على اليخت ومكتوب عليه تعليمات التشغيل!",
+                "emotion": "defensive",
+                "options": []
+              },
+              "s2_no_comment": {
+                "speaker": "suspect",
+                "text": "يجب أن أتابع الاتصالات مع خفر السواحل.",
+                "emotion": "closed",
+                "options": []
+              }
+            }
+          },
+          "confession": {
+            "required_stress_min": 75,
+            "required_node_id": "s2_crane_explain",
+            "is_triggered_by_node": "s2_crane_explain"
+          }
+        },
+        {
+          "id": "sus_303",
+          "name": "زياد المستشار",
+          "name_en": "Ziad the Consultant",
+          "role": "المستشار المالي",
+          "bio": "مستشار مالي جشع اختلس $500,000. وعندما هدد الضحية بإبلاغ الشرطة، خطط لقتله وإلقائه في البحر.",
+          "is_guilty": true,
+          "avatar_asset": "assets/cases/case_004/suspects/sus_303_avatar.webp",
+          "avatar_fallback": "assets/fallback/suspect_male_2.webp",
+          "chat_bg_asset": "assets/cases/case_004/suspects/sus_303_chat_bg.webp",
+          "stress_meter": {
+            "initial_value": 5,
+            "current_value": 5,
+            "max_value": 100,
+            "confession_threshold": 85,
+            "breakdown_threshold": 95,
+            "decay_rate_per_idle_second": 0.07,
+            "ui_color_low": "#22c55e",
+            "ui_color_mid": "#f59e0b",
+            "ui_color_high": "#ef4444"
+          },
+          "dialogue_tree": {
+            "initial_node_id": "s3_greeting",
+            "fallback_node_id": "s3_no_comment",
+            "nodes": {
+              "s3_greeting": {
+                "speaker": "suspect",
+                "text": "أنا هنا لمراجعة الأوراق المالية فقط... ليس لدي أي علاقة باختفاء السيد إبراهيم.",
+                "emotion": "calm",
+                "options": [
+                  {
+                    "id": "q_ziad_001",
+                    "label": "💰 [يتطلب: ev_305] ما سبب تحويل $500,000 لحسابك الشخصي بسويسرا؟",
+                    "stress_delta": 25,
+                    "requires_evidence_ids": [
+                      "ev_305"
+                    ],
+                    "requires_connection_pairs": [],
+                    "is_locked": true,
+                    "next_node_id": "s3_money_confront",
+                    "reveals": null
+                  }
+                ]
+              },
+              "s3_money_confront": {
+                "speaker": "suspect",
+                "text": "هذه... هذه كانت أتعاب استشارية متفق عليها شفهياً بيننا!",
+                "emotion": "defensive",
+                "options": [
+                  {
+                    "id": "q_ziad_003",
+                    "label": "🎙️ [يتطلب: ev_307] لدينا تسجيل صوتي لإبراهيم وهو يواجهك بالاختلاس ويهددك بالسجن!",
+                    "stress_delta": 35,
+                    "requires_evidence_ids": [
+                      "ev_307"
+                    ],
+                    "requires_connection_pairs": [],
+                    "is_locked": true,
+                    "next_node_id": "s3_pressure_1",
+                    "reveals": null
+                  }
+                ]
+              },
+              "s3_pressure_1": {
+                "speaker": "suspect",
+                "text": "أنا... كان مجرد سوء فهم مالي كنا سنتداركه عند العودة!",
+                "emotion": "panicking",
+                "options": [
+                  {
+                    "id": "q_ziad_004",
+                    "label": "🩸 [يتطلب: ev_309] وبصمات حمضك النووي DNA على ذراع الرافعة وقافز الغوص الملطخ بدمه؟",
+                    "stress_delta": 40,
+                    "requires_evidence_ids": [
+                      "ev_309"
+                    ],
+                    "requires_connection_pairs": [],
+                    "is_locked": true,
+                    "next_node_id": "s3_near_confession",
+                    "reveals": null
+                  }
+                ]
+              },
+              "s3_near_confession": {
+                "speaker": "suspect",
+                "text": "أنا... هدد بدفني حياً في السجن ومحو مسيرتي... لم أجد حلاً آخر!",
+                "emotion": "breaking_down",
+                "options": [
+                  {
+                    "id": "q_ziad_final",
+                    "label": "⚖️ اعترف الآن بقتل إبراهيم وإلقاء جثته في البحر.",
+                    "stress_delta": 20,
+                    "requires_evidence_ids": [],
+                    "requires_connection_pairs": [],
+                    "is_locked": false,
+                    "next_node_id": "s3_confession",
+                    "reveals": null
+                  }
+                ]
+              },
+              "s3_confession": {
+                "speaker": "suspect",
+                "text": "نعم! أنا من طعنته في غرفته أثناء انقطاع الكهرباء عندما اكتشف سرقتي للمبلغ. استخدمت قفازات الغوص وسحبته للرافعة الهيدروليكية اليدوية وأنزلت جسده في أعماق البحر... أرجوكم ارحموني.",
+                "emotion": "confession",
+                "is_confession_node": true,
+                "options": []
+              },
+              "s3_no_comment": {
+                "speaker": "suspect",
+                "text": "سأتحدث فقط عبر المحامي.",
+                "emotion": "closed",
+                "options": []
+              }
+            }
+          },
+          "confession": {
+            "required_stress_min": 85,
+            "required_node_id": "s3_near_confession",
+            "is_triggered_by_node": "s3_confession"
+          }
+        }
+      ],
+      "crime_scene": {
+        "id": "scene_004",
+        "name": "اليخت \"بحر الأحلام\"",
+        "rooms": [
+          {
+            "id": "room_ibrahim_cabin",
+            "name": "غرفة نوم إبراهيم الرئيسية",
+            "bg_asset": "assets/cases/case_004/scenes/room_ibrahim_bg.webp",
+            "bg_fallback": "assets/fallback/scene_cabin.webp",
+            "hotspots": [
+              {
+                "id": "hs_301",
+                "label": "بقعة الدم الكثيفة",
+                "x_percent": 40,
+                "y_percent": 55,
+                "reveals_evidence_id": "ev_301",
+                "tooltip": "افحص بقعة الدم على السجادة",
+                "is_examined": false,
+                "is_locked": false,
+                "unlock_condition": null
+              },
+              {
+                "id": "hs_306",
+                "label": "رسالة ناديا",
+                "x_percent": 25,
+                "y_percent": 45,
+                "reveals_evidence_id": "ev_306",
+                "tooltip": "اقرأ الرسالة بجانب السرير",
+                "is_examined": false,
+                "is_locked": false,
+                "unlock_condition": null
+              },
+              {
+                "id": "hs_307",
+                "label": "كمبيوتر إبراهيم المحمول",
+                "x_percent": 70,
+                "y_percent": 35,
+                "reveals_evidence_id": "ev_307",
+                "tooltip": "افحص التسجيلات الصوتية",
+                "is_examined": false,
+                "is_locked": false,
+                "unlock_condition": null
+              }
+            ]
+          },
+          {
+            "id": "room_deck",
+            "name": "سطح اليخت الخلفي والرافعة",
+            "bg_asset": "assets/cases/case_004/scenes/room_deck_bg.webp",
+            "bg_fallback": "assets/fallback/scene_deck.webp",
+            "hotspots": [
+              {
+                "id": "hs_302",
+                "label": "خطوط السحب",
+                "x_percent": 30,
+                "y_percent": 70,
+                "reveals_evidence_id": "ev_302",
+                "tooltip": "تتبع آثار احتكاك الجسد",
+                "is_examined": false,
+                "is_locked": false,
+                "unlock_condition": null
+              },
+              {
+                "id": "hs_304",
+                "label": "الرافعة الهيدروليكية",
+                "x_percent": 80,
+                "y_percent": 45,
+                "reveals_evidence_id": "ev_304",
+                "tooltip": "افحص الرافعة وسلك السحب",
+                "is_examined": false,
+                "is_locked": false,
+                "unlock_condition": null
+              },
+              {
+                "id": "hs_308",
+                "label": "قفاز الغوص المطروح",
+                "x_percent": 60,
+                "y_percent": 80,
+                "reveals_evidence_id": "ev_308",
+                "tooltip": "افحص قفاز الغوص المطاطي",
+                "is_examined": false,
+                "is_locked": false,
+                "unlock_condition": null
+              }
+            ]
+          },
+          {
+            "id": "room_engine_room",
+            "name": "غرفة المحركات",
+            "bg_asset": "assets/cases/case_004/scenes/room_engine_bg.webp",
+            "bg_fallback": "assets/fallback/scene_engine_room.webp",
+            "hotspots": [
+              {
+                "id": "hs_303",
+                "label": "لوحة التحكم الكهربائية الرقمية",
+                "x_percent": 50,
+                "y_percent": 40,
+                "reveals_evidence_id": "ev_303",
+                "tooltip": "افحص سجلات انقطاع الكهرباء",
+                "is_examined": false,
+                "is_locked": false,
+                "unlock_condition": null
+              }
+            ]
+          }
+        ]
+      },
+      "solution": {
+        "culprit_id": "sus_303",
+        "motive_id": "mot_302",
+        "method_id": "meth_302",
+        "location_id": "loc_301",
+        "full_explanation": "زياد المستشار المالي قام باختلاس 500,000 دولار من حسابات شركة إبراهيم السعدي. وعندما اكتشف إبراهيم الأمر واجهه في العصر وهدده بالسجن، خطط زياد للتخلص منه فوراً أثناء رحلة اليخت. استغل زياد الانقطاع الكهربائي المفاجئ وتسلل لغرفة إبراهيم وطعنه في غرفته، ثم ارتدى قفازات الغوص وسحب جثته إلى سطح اليخت الخلفي واستخدم ذراع الطوارئ اليدوي للرافعة الهيدروليكية لإلقاء الجثة في البحر العميق.",
+        "rating_criteria": [
+          {
+            "id": "perfect",
+            "condition": {
+              "all_correct": true,
+              "min_score": 1300
+            },
+            "label": "عبقري كشف الأعماق!",
+            "message": "حللت المعضلة الختامية للعبة بنجاح ساحق.",
+            "stars": 3
+          },
+          {
+            "id": "good",
+            "condition": {
+              "all_correct": true,
+              "min_score": 800
+            },
+            "label": "محقق قدير",
+            "message": "توصلت للحل القاطع وإدانة زياد.",
+            "stars": 2
+          },
+          {
+            "id": "solved",
+            "condition": {
+              "all_correct": true,
+              "min_score": 0
+            },
+            "label": "إغلاق الملف",
+            "message": "نجحت في كشف حقيقة اختفاء الملياردير.",
+            "stars": 1
+          }
+        ]
+      }
+    }
+  ]
+}
