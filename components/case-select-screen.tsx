@@ -221,16 +221,6 @@ function CaseCard({ caseData, index, isUnlocked, onSelect, language, onHover }: 
         rotateY: isUnlocked ? rotateY : 0,
         transformPerspective: 800,
         transformStyle: "preserve-3d",
-      }}
-      whileHover={isUnlocked ? { y: -8, scale: 1.018 } : {}}
-      whileTap={isUnlocked ? { scale: 0.97 } : {}}
-      onClick={() => isUnlocked && onSelect(caseData.id)}
-      onMouseMove={handleMouseMove}
-      onMouseEnter={() => { setIsHovered(true); if (isUnlocked) onHover(accent.primary); }}
-      onMouseLeave={handleMouseLeave}
-      disabled={!isUnlocked}
-      className="w-full text-left relative overflow-hidden holo-shimmer"
-      style={{
         borderRadius: 20,
         background: isUnlocked
           ? `linear-gradient(148deg, ${accent.bg} 0%, rgba(8,8,14,0.94) 55%, rgba(4,4,8,0.98) 100%)`
@@ -246,6 +236,14 @@ function CaseCard({ caseData, index, isUnlocked, onSelect, language, onHover }: 
           : "0 2px 8px rgba(0,0,0,0.40)",
         transition: "box-shadow 0.45s ease, border-color 0.45s ease",
       } as React.CSSProperties}
+      whileHover={isUnlocked ? { y: -8, scale: 1.018 } : {}}
+      whileTap={isUnlocked ? { scale: 0.97 } : {}}
+      onClick={() => isUnlocked && onSelect(caseData.id)}
+      onMouseMove={handleMouseMove}
+      onMouseEnter={() => { setIsHovered(true); if (isUnlocked) onHover(accent.primary); }}
+      onMouseLeave={handleMouseLeave}
+      disabled={!isUnlocked}
+      className="w-full text-left relative overflow-hidden holo-shimmer"
       dir={isAr ? "rtl" : "ltr"}
       aria-label={`${isAr ? caseData.meta.title : caseData.meta.title_en} — ${statusBadge.label}`}
     >

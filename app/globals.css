@@ -47,7 +47,7 @@
   --radius-4xl: calc(var(--radius) * 2.6);
   --font-sans: 'Cairo', system-ui, sans-serif;
   --font-serif: 'Playfair Display', Georgia, serif;
-  --font-mono: 'JetBrains Mono', Consolas, monospace;
+  --font-mono: 'JetBrains Mono', 'Cairo', Consolas, monospace;
 }
 
 /* ── DARK CYBER-NOIR (default — always on, no .dark prefix needed) ── */
@@ -437,13 +437,22 @@
 ═══════════════════════════════════════════════════════════════════════════ */
 :root {
   --font-serif-family: 'Playfair Display', Georgia, serif;
-  --font-mono-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+  --font-mono-family: 'JetBrains Mono', 'Cairo', 'Fira Code', Consolas, monospace;
 }
 h1, h2, h3, h4, .font-serif {
   font-family: var(--font-serif-family);
 }
-.font-mono, code, pre, .paper-barcode, .cyber-btn, .paper-stamp {
+.font-mono, code, pre, .paper-barcode, .paper-stamp {
   font-family: var(--font-mono-family) !important;
+}
+/* cyber-btn labels are always Latin so mono is safe; Arabic spans must NOT inherit */
+.cyber-btn {
+  font-family: var(--font-mono-family);
+}
+/* Allow Arabic glyphs to fall through in mono contexts */
+:lang(ar) .font-mono,
+[dir="rtl"] .font-mono {
+  font-family: 'Cairo', var(--font-mono-family), sans-serif !important;
 }
 .eb-arabic {
   font-family: 'Cairo', 'Noto Sans Arabic', system-ui, sans-serif;
@@ -774,6 +783,15 @@ h1, h2, h3, h4, .font-serif {
 }
 .paper-barcode { display: inline-flex; gap: 1px; align-items: flex-end; height: 16px; }
 .paper-barcode span { display: block; width: 1.5px; background: currentColor; opacity: 0.5; }
+
+/* ── MICRO LABEL — used in card metadata cells ── */
+.label-micro {
+  font-family: 'Cairo', var(--font-mono-family), system-ui, sans-serif;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: rgba(176,172,164,0.35);
+}
 
 /* ═══════════════════════════════════════════════════════════════════════════
    SCROLLBAR

@@ -230,7 +230,7 @@ export default function EvidenceNotebook({
                     }}
                   >
                     {collected
-                      ? <EvidenceTypeIcon type={ev.type} size={18} className="text-amber-400/80" style={{ color: typeColor }} />
+                      ? <span style={{ color: typeColor, display: "flex", alignItems: "center" }}><EvidenceTypeIcon type={ev.type} size={18} className="text-amber-400/80" /></span>
                       : <span style={{ fontSize: 15 }}>🔒</span>
                     }
                   </div>
