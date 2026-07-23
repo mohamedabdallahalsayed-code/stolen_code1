@@ -26,29 +26,25 @@ interface AccusationModalProps {
   pushToast: (message: string, tone?: "info" | "success" | "danger") => void;
 }
 
-const SELECT_STYLE: React.CSSProperties = {
+const getSelectStyle = (isAr: boolean): React.CSSProperties => ({
   width: "100%",
-  background: "var(--noir-bg-alt, #16100C)",
-  border: "1px solid var(--noir-border, rgba(245,166,35,0.3))",
-  color: "var(--noir-text-secondary, #E5E7EB)",
-  borderRadius: 10,
-  padding: "12px 14px",
-  fontSize: 14,
+  background: "rgba(255,255,255,0.025)",
+  border: "1px solid rgba(212,148,74,0.18)",
+  color: "#E8E4DC",
+  borderRadius: 14,
+  padding: isAr ? "13px 16px 13px 40px" : "13px 40px 13px 16px",
+  fontSize: 13.5,
   appearance: "none",
   touchAction: "manipulation",
   userSelect: "none",
   fontFamily: "inherit",
-  backgroundImage: `url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23D4944A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E")`,
+  outline: "none",
+  cursor: "pointer",
+  backgroundImage: `url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23D4944A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E")`,
   backgroundRepeat: "no-repeat",
-  backgroundPosition: "right 14px center",
-  backgroundSize: "16px",
-};
-
-// Adjust background position for Arabic (RTL)
-const getSelectStyle = (isAr: boolean) => ({
-  ...SELECT_STYLE,
   backgroundPosition: isAr ? "left 14px center" : "right 14px center",
-  padding: isAr ? "12px 14px 12px 36px" : "12px 36px 12px 14px",
+  backgroundSize: "14px",
+  transition: "border-color 0.22s ease, box-shadow 0.22s ease",
 });
 
 export default function AccusationModal({
@@ -135,51 +131,45 @@ export default function AccusationModal({
       dir={isAr ? "rtl" : "ltr"}
     >
       <div className="flex-1 overflow-y-auto noir-scroll-contain p-5 pb-28">
-      {/* Header warning card */}
+      {/* ── Warning header ─────────────────────────────────────────── */}
       <div
-        className="rounded-xl p-5 mb-5"
-        style={{ background: "rgba(239,68,68,0.06)", border: "1px solid rgba(239,68,68,0.3)" }}
+        className="rounded-2xl p-5 mb-5 relative overflow-hidden"
+        style={{ background: "rgba(224,48,76,0.045)", border: "1px solid rgba(224,48,76,0.22)" }}
       >
-        <h2
-          className="font-bold mb-1"
-          style={{
-            color: "var(--noir-text, #F3F4F6)",
-            fontSize: 18,
-            textAlign: isAr ? "right" : "left",
-          }}
-        >
-          {t("acc_title")}
-        </h2>
-        <p
-          className="leading-relaxed"
-          style={{
-            color: "var(--noir-text-secondary, #9CA3AF)",
-            fontSize: 12,
-            lineHeight: 1.7,
-            textAlign: isAr ? "right" : "left",
-          }}
-        >
+        {/* Top red accent bar */}
+        <div style={{
+          position: "absolute", top: 0, [isAr ? "right" : "left"]: 20,
+          width: "40%", height: 2,
+          background: `linear-gradient(${isAr ? "270deg" : "90deg"}, #E0304C, #E0304C55, transparent)`,
+        }} />
+
+        <div className="flex items-center gap-2.5 mb-2.5">
+          <motion.span
+            animate={{ scale: [1, 1.15, 1] }}
+            transition={{ duration: 2, repeat: Infinity }}
+            style={{ fontSize: 18, filter: "drop-shadow(0 0 8px rgba(224,48,76,0.55))" }}
+          >⚖️</motion.span>
+          <h2 className="font-bold" style={{ color: "#F0EBE2", fontSize: 17, textAlign: isAr ? "right" : "left" }}>
+            {t("acc_title")}
+          </h2>
+        </div>
+
+        <p className="leading-relaxed" style={{ color: "#8A8680", fontSize: 12.5, lineHeight: 1.7, textAlign: isAr ? "right" : "left" }}>
           {isAr ? (
             <>
               اختر المتهم والدافع والوسيلة والمكان والدليل القاطع. الاتهام الخاطئ يكلفك{" "}
-              <span className="font-mono" style={{ color: "#ef4444" }}>{penalty}</span>{" "}
+              <span className="font-mono font-bold" style={{ color: "#E0304C" }}>{penalty}</span>{" "}
               نقطة. المحاولات المتبقية:{" "}
-              <span
-                className="font-mono font-bold"
-                style={{ color: accusationsRemaining <= 1 ? "#ef4444" : "var(--noir-accent, #D4944A)" }}
-              >
+              <span className="font-mono font-black" style={{ color: accusationsRemaining <= 1 ? "#E0304C" : "#D4944A" }}>
                 {accusationsRemaining}
               </span>
             </>
           ) : (
             <>
-              Select the culprit, motive, weapon, scene, and decisive clue. A wrong accusation costs{" "}
-              <span className="font-mono" style={{ color: "#ef4444" }}>{penalty}</span>{" "}
-              points. Attempts remaining:{" "}
-              <span
-                className="font-mono font-bold"
-                style={{ color: accusationsRemaining <= 1 ? "#ef4444" : "var(--noir-accent, #D4944A)" }}
-              >
+              Select culprit, motive, weapon, scene, and decisive clue. Wrong accusation costs{" "}
+              <span className="font-mono font-bold" style={{ color: "#E0304C" }}>{penalty}</span>{" "}
+              pts. Attempts remaining:{" "}
+              <span className="font-mono font-black" style={{ color: accusationsRemaining <= 1 ? "#E0304C" : "#D4944A" }}>
                 {accusationsRemaining}
               </span>
             </>
@@ -187,126 +177,99 @@ export default function AccusationModal({
         </p>
       </div>
 
-      {/* Form fields */}
+      {/* ── Form fields ─────────────────────────────────────────────── */}
       <div className="space-y-4">
-        {/* Suspect */}
-        <div>
-          <label
-            htmlFor="acc-suspect"
-            className="block mb-1.5 font-semibold"
-            style={{ color: "var(--noir-accent, #D4944A)", fontSize: 12, textAlign: isAr ? "right" : "left" }}
-          >
-            {t("acc_suspect")}
-          </label>
-          <select id="acc-suspect" value={accSuspect} onChange={(e) => setAccSuspect(e.target.value)} style={getSelectStyle(isAr)}>
-            <option value="">{t("acc_choose_suspect")}</option>
-            {(accusationOptions?.suspects ?? []).map((s) => (
-              <option key={s.id} value={s.id}>
-                {s.display_name}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        {/* Motive */}
-        <div>
-          <label
-            htmlFor="acc-motive"
-            className="block mb-1.5 font-semibold"
-            style={{ color: "var(--noir-accent, #D4944A)", fontSize: 12, textAlign: isAr ? "right" : "left" }}
-          >
-            {t("acc_motive")}
-          </label>
-          <select id="acc-motive" value={accMotive} onChange={(e) => setAccMotive(e.target.value)} style={getSelectStyle(isAr)}>
-            <option value="">{t("acc_choose_motive")}</option>
-            {(accusationOptions?.motives ?? []).map((m) => (
-              <option key={m.id} value={m.id}>{translateMotive(m.id, m.text)}</option>
-            ))}
-          </select>
-        </div>
-
-        {/* Method */}
-        <div>
-          <label
-            htmlFor="acc-method"
-            className="block mb-1.5 font-semibold"
-            style={{ color: "var(--noir-accent, #D4944A)", fontSize: 12, textAlign: isAr ? "right" : "left" }}
-          >
-            {t("acc_method")}
-          </label>
-          <select id="acc-method" value={accMethod} onChange={(e) => setAccMethod(e.target.value)} style={getSelectStyle(isAr)}>
-            <option value="">{t("acc_choose_method")}</option>
-            {(accusationOptions?.methods ?? []).map((m) => (
-              <option key={m.id} value={m.id}>{translateMethod(m.id, m.text)}</option>
-            ))}
-          </select>
-        </div>
-
-        {/* Location */}
-        <div>
-          <label
-            htmlFor="acc-location"
-            className="block mb-1.5 font-semibold"
-            style={{ color: "var(--noir-accent, #D4944A)", fontSize: 12, textAlign: isAr ? "right" : "left" }}
-          >
-            {t("acc_location")}
-          </label>
-          <select id="acc-location" value={accLocation} onChange={(e) => setAccLocation(e.target.value)} style={getSelectStyle(isAr)}>
-            <option value="">{t("acc_choose_location")}</option>
-            {(accusationOptions?.locations ?? []).map((l) => (
-              <option key={l.id} value={l.id}>{translateLocation(l.id, l.text)}</option>
-            ))}
-          </select>
-        </div>
-
-        {/* Decisive evidence */}
-        <div>
-          <label
-            htmlFor="acc-evidence"
-            className="block mb-1.5 font-semibold"
-            style={{ color: "var(--noir-accent, #D4944A)", fontSize: 12, textAlign: isAr ? "right" : "left" }}
-          >
-            {t("acc_evidence")}
-          </label>
-          <select id="acc-evidence" value={accEvidence} onChange={(e) => setAccEvidence(e.target.value)} style={getSelectStyle(isAr)}>
-            <option value="">{t("acc_choose_evidence")}</option>
-            {collectedEvidence.map((e) => (
-              <option key={e.id} value={e.id}>
-                ◆ {translateEvidenceTitle(e.id, e.title)}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        </div>
+        {(
+          [
+            { id: "acc-suspect",  label: t("acc_suspect"),  value: accSuspect,  onChange: setAccSuspect,  placeholder: t("acc_choose_suspect"),
+              options: (accusationOptions?.suspects ?? []).map((s) => ({ value: s.id, label: s.display_name })) },
+            { id: "acc-motive",   label: t("acc_motive"),   value: accMotive,   onChange: setAccMotive,   placeholder: t("acc_choose_motive"),
+              options: (accusationOptions?.motives ?? []).map((m) => ({ value: m.id, label: translateMotive(m.id, m.text) })) },
+            { id: "acc-method",   label: t("acc_method"),   value: accMethod,   onChange: setAccMethod,   placeholder: t("acc_choose_method"),
+              options: (accusationOptions?.methods ?? []).map((m) => ({ value: m.id, label: translateMethod(m.id, m.text) })) },
+            { id: "acc-location", label: t("acc_location"), value: accLocation, onChange: setAccLocation, placeholder: t("acc_choose_location"),
+              options: (accusationOptions?.locations ?? []).map((l) => ({ value: l.id, label: translateLocation(l.id, l.text) })) },
+            { id: "acc-evidence", label: t("acc_evidence"), value: accEvidence, onChange: setAccEvidence, placeholder: t("acc_choose_evidence"),
+              options: collectedEvidence.map((e) => ({ value: e.id, label: `◆ ${translateEvidenceTitle(e.id, e.title)}` })) },
+          ] as const
+        ).map((field) => (
+          <div key={field.id}>
+            <label
+              htmlFor={field.id}
+              className="block mb-1.5 font-mono font-bold"
+              style={{ color: "rgba(212,148,74,0.72)", fontSize: 9.5, letterSpacing: "0.12em", textAlign: isAr ? "right" : "left" }}
+            >
+              {field.label}
+            </label>
+            <div className="relative">
+              <select
+                id={field.id}
+                value={field.value}
+                onChange={(e) => field.onChange(e.target.value)}
+                style={getSelectStyle(isAr)}
+                onFocus={(e) => { e.target.style.borderColor = "rgba(212,148,74,0.45)"; e.target.style.boxShadow = "0 0 0 3px rgba(212,148,74,0.07)"; }}
+                onBlur={(e) => { e.target.style.borderColor = "rgba(212,148,74,0.18)"; e.target.style.boxShadow = "none"; }}
+              >
+                <option value="" style={{ background: "#0C0C14", color: "#706860" }}>{field.placeholder}</option>
+                {field.options.map((opt) => (
+                  <option key={opt.value} value={opt.value} style={{ background: "#0C0C14", color: "#E8E4DC" }}>
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
+              {/* Selected indicator dot */}
+              {field.value && (
+                <div style={{
+                  position: "absolute", top: "50%", transform: "translateY(-50%)",
+                  [isAr ? "right" : "left"]: 14,
+                  width: 5, height: 5, borderRadius: "50%",
+                  background: "#D4944A",
+                  boxShadow: "0 0 6px rgba(212,148,74,0.55)",
+                  pointerEvents: "none",
+                }} />
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
       </div>
 
-      {/* Sticky Submit Footer */}
-      <div 
+      {/* ── Sticky Submit Footer ─────────────────────────────────────── */}
+      <div
         className="absolute bottom-0 left-0 right-0 p-4 pt-10"
         style={{
-          background: "linear-gradient(to top, var(--noir-bg, #111310) 65%, transparent 100%)",
+          background: "linear-gradient(to top, rgba(4,4,8,0.98) 65%, transparent 100%)",
           pointerEvents: "none",
         }}
       >
         <motion.button
-          whileTap={{ scale: 0.97 }}
+          whileHover={{ boxShadow: "0 8px 36px rgba(224,48,76,0.32)", y: -2 }}
+          whileTap={{ scale: 0.96 }}
           onClick={handleSubmit}
-          className="w-full font-bold shadow-lg"
+          className="w-full font-bold rounded-2xl relative overflow-hidden"
           style={{
-            background:
-              "linear-gradient(135deg,var(--noir-btn-dark-bg, #2c0a0a),var(--noir-btn-dark-hover, #450e0e))",
-            border: "1px solid #ef4444",
-            color: "#fca5a5",
-            borderRadius: 10,
+            background: "linear-gradient(135deg, rgba(224,48,76,0.14) 0%, rgba(4,4,8,0.95) 100%)",
+            border: "1.5px solid rgba(224,48,76,0.50)",
+            color: "#FF4D6A",
             padding: "16px 0",
-            fontSize: 15,
+            fontSize: 13.5,
             cursor: "pointer",
-            letterSpacing: "0.03em",
+            letterSpacing: "0.08em",
+            textTransform: "uppercase",
             pointerEvents: "auto",
+            transition: "box-shadow 0.28s ease",
           }}
         >
-          {t("acc_submit")}
+          <motion.div
+            animate={{ x: ["-130%", "130%"] }}
+            transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
+            style={{
+              position: "absolute", inset: 0,
+              background: "linear-gradient(90deg, transparent 20%, rgba(224,48,76,0.08) 50%, transparent 80%)",
+              pointerEvents: "none",
+            }}
+          />
+          <span style={{ position: "relative", zIndex: 1 }}>{t("acc_submit")}</span>
         </motion.button>
       </div>
     </motion.div>

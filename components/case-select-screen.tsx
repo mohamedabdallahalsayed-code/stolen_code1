@@ -1,24 +1,23 @@
 "use client";
 
-import React, { useEffect, useMemo, useState, useCallback } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import React, { useEffect, useMemo, useState, useCallback, useRef } from "react";
+import { motion, AnimatePresence, useMotionValue, useTransform } from "motion/react";
 import casesFile from "@/lib/cases.json";
 import { type CasesFile, type CaseData } from "@/lib/game-types";
 import { getCaseProgress, isCaseUnlocked, clearAllProgress, type CaseProgress } from "@/lib/case-state-manager";
 import { useSettings } from "@/app/context/SettingsContext";
 import GameTutorial from "@/components/game-tutorial";
 
-const CASE_ACCENTS: Record<string, { primary: string; glow: string; bg: string; dark: string }> = {
-  case_001: { primary: "#D4944A", glow: "rgba(212,148,74,0.35)", bg: "rgba(212,148,74,0.06)", dark: "rgba(212,148,74,0.12)" },
-  case_002: { primary: "#4A90D9", glow: "rgba(74,144,217,0.35)", bg: "rgba(74,144,217,0.06)", dark: "rgba(74,144,217,0.12)" },
-  case_003: { primary: "#9B59B6", glow: "rgba(155,89,182,0.35)", bg: "rgba(155,89,182,0.06)", dark: "rgba(155,89,182,0.12)" },
-  case_004: { primary: "#E74C3C", glow: "rgba(231,76,60,0.35)",  bg: "rgba(231,76,60,0.06)",  dark: "rgba(231,76,60,0.12)"  },
+// ─── Per-case accent palette ──────────────────────────────────────────────────
+const CASE_ACCENTS: Record<string, {
+  primary: string; glow: string; bg: string; dark: string; rgb: string;
+}> = {
+  case_001: { primary: "#D4944A", glow: "rgba(212,148,74,0.38)", bg: "rgba(212,148,74,0.055)", dark: "rgba(212,148,74,0.10)", rgb: "212,148,74" },
+  case_002: { primary: "#2ABAC8", glow: "rgba(42,186,200,0.38)",  bg: "rgba(42,186,200,0.055)",  dark: "rgba(42,186,200,0.10)",  rgb: "42,186,200" },
+  case_003: { primary: "#A855C8", glow: "rgba(168,85,200,0.38)",  bg: "rgba(168,85,200,0.055)",  dark: "rgba(168,85,200,0.10)",  rgb: "168,85,200" },
+  case_004: { primary: "#E0304C", glow: "rgba(224,48,76,0.38)",   bg: "rgba(224,48,76,0.055)",   dark: "rgba(224,48,76,0.10)",   rgb: "224,48,76" },
 };
-
 const DEFAULT_ACCENT = CASE_ACCENTS["case_001"];
-
-const DIFFICULTY_LABELS_AR = ["سهل", "متوسط", "صعب", "خبير"];
-const DIFFICULTY_LABELS_EN = ["Easy", "Medium", "Hard", "Expert"];
 
 const CASE_LOCATIONS_AR: Record<string, string> = {
   case_001: "مختبر TechNova • دبي",
@@ -26,14 +25,12 @@ const CASE_LOCATIONS_AR: Record<string, string> = {
   case_003: "القصر الكبير • الإسكندرية",
   case_004: "بورصة العملات • أبوظبي",
 };
-
 const CASE_LOCATIONS_EN: Record<string, string> = {
   case_001: "TechNova Lab • Dubai",
   case_002: "Law Firm HQ • Beirut",
   case_003: "Grand Manor • Alexandria",
   case_004: "Crypto Exchange • Abu Dhabi",
 };
-
 const CASE_SUBTITLES_EN: Record<string, string> = {
   case_001: "Tech lab. Dark night. A drugged scientist.",
   case_002: "Ancient museum. Locked room. A deceived curator.",
@@ -41,157 +38,122 @@ const CASE_SUBTITLES_EN: Record<string, string> = {
   case_004: "Luxury yacht. Power outage. A billionaire vanishes at sea.",
 };
 
-// ─── Cinematic Overlays ──────────────────────────────────────────────────────
-function FilmGrain() {
-  return <div className="film-grain" aria-hidden="true" />;
+// ─── Atmospheric background elements ─────────────────────────────────────────
+function AtmosphericBg({ activeAccent }: { activeAccent: string }) {
+  return (
+    <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+      {/* Deep void base + subtle grid */}
+      <div className="absolute inset-0 void-grid" style={{ opacity: 0.5 }} />
+
+      {/* Venetian blind shafts */}
+      <div className="absolute inset-0 venetian-shadow" />
+
+      {/* Central atmospheric glow — responds to hovered case */}
+      <motion.div
+        animate={{ opacity: [0.35, 0.60, 0.35] }}
+        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+        style={{
+          position: "absolute",
+          top: "-5%", left: "50%", transform: "translateX(-50%)",
+          width: "140%", height: "70%",
+          background: `radial-gradient(ellipse 55% 45% at 50% 0%, ${activeAccent}08 0%, transparent 65%)`,
+          filter: "blur(40px)",
+          transition: "background 0.8s ease",
+        }}
+      />
+
+      {/* Orbiting neon fragments */}
+      {[...Array(6)].map((_, i) => (
+        <motion.div
+          key={i}
+          animate={{ y: [0, -20 - i * 8, 0], x: [0, (i % 2 === 0 ? 1 : -1) * 6, 0], opacity: [0.08, 0.18, 0.08] }}
+          transition={{ duration: 7 + i * 1.5, repeat: Infinity, ease: "easeInOut", delay: i * 0.9 }}
+          style={{
+            position: "absolute",
+            width: 1.5, height: 1.5,
+            borderRadius: "50%",
+            background: activeAccent,
+            left: `${12 + i * 15}%`,
+            top: `${25 + (i * 11) % 55}%`,
+          }}
+        />
+      ))}
+
+      {/* Diagonal scanlines — film noir effect */}
+      <div className="absolute inset-0" style={{
+        background: "repeating-linear-gradient(-55deg, transparent 0px, transparent 18px, rgba(0,0,0,0.022) 18px, rgba(0,0,0,0.022) 19px)",
+        opacity: 0.6,
+      }} />
+
+      {/* Vignette */}
+      <div style={{
+        position: "absolute", inset: 0,
+        background: "radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,0.82) 100%)",
+      }} />
+    </div>
+  );
 }
 
-function ScanLines() {
-  return <div className="scan-lines" aria-hidden="true" />;
-}
-
-// ─── Dust motes ──────────────────────────────────────────────────────────────
+// ─── Dust motes ───────────────────────────────────────────────────────────────
 function DustMotes() {
   return (
     <div className="absolute inset-0 pointer-events-none overflow-hidden z-[1]" aria-hidden="true">
-      {Array.from({ length: 8 }).map((_, i) => (
+      {[...Array(9)].map((_, i) => (
         <div
           key={i}
           className="dust-mote"
           style={{
-            left: `${10 + (i * 12) % 80}%`,
-            top: `${60 + (i * 7) % 35}%`,
-            animationDelay: `${i * 1.2}s`,
-            animationDuration: `${6 + (i % 3) * 3}s`,
-            width: `${1.5 + (i % 2)}px`,
-            height: `${1.5 + (i % 2)}px`,
-          }}
+            left: `${8 + (i * 11) % 82}%`,
+            top: `${55 + (i * 7) % 40}%`,
+            "--dur": `${7 + (i % 4) * 2.5}s`,
+            animationDelay: `${i * 1.1}s`,
+            width: `${1.5 + (i % 2) * 0.5}px`,
+            height: `${1.5 + (i % 2) * 0.5}px`,
+          } as React.CSSProperties}
         />
       ))}
     </div>
   );
 }
 
-// ─── Cinematic Background ────────────────────────────────────────────────────
-function CinematicBg() {
-  return (
-    <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-      {/* Scanning line */}
-      <motion.div
-        animate={{ top: ["-10%", "110%"] }}
-        transition={{ duration: 7, repeat: Infinity, ease: "linear" }}
-        style={{
-          position: "absolute", left: "10%", right: "10%", height: 1.5,
-          background: "linear-gradient(90deg, transparent, rgba(212,148,74,0.06), transparent)",
-          filter: "blur(1px)",
-        }}
-      />
-      {/* Floating evidence particles */}
-      {["🔍", "📸", "🔬", "📜", "💻", "📀", "🔑", "📝", "🧪", "🗝️", "📎"].map((emoji, i) => (
-        <motion.div
-          key={i}
-          style={{ position: "absolute", fontSize: 9 + (i % 4) * 3, opacity: 0.06, left: `${(i * 7 + 3) % 100}%` }}
-          animate={{
-            y: [-30 - i * 20, -120 - i * 40],
-            x: [0, (i % 2 === 0 ? 1 : -1) * (8 + i * 4)],
-            opacity: [0, 0.1, 0.06, 0],
-            rotate: [0, 360],
-          }}
-          transition={{ duration: 10 + (i % 5) * 4, repeat: Infinity, delay: i * 0.6, ease: "linear" }}
-        >
-          {emoji}
-        </motion.div>
-      ))}
-
-      {/* Floating polaroid evidence squares */}
-      {Array.from({ length: 5 }).map((_, i) => (
-        <motion.div
-          key={`polaroid-${i}`}
-          style={{
-            position: "absolute",
-            width: 28 + (i % 3) * 12,
-            height: 28 + (i % 3) * 12,
-            borderRadius: 2,
-            background: "rgba(212,148,74,0.02)",
-            border: "1px solid rgba(212,148,74,0.04)",
-            left: `${(i * 18 + 4) % 92}%`,
-            top: `${20 + (i * 11) % 60}%`,
-            transform: `rotate(${(i % 3 - 1) * 8}deg)`,
-          }}
-          animate={{
-            y: [0, -8 - i * 3, 0],
-            rotate: [(i % 3 - 1) * 8, (i % 3 - 1) * 8 + 4, (i % 3 - 1) * 8],
-            opacity: [0.3, 0.6, 0.3],
-          }}
-          transition={{ duration: 5 + i, repeat: Infinity, ease: "easeInOut", delay: i * 0.8 }}
-        >
-          <div style={{
-            position: "absolute", bottom: 3, left: "50%", transform: "translateX(-50%)",
-            width: "60%", height: 1.5, background: "rgba(212,148,74,0.08)", borderRadius: 999,
-          }} />
-        </motion.div>
-      ))}
-    </div>
-  );
-}
-
-function VignetteOverlay() {
-  return (
-    <div className="absolute inset-0 pointer-events-none z-[1]" aria-hidden="true">
-      {/* Warm top glow */}
-      <motion.div
-        animate={{ opacity: [0.12, 0.25, 0.12] }}
-        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-        style={{
-          position: "absolute", top: 0, left: 0, right: 0, height: "60%",
-          background: "linear-gradient(180deg, rgba(212,148,74,0.07) 0%, transparent 100%)",
-        }}
-      />
-      {/* Central dramatic glow */}
-      <motion.div
-        animate={{ opacity: [0.15, 0.4, 0.15], scale: [1, 1.05, 1] }}
-        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-        style={{
-          position: "absolute", top: "3%", left: "50%", transform: "translateX(-50%)",
-          width: 700, height: 450,
-          borderRadius: "50%",
-          background: "radial-gradient(ellipse, rgba(212,148,74,0.08) 0%, transparent 70%)",
-          filter: "blur(70px)",
-        }}
-      />
-      {/* Venetian blind shadows */}
-      <div className="venetian-shadow" />
-      {/* Vignette */}
-      <div style={{
-        position: "absolute", inset: 0,
-        background: "radial-gradient(ellipse at center, transparent 20%, rgba(0,0,0,0.85) 100%)",
-      }} />
-      {/* Grid texture */}
-      <div style={{
-        position: "absolute", inset: 0,
-        backgroundImage: "linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px)",
-        backgroundSize: "50px 50px",
-        opacity: 0.25,
-      }} />
-    </div>
-  );
-}
-
-// ─── Typewriter ───────────────────────────────────────────────────────────────
-function useTypewriter(text: string, speed = 25) {
+// ─── Typewriter hook ──────────────────────────────────────────────────────────
+function useTypewriter(text: string, speed = 22) {
   const [displayed, setDisplayed] = useState("");
   useEffect(() => {
     setDisplayed("");
     if (!text) return;
     let idx = 0;
-    const interval = setInterval(() => {
+    const iv = setInterval(() => {
       idx++;
       setDisplayed(text.slice(0, idx));
-      if (idx >= text.length) clearInterval(interval);
+      if (idx >= text.length) clearInterval(iv);
     }, speed);
-    return () => clearInterval(interval);
+    return () => clearInterval(iv);
   }, [text, speed]);
   return displayed;
+}
+
+// ─── Floating particles for solved cases ─────────────────────────────────────
+function SolvedParticles({ color }: { color: string }) {
+  return (
+    <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+      {[...Array(5)].map((_, i) => (
+        <motion.div
+          key={i}
+          animate={{ y: [0, -18, 0], opacity: [0.3, 0.7, 0.3] }}
+          transition={{ duration: 3 + i * 0.7, repeat: Infinity, delay: i * 0.5, ease: "easeInOut" }}
+          style={{
+            position: "absolute",
+            width: 2, height: 2,
+            borderRadius: "50%",
+            background: color,
+            left: `${20 + i * 15}%`,
+            bottom: `${8 + i * 5}%`,
+          }}
+        />
+      ))}
+    </div>
+  );
 }
 
 // ─── Case Card ────────────────────────────────────────────────────────────────
@@ -201,173 +163,211 @@ interface CaseCardProps {
   isUnlocked: boolean;
   onSelect: (id: string) => void;
   language: "ar" | "en";
+  onHover: (accent: string) => void;
 }
 
-function CaseCard({ caseData, index, isUnlocked, onSelect, language }: CaseCardProps) {
+function CaseCard({ caseData, index, isUnlocked, onSelect, language, onHover }: CaseCardProps) {
   const accent = CASE_ACCENTS[caseData.id] ?? DEFAULT_ACCENT;
   const isAr = language === "ar";
   const [isHovered, setIsHovered] = useState(false);
-  const [progress, setProgress] = useState<CaseProgress>({
-    isCompleted: false, stars: 0, finalScore: 0, completedAt: null,
-  });
+  const [progress, setProgress] = useState<CaseProgress>({ isCompleted: false, stars: 0, finalScore: 0, completedAt: null });
   const [progressReady, setProgressReady] = useState(false);
+
+  // Tilt effect
+  const mouseX = useMotionValue(0.5);
+  const mouseY = useMotionValue(0.5);
+  const rotateX = useTransform(mouseY, [0, 1], [3, -3]);
+  const rotateY = useTransform(mouseX, [0, 1], [-4, 4]);
+  const cardRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     setProgress(getCaseProgress(caseData.id));
     setProgressReady(true);
   }, [caseData.id]);
 
+  const handleMouseMove = (e: React.MouseEvent<HTMLButtonElement>) => {
+    if (!cardRef.current || !isUnlocked) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    mouseX.set((e.clientX - rect.left) / rect.width);
+    mouseY.set((e.clientY - rect.top) / rect.height);
+  };
+
+  const handleMouseLeave = () => {
+    mouseX.set(0.5);
+    mouseY.set(0.5);
+    setIsHovered(false);
+  };
+
   const evidenceCount = caseData.evidence?.length ?? 0;
+  const diffScore = caseData.meta.difficulty_score ?? 1;
+  const location = isAr ? (CASE_LOCATIONS_AR[caseData.id] ?? "") : (CASE_LOCATIONS_EN[caseData.id] ?? "");
 
   const statusBadge = (() => {
-    if (!isUnlocked) return { label: isAr ? "مقفل" : "LOCKED", color: "rgba(107,114,128,0.8)", icon: "🔒" };
-    if (progressReady && progress.isCompleted) return { label: isAr ? "مكتملة" : "SOLVED", color: "rgba(34,197,94,0.8)", icon: "✓" };
-    return { label: isAr ? "متاحة" : "ACTIVE", color: accent.primary, icon: "◉" };
+    if (!isUnlocked) return { label: isAr ? "مقفل" : "LOCKED", color: "rgba(107,104,96,0.75)", icon: "🔒" };
+    if (progressReady && progress.isCompleted) return { label: isAr ? "محلولة" : "SOLVED", color: "rgba(36,184,92,0.85)", icon: "✓" };
+    return { label: isAr ? "نشطة" : "ACTIVE", color: accent.primary, icon: "◉" };
   })();
 
-  const location = isAr
-    ? (CASE_LOCATIONS_AR[caseData.id] ?? "")
-    : (CASE_LOCATIONS_EN[caseData.id] ?? "");
-
-  const diffScore = caseData.meta.difficulty_score ?? 1;
-
-  // Enters from alternating sides for dramatic effect
-  const enterX = index % 2 === 0 ? -60 : 60;
+  const enterX = index % 2 === 0 ? -50 : 50;
 
   return (
     <motion.button
-      initial={{ opacity: 0, x: enterX, y: 30, rotate: index % 2 === 0 ? -2 : 2 }}
-      animate={{ opacity: 1, x: 0, y: 0, rotate: 0 }}
-      transition={{
-        duration: 0.5,
-        delay: index * 0.13,
-        ease: [0.16, 1, 0.3, 1],
-      }}
-      whileHover={isUnlocked ? { y: -10, scale: 1.025, rotate: 0 } : {}}
-      whileTap={isUnlocked ? { scale: 0.96 } : {}}
-      onClick={() => isUnlocked && onSelect(caseData.id)}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      disabled={!isUnlocked}
-      className="w-full text-left rounded-2xl relative overflow-hidden"
+      ref={cardRef}
+      initial={{ opacity: 0, x: enterX, y: 20 }}
+      animate={{ opacity: 1, x: 0, y: 0 }}
+      transition={{ duration: 0.55, delay: 0.12 + index * 0.12, ease: [0.16, 1, 0.3, 1] }}
       style={{
+        rotateX: isUnlocked ? rotateX : 0,
+        rotateY: isUnlocked ? rotateY : 0,
+        transformPerspective: 800,
+        transformStyle: "preserve-3d",
+      }}
+      whileHover={isUnlocked ? { y: -8, scale: 1.018 } : {}}
+      whileTap={isUnlocked ? { scale: 0.97 } : {}}
+      onClick={() => isUnlocked && onSelect(caseData.id)}
+      onMouseMove={handleMouseMove}
+      onMouseEnter={() => { setIsHovered(true); if (isUnlocked) onHover(accent.primary); }}
+      onMouseLeave={handleMouseLeave}
+      disabled={!isUnlocked}
+      className="w-full text-left relative overflow-hidden holo-shimmer"
+      style={{
+        borderRadius: 20,
         background: isUnlocked
-          ? `linear-gradient(145deg, ${accent.bg}, rgba(0,0,0,0.35))`
+          ? `linear-gradient(148deg, ${accent.bg} 0%, rgba(8,8,14,0.94) 55%, rgba(4,4,8,0.98) 100%)`
           : "rgba(255,255,255,0.012)",
-        border: `1px solid ${isUnlocked ? accent.primary + "35" : "rgba(255,255,255,0.03)"}`,
+        border: `1px solid ${isUnlocked ? accent.primary + "28" : "rgba(255,255,255,0.04)"}`,
         cursor: isUnlocked ? "pointer" : "not-allowed",
-        opacity: isUnlocked ? 1 : 0.3,
+        opacity: isUnlocked ? 1 : 0.28,
         textAlign: isAr ? "right" : "left",
         boxShadow: isUnlocked
           ? isHovered
-            ? `0 16px 56px ${accent.glow}, inset 0 0 80px ${accent.bg}`
-            : `0 4px 20px ${accent.glow.replace("0.35", "0.1")}`
-          : "none",
-        transition: "box-shadow 0.4s ease",
-      }}
+            ? `0 20px 60px ${accent.glow}, 0 8px 24px rgba(0,0,0,0.70), inset 0 1px 0 rgba(255,255,255,0.05)`
+            : `0 6px 28px rgba(0,0,0,0.60), 0 0 0 1px ${accent.primary}08, inset 0 1px 0 rgba(255,255,255,0.03)`
+          : "0 2px 8px rgba(0,0,0,0.40)",
+        transition: "box-shadow 0.45s ease, border-color 0.45s ease",
+      } as React.CSSProperties}
       dir={isAr ? "rtl" : "ltr"}
       aria-label={`${isAr ? caseData.meta.title : caseData.meta.title_en} — ${statusBadge.label}`}
     >
-      {/* Red thumbtack pin */}
-      {isUnlocked && (
-        <motion.div
-          animate={isHovered ? { scale: 1.15 } : { scale: 1 }}
-          transition={{ duration: 0.2 }}
-          className="absolute rounded-full z-10"
-          style={{
-            width: 10, height: 10,
-            background: "radial-gradient(circle at 35% 35%, #ef4444, #b91c1c)",
-            boxShadow: "0 1px 3px rgba(0,0,0,0.4), inset 0 1px 1px rgba(255,255,255,0.15)",
-            top: 12,
-            [isAr ? "right" : "left"]: 12,
-          }}
-        >
-          <div style={{
-            position: "absolute", top: -4, left: "50%", transform: "translateX(-50%)",
-            width: 1.5, height: 6,
-            background: "linear-gradient(to bottom, #6B7280, transparent)",
-            borderRadius: 999,
-          }} />
-        </motion.div>
-      )}
-
-      {/* Glow border on hover */}
-      {isUnlocked && isHovered && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          className="absolute inset-0 rounded-2xl pointer-events-none"
-          style={{
-            boxShadow: `inset 0 0 50px ${accent.glow.replace("0.35", "0.05")}`,
-          }}
-        />
-      )}
+      {/* Solved state particles */}
+      {progressReady && progress.isCompleted && <SolvedParticles color={accent.primary} />}
 
       {/* Case number watermark */}
       <motion.div
-        animate={isHovered ? { opacity: 0.04, scale: 1 } : { opacity: 0, scale: 0.8 }}
-        transition={{ duration: 0.4 }}
+        animate={isHovered ? { opacity: 0.045, x: isAr ? -8 : 8 } : { opacity: 0, x: 0 }}
+        transition={{ duration: 0.5 }}
         className="absolute font-mono font-black pointer-events-none select-none"
         style={{
-          fontSize: 120, color: accent.primary,
-          [isAr ? "left" : "right"]: -10, bottom: -20, lineHeight: 1,
+          fontSize: 110, color: accent.primary,
+          [isAr ? "left" : "right"]: -8, bottom: -16,
+          lineHeight: 1, letterSpacing: "-0.05em",
         }}
+        aria-hidden="true"
       >
         {String(caseData.meta.sort_order ?? index + 1).padStart(2, "0")}
       </motion.div>
 
-      {/* Top folder tab accent */}
-      <div
-        className="absolute top-0 rounded-t-2xl"
+      {/* Top accent bar — folder tab */}
+      <motion.div
+        animate={isHovered && isUnlocked ? { scaleX: 1 } : { scaleX: 0.6 }}
+        transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+        className="absolute top-0 rounded-t-[20px]"
         style={{
           [isAr ? "right" : "left"]: 20,
-          [isAr ? "left" : "right"]: "auto",
-          width: "45%",
-          height: 3,
-          background: isUnlocked
-            ? `linear-gradient(90deg, ${accent.primary}, ${accent.primary}33, transparent)`
-            : "rgba(255,255,255,0.03)",
+          width: "42%", height: 2.5,
+          background: `linear-gradient(${isAr ? "270deg" : "90deg"}, ${accent.primary}, ${accent.primary}55, transparent)`,
+          transformOrigin: isAr ? "right" : "left",
         }}
       />
 
+      {/* Inner glow border on hover */}
+      <AnimatePresence>
+        {isHovered && isUnlocked && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              borderRadius: 20,
+              boxShadow: `inset 0 0 60px ${accent.bg}`,
+              border: `1px solid ${accent.primary}38`,
+            }}
+          />
+        )}
+      </AnimatePresence>
+
+      {/* Red thumbtack pin */}
+      {isUnlocked && (
+        <motion.div
+          animate={isHovered ? { scale: 1.2, rotate: -5 } : { scale: 1, rotate: 0 }}
+          transition={{ duration: 0.25, ease: [0.34, 1.56, 0.64, 1] }}
+          className="absolute z-10"
+          style={{
+            width: 11, height: 11, top: 14,
+            [isAr ? "right" : "left"]: 14,
+          }}
+        >
+          <div style={{
+            width: 11, height: 11, borderRadius: "50%",
+            background: "radial-gradient(circle at 35% 32%, #f87171, #dc2626 55%, #991b1b)",
+            boxShadow: "0 2px 6px rgba(0,0,0,0.55), 0 0 10px rgba(220,38,38,0.35), inset 0 1px 1px rgba(255,255,255,0.20)",
+            position: "relative",
+          }}>
+            <div style={{
+              position: "absolute", top: -5, left: "50%", transform: "translateX(-50%)",
+              width: 1.5, height: 6,
+              background: "linear-gradient(to bottom, rgba(107,114,128,0.7), transparent)",
+              borderRadius: 999,
+            }} />
+          </div>
+        </motion.div>
+      )}
+
+      {/* Content */}
       <div className="p-5 pt-6">
-        {/* Row 1: case ID + status */}
+        {/* Row 1: file label + status */}
         <div className="flex items-start justify-between mb-3">
           <div className="flex flex-col gap-1.5">
-            <motion.div
-              animate={isHovered ? { x: isAr ? -4 : 4 } : {}}
-              transition={{ duration: 0.2 }}
-              className="flex items-center gap-2"
-            >
-              <span
-                className="font-mono font-bold rounded px-2 py-0.5"
+            {/* File badge row */}
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="font-mono font-bold rounded-md px-2 py-0.5"
                 style={{
                   background: `${accent.primary}12`,
                   color: accent.primary,
-                  fontSize: 9,
-                  letterSpacing: "0.1em",
-                  border: `1px solid ${accent.primary}25`,
-                }}
-              >
+                  fontSize: 8.5, letterSpacing: "0.12em",
+                  border: `1px solid ${accent.primary}22`,
+                }}>
                 {isAr ? "ملف" : "FILE"} #{String(caseData.meta.sort_order ?? index + 1).padStart(2, "0")}
               </span>
+
+              {/* Stars */}
               {progressReady && progress.stars > 0 && (
-                <motion.span
-                  initial={{ scale: 0 }}
-                  animate={{ scale: 1 }}
-                  style={{ color: "#fbbf24", fontSize: 10 }}
+                <motion.div
+                  initial={{ scale: 0, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  transition={{ type: "spring", stiffness: 400, damping: 15 }}
+                  style={{ color: "#fbbf24", fontSize: 11, letterSpacing: "0.06em" }}
                 >
-                  {"★".repeat(progress.stars)}
-                </motion.span>
+                  {"★".repeat(progress.stars)}{"☆".repeat(3 - progress.stars)}
+                </motion.div>
               )}
-            </motion.div>
+            </div>
 
-            <h2 className="font-bold leading-tight" style={{ color: "#F3F4F6", fontSize: 17 }}>
+            {/* Title */}
+            <motion.h2
+              animate={isHovered ? { x: isAr ? -4 : 4 } : { x: 0 }}
+              transition={{ duration: 0.22 }}
+              className="font-bold leading-tight"
+              style={{ color: "#F0EBE2", fontSize: 17, letterSpacing: isAr ? "0" : "-0.02em" }}
+            >
               {isAr ? caseData.meta.title : (caseData.meta.title_en || caseData.meta.title)}
-            </h2>
+            </motion.h2>
 
+            {/* Subtitle */}
             <motion.p
-              animate={isHovered ? { opacity: 1 } : { opacity: 0.6 }}
+              animate={isHovered ? { opacity: 1 } : { opacity: 0.58 }}
+              transition={{ duration: 0.22 }}
               className="line-clamp-2"
               style={{ color: accent.primary, fontSize: 11.5, lineHeight: 1.5 }}
             >
@@ -377,100 +377,110 @@ function CaseCard({ caseData, index, isUnlocked, onSelect, language }: CaseCardP
 
           {/* Status badge */}
           <motion.div
-            animate={isHovered && isUnlocked ? { scale: 1.06 } : {}}
-            className="flex-shrink-0 flex items-center gap-1.5 rounded-full px-3 py-1.5"
+            animate={isHovered && isUnlocked ? { scale: 1.06 } : { scale: 1 }}
+            className="status-badge flex-shrink-0"
             style={{
-              background: `${statusBadge.color}12`,
-              border: `1px solid ${statusBadge.color}35`,
               color: statusBadge.color,
+              borderColor: `${statusBadge.color}35`,
+              background: `${statusBadge.color}10`,
+              marginTop: 2,
             }}
           >
-            <span style={{ fontSize: 10 }}>{statusBadge.icon}</span>
-            <span className="font-mono font-bold" style={{ fontSize: 8.5, letterSpacing: "0.06em" }}>
-              {statusBadge.label}
-            </span>
+            <span style={{ fontSize: 9 }}>{statusBadge.icon}</span>
+            <span>{statusBadge.label}</span>
           </motion.div>
         </div>
 
         {/* Row 2: location */}
-        <div className="flex items-center gap-1.5 mb-4">
-          <span style={{ fontSize: 12 }}>📍</span>
-          <span className="font-mono" style={{ color: "rgba(156,163,175,0.7)", fontSize: 10.5, letterSpacing: "0.04em" }}>
+        <div className="flex items-center gap-2 mb-4">
+          <svg width="10" height="12" viewBox="0 0 10 12" fill="none" aria-hidden="true">
+            <path d="M5 0C2.24 0 0 2.24 0 5c0 3.75 5 7 5 7s5-3.25 5-7c0-2.76-2.24-5-5-5zm0 6.5A1.5 1.5 0 1 1 5 3.5a1.5 1.5 0 0 1 0 3z"
+              fill={`${accent.primary}70`} />
+          </svg>
+          <span className="font-mono" style={{ color: "rgba(176,172,164,0.60)", fontSize: 10, letterSpacing: "0.04em" }}>
             {location}
           </span>
         </div>
 
         {/* Row 3: meta grid */}
-        <div className="grid grid-cols-3 gap-3">
-          <div className="rounded-lg p-2.5" style={{ background: "rgba(0,0,0,0.25)", border: "1px solid rgba(255,255,255,0.03)" }}>
-            <span style={{ color: "#6B7280", fontSize: 8, letterSpacing: "0.08em" }}>
-              {isAr ? "الصعوبة" : "DIFFICULTY"}
-            </span>
-            <div className="flex items-center gap-1 mt-1.5">
-              {Array.from({ length: 4 }).map((_, i) => (
+        <div className="grid grid-cols-3 gap-2.5 mb-1">
+          {/* Difficulty */}
+          <div className="rounded-xl p-2.5" style={{
+            background: "rgba(0,0,0,0.32)", border: "1px solid rgba(255,255,255,0.035)",
+          }}>
+            <span className="label-micro block mb-1.5">{isAr ? "الصعوبة" : "DIFFICULTY"}</span>
+            <div className="flex items-center gap-1 mt-1">
+              {[...Array(4)].map((_, i) => (
                 <motion.div
                   key={i}
-                  className="rounded-full"
-                  animate={isHovered && i < diffScore ? { scale: [1, 1.4, 1] } : {}}
-                  transition={{ duration: 0.3, delay: i * 0.06 }}
+                  animate={isHovered && i < diffScore ? { scale: [1, 1.5, 1] } : {}}
+                  transition={{ duration: 0.3, delay: i * 0.07 }}
                   style={{
-                    width: 5, height: 5,
-                    background: i < diffScore ? accent.primary : "rgba(255,255,255,0.06)",
+                    width: 5, height: 5, borderRadius: "50%",
+                    background: i < diffScore
+                      ? `radial-gradient(circle, ${accent.primary}, ${accent.primary}99)`
+                      : "rgba(255,255,255,0.07)",
+                    boxShadow: i < diffScore ? `0 0 6px ${accent.primary}60` : "none",
                   }}
                 />
               ))}
             </div>
           </div>
-          <div className="rounded-lg p-2.5" style={{ background: "rgba(0,0,0,0.25)", border: "1px solid rgba(255,255,255,0.03)" }}>
-            <span style={{ color: "#6B7280", fontSize: 8, letterSpacing: "0.08em" }}>
-              {isAr ? "الوقت" : "DURATION"}
-            </span>
-            <div className="flex items-center gap-1 mt-1.5">
-              <span style={{ fontSize: 11 }}>⏱</span>
+
+          {/* Duration */}
+          <div className="rounded-xl p-2.5" style={{
+            background: "rgba(0,0,0,0.32)", border: "1px solid rgba(255,255,255,0.035)",
+          }}>
+            <span className="label-micro block mb-1.5">{isAr ? "المدة" : "DURATION"}</span>
+            <div className="flex items-center gap-1 mt-1">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+                <circle cx="5" cy="5" r="4.5" stroke={accent.primary} strokeWidth="0.8" strokeOpacity="0.5"/>
+                <path d="M5 2.5v2.5l1.5 1.5" stroke={accent.primary} strokeWidth="0.9" strokeLinecap="round" strokeOpacity="0.75"/>
+              </svg>
               <span className="font-mono font-bold" style={{ color: "#D1D5DB", fontSize: 11 }}>
-                {caseData.meta.estimated_time_minutes} {isAr ? "د" : "min"}
+                {caseData.meta.estimated_time_minutes}{isAr ? "د" : "m"}
               </span>
             </div>
           </div>
-          <div className="rounded-lg p-2.5" style={{ background: "rgba(0,0,0,0.25)", border: "1px solid rgba(255,255,255,0.03)" }}>
-            <span style={{ color: "#6B7280", fontSize: 8, letterSpacing: "0.08em" }}>
-              {isAr ? "الأدلة" : "CLUES"}
-            </span>
-            <div className="flex items-center gap-1 mt-1.5">
-              <span style={{ fontSize: 11 }}>📎</span>
-              <span className="font-mono font-bold" style={{ color: "#D1D5DB", fontSize: 11 }}>
-                {evidenceCount}
-              </span>
+
+          {/* Clues */}
+          <div className="rounded-xl p-2.5" style={{
+            background: "rgba(0,0,0,0.32)", border: "1px solid rgba(255,255,255,0.035)",
+          }}>
+            <span className="label-micro block mb-1.5">{isAr ? "الأدلة" : "CLUES"}</span>
+            <div className="flex items-center gap-1 mt-1">
+              <span style={{ fontSize: 9 }}>📎</span>
+              <span className="font-mono font-bold" style={{ color: "#D1D5DB", fontSize: 11 }}>{evidenceCount}</span>
             </div>
           </div>
         </div>
 
-        {/* Progress bar (if completed) */}
+        {/* Completion progress line */}
         {progressReady && progress.isCompleted && (
           <motion.div
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: 1 }}
-            transition={{ delay: 0.2, duration: 0.4 }}
+            initial={{ scaleX: 0 }} animate={{ scaleX: 1 }}
+            transition={{ delay: 0.25, duration: 0.5, ease: [0.16,1,0.3,1] }}
             className="mt-3 rounded-full overflow-hidden"
-            style={{ transformOrigin: isAr ? "right" : "left", height: 2, background: "rgba(255,255,255,0.04)" }}
+            style={{ height: 2, background: "rgba(255,255,255,0.04)", transformOrigin: isAr ? "right" : "left" }}
           >
-            <div style={{ width: "100%", height: "100%", background: "#22c55e" }} />
+            <div style={{ width: "100%", height: "100%",
+              background: `linear-gradient(90deg, ${accent.primary}, ${accent.primary}44)`,
+            }} />
           </motion.div>
         )}
       </div>
 
-      {/* Hover accent border bottom */}
-      {isUnlocked && (
-        <motion.div
-          animate={isHovered ? { scaleX: 1 } : { scaleX: 0 }}
-          transition={{ duration: 0.3 }}
-          className="absolute bottom-0 left-0 right-0 h-[1.5px]"
-          style={{
-            background: `linear-gradient(90deg, transparent, ${accent.primary}, transparent)`,
-            transformOrigin: isAr ? "right" : "left",
-          }}
-        />
-      )}
+      {/* Bottom edge glow on hover */}
+      <motion.div
+        animate={isHovered && isUnlocked ? { scaleX: 1, opacity: 1 } : { scaleX: 0, opacity: 0 }}
+        transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+        className="absolute bottom-0 left-0 right-0"
+        style={{
+          height: 1.5,
+          background: `linear-gradient(90deg, transparent, ${accent.primary}80, transparent)`,
+          transformOrigin: "center",
+        }}
+      />
     </motion.button>
   );
 }
@@ -484,10 +494,7 @@ export default function CaseSelectScreen({ onCaseSelect }: CaseSelectScreenProps
   const { currentLanguage, playClick, t } = useSettings();
   const isAr = currentLanguage === "ar";
 
-  const cases = useMemo(
-    () => (casesFile as unknown as CasesFile)?.cases ?? [],
-    []
-  );
+  const cases = useMemo(() => (casesFile as unknown as CasesFile)?.cases ?? [], []);
   const allIds = useMemo(() => cases.map((c) => c.id), [cases]);
 
   const [totalStars, setTotalStars] = useState(0);
@@ -495,17 +502,17 @@ export default function CaseSelectScreen({ onCaseSelect }: CaseSelectScreenProps
   const [resetKey, setResetKey] = useState(0);
   const [showTutorial, setShowTutorial] = useState(false);
   const [logoLoaded, setLogoLoaded] = useState(false);
+  const [activeAccent, setActiveAccent] = useState("#D4944A");
 
   const subtitleText = isAr
     ? `${cases.length} قضايا غامضة تنتظر محققاً شجاعاً لكشفها`
     : `${cases.length} mysterious cases await a brave detective`;
-
-  const typedSubtitle = useTypewriter(subtitleText, 20);
+  const typedSubtitle = useTypewriter(subtitleText, 22);
 
   useEffect(() => {
     const stars = allIds.reduce((acc, id) => acc + getCaseProgress(id).stars, 0);
     setTotalStars(stars);
-  }, [allIds]);
+  }, [allIds, resetKey]);
 
   const handleSelect = useCallback((caseId: string) => {
     playClick();
@@ -521,251 +528,234 @@ export default function CaseSelectScreen({ onCaseSelect }: CaseSelectScreenProps
 
   return (
     <div
-      className="h-[100dvh] w-full flex flex-col overflow-x-hidden overflow-y-auto noir-scroll-contain relative select-none"
-      style={{
-        background: "var(--noir-bg, #0D0D0D)",
-        fontFamily: "var(--font-cairo), 'Cairo', 'Noto Sans Arabic', system-ui, sans-serif",
-      }}
+      className="h-[100dvh] w-full flex flex-col overflow-x-hidden overflow-y-auto noir-scroll-contain relative select-none desk-surface"
+      style={{ fontFamily: "var(--font-cairo), 'Cairo', 'Noto Sans Arabic', system-ui, sans-serif" }}
     >
-      {/* Cinematic overlays */}
-      <FilmGrain />
-      <ScanLines />
-      <CinematicBg />
+      {/* ── Atmospheric overlays ── */}
+      <div className="film-grain" aria-hidden="true" />
+      <div className="scan-lines" aria-hidden="true" />
+      <AtmosphericBg activeAccent={activeAccent} />
       <DustMotes />
-      <VignetteOverlay />
-      <div className="desk-lamp-glow" />
+      <div className="desk-lamp-glow" aria-hidden="true" />
 
-      <div className="relative z-[2] flex flex-col max-w-lg mx-auto w-full min-h-screen px-4">
-        {/* ── Dramatic Header ── */}
+      <div className="relative z-[3] flex flex-col max-w-lg mx-auto w-full min-h-screen px-4">
+
+        {/* ── Cinematic Header ── */}
         <motion.header
-          initial={{ opacity: 0, y: -30 }}
+          initial={{ opacity: 0, y: -24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="pt-14 pb-5 text-center"
+          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+          className="pt-12 pb-4 text-center"
         >
-          {/* Logo with cinematic presence */}
+          {/* Logo + Tutorial row */}
           <motion.div
-            initial={{ scale: 0.6, opacity: 0, rotate: -8 }}
+            initial={{ scale: 0.7, opacity: 0, rotate: -6 }}
             animate={{ scale: 1, opacity: 1, rotate: 0 }}
-            transition={{ duration: 0.7, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
-            className="mb-7"
+            transition={{ duration: 0.75, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
+            className="mb-6"
           >
-            <div className="flex items-center justify-center gap-4">
-              {/* Icon with pulsing ring */}
-              <motion.div
-                animate={{ rotate: [0, -2, 2, -1, 0] }}
-                transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-                style={{
-                  width: 96, height: 96,
-                  borderRadius: 26,
-                  background: "linear-gradient(145deg, rgba(212,148,74,0.18), rgba(212,148,74,0.03))",
-                  border: "2px solid rgba(212,148,74,0.4)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  overflow: "hidden",
-                  boxShadow: "0 0 60px rgba(212,148,74,0.2), 0 0 120px rgba(212,148,74,0.08), inset 0 0 30px rgba(212,148,74,0.04)",
-                  position: "relative",
-                }}
-              >
-                {/* Outer ring glow */}
+            <div className="flex items-center justify-center gap-5">
+              {/* App icon with cinematic ring */}
+              <div className="relative">
+                {/* Pulsing outer ring */}
                 <motion.div
-                  animate={{ scale: [1, 1.08, 1], opacity: [0.3, 0.6, 0.3] }}
-                  transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+                  animate={{ scale: [1, 1.10, 1], opacity: [0.18, 0.38, 0.18] }}
+                  transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }}
                   style={{
-                    position: "absolute", inset: -6,
-                    borderRadius: 30,
-                    border: "1.5px solid rgba(212,148,74,0.15)",
+                    position: "absolute", inset: -8, borderRadius: 34,
+                    border: "1.5px solid rgba(212,148,74,0.35)",
                     pointerEvents: "none",
                   }}
                 />
-                <img
-                  src="/ايقونه%20اللعبه.jpg"
-                  alt="Unveiled Truth"
-                  onLoad={() => setLogoLoaded(true)}
-                  style={{
-                    width: "100%", height: "100%",
-                    objectFit: "cover", borderRadius: 24,
-                    opacity: logoLoaded ? 1 : 0,
-                    transition: "opacity 0.5s ease",
-                  }}
-                />
-                {/* Shimmer */}
+                {/* Second ring */}
                 <motion.div
-                  animate={{ x: ["-120%", "120%"] }}
-                  transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
+                  animate={{ scale: [1, 1.06, 1], opacity: [0.08, 0.18, 0.08] }}
+                  transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: 0.7 }}
                   style={{
-                    position: "absolute", inset: 0,
-                    background: "linear-gradient(90deg, transparent 20%, rgba(255,255,255,0.05) 50%, transparent 80%)",
+                    position: "absolute", inset: -16, borderRadius: 40,
+                    border: "1px solid rgba(212,148,74,0.15)",
                     pointerEvents: "none",
                   }}
                 />
-              </motion.div>
+                {/* Icon container */}
+                <motion.div
+                  animate={{ rotate: [0, -1.5, 1.5, -0.8, 0] }}
+                  transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
+                  style={{
+                    width: 94, height: 94, borderRadius: 26,
+                    background: "linear-gradient(145deg, rgba(212,148,74,0.16), rgba(212,148,74,0.03))",
+                    border: "1.5px solid rgba(212,148,74,0.38)",
+                    overflow: "hidden",
+                    boxShadow: "0 0 50px rgba(212,148,74,0.18), 0 0 100px rgba(212,148,74,0.07), inset 0 0 30px rgba(212,148,74,0.04)",
+                    position: "relative",
+                    display: "flex", alignItems: "center", justifyContent: "center",
+                  }}
+                >
+                  <img
+                    src="/ايقونه%20اللعبه.jpg"
+                    alt="Unveiled Truth"
+                    onLoad={() => setLogoLoaded(true)}
+                    style={{
+                      width: "100%", height: "100%", objectFit: "cover",
+                      borderRadius: 24, opacity: logoLoaded ? 1 : 0,
+                      transition: "opacity 0.55s ease",
+                    }}
+                  />
+                  {/* Shimmer sweep */}
+                  <motion.div
+                    animate={{ x: ["-130%", "130%"] }}
+                    transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+                    style={{
+                      position: "absolute", inset: 0,
+                      background: "linear-gradient(90deg, transparent 20%, rgba(255,255,255,0.06) 50%, transparent 80%)",
+                      pointerEvents: "none",
+                    }}
+                  />
+                </motion.div>
+              </div>
 
-              {/* Tutorial button with ring */}
-              <motion.div className="relative">
+              {/* Tutorial button */}
+              <div className="relative">
                 <motion.div
-                  animate={{ scale: [1, 1.05, 1], opacity: [0.3, 0.5, 0.3] }}
-                  transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
+                  animate={{ scale: [1, 1.08, 1], opacity: [0.25, 0.45, 0.25] }}
+                  transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
                   style={{
-                    position: "absolute", inset: -4,
-                    borderRadius: 18,
-                    border: "1px solid rgba(212,148,74,0.2)",
-                    pointerEvents: "none",
+                    position: "absolute", inset: -5, borderRadius: 18,
+                    border: "1px solid rgba(212,148,74,0.22)", pointerEvents: "none",
                   }}
                 />
                 <motion.button
                   whileHover={{ scale: 1.12, rotate: -8 }}
                   whileTap={{ scale: 0.85 }}
                   onClick={() => { playClick(); setShowTutorial(true); }}
+                  className="glass-panel-02 flex items-center justify-center"
                   style={{
-                    width: 52, height: 52,
-                    borderRadius: 16,
-                    background: "linear-gradient(145deg, rgba(212,148,74,0.1), rgba(212,148,74,0.02))",
-                    border: "1.5px solid rgba(212,148,74,0.28)",
-                    fontSize: 24,
-                    cursor: "pointer",
+                    width: 52, height: 52, borderRadius: 16,
+                    fontSize: 22, cursor: "pointer",
+                    border: "1.5px solid rgba(212,148,74,0.25)",
+                    boxShadow: "0 4px 18px rgba(212,148,74,0.10)",
                     color: "#D4944A",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    boxShadow: "0 4px 20px rgba(212,148,74,0.12)",
-                    transition: "all 0.2s ease",
                   }}
                   aria-label={isAr ? "الدليل التعليمي" : "Tutorial"}
                 >
                   📖
                 </motion.button>
-              </motion.div>
+              </div>
             </div>
           </motion.div>
 
-          {/* Divider with dramatic text */}
+          {/* Brand divider */}
           <motion.div
             initial={{ scaleX: 0 }}
             animate={{ scaleX: 1 }}
-            transition={{ delay: 0.2, duration: 0.7 }}
-            className="flex items-center justify-center gap-3 mb-3"
+            transition={{ delay: 0.22, duration: 0.75 }}
+            className="flex items-center justify-center gap-3 mb-2.5"
             style={{ transformOrigin: "center" }}
           >
-            <div style={{ height: 1, flex: 1, maxWidth: 80, background: "linear-gradient(90deg, transparent, rgba(212,148,74,0.25))" }} />
-            <motion.span
-              initial={{ opacity: 0, y: 4 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-              className="font-mono font-bold tracking-[0.35em]"
-              style={{ color: "#D4944A", fontSize: 9 }}
-            >
+            <div style={{ height: 1, flex: 1, maxWidth: 72, background: "linear-gradient(90deg, transparent, rgba(212,148,74,0.28))" }} />
+            <span className="font-mono font-bold neon-flicker" style={{ color: "#D4944A", fontSize: 8.5, letterSpacing: "0.38em" }}>
               {isAr ? "كشف الحقيقة" : "UNVEILED TRUTH"}
-            </motion.span>
-            <div style={{ height: 1, flex: 1, maxWidth: 80, background: "linear-gradient(270deg, transparent, rgba(212,148,74,0.25))" }} />
+            </span>
+            <div style={{ height: 1, flex: 1, maxWidth: 72, background: "linear-gradient(270deg, transparent, rgba(212,148,74,0.28))" }} />
           </motion.div>
 
-          {/* Main title with dramatic typography */}
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
+          {/* Main title */}
+          <motion.h1
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.35, duration: 0.5 }}
+            transition={{ delay: 0.32, duration: 0.55 }}
+            className="font-bold text-balance"
+            style={{ color: "#F0EBE2", fontSize: 28, lineHeight: 1.2, textShadow: "0 2px 24px rgba(0,0,0,0.55)" }}
           >
-            <h1
-              className="font-bold"
-              style={{
-                color: "#F3F4F6",
-                fontSize: 28,
-                lineHeight: 1.2,
-                textShadow: "0 2px 20px rgba(0,0,0,0.5)",
-              }}
-            >
-              {isAr ? "اختر قضيتك" : "Choose Your Case"}
-            </h1>
-          </motion.div>
+            {isAr ? "اختر قضيتك" : "Choose Your Case"}
+          </motion.h1>
 
           {/* Typewriter subtitle */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 0.45 }}
-            style={{ height: 22, marginTop: 6 }}
+            transition={{ delay: 0.42 }}
+            className="mt-2"
+            style={{ minHeight: 22 }}
           >
-            <span style={{ color: "#6B7280", fontSize: 12.5 }}>
+            <span style={{ color: "#6B6860", fontSize: 12.5, fontStyle: "italic" }}>
               {typedSubtitle}
               <motion.span
                 animate={{ opacity: [1, 0] }}
-                transition={{ duration: 0.6, repeat: Infinity }}
+                transition={{ duration: 0.65, repeat: Infinity }}
                 style={{ color: "#D4944A" }}
+                aria-hidden="true"
               >▌</motion.span>
             </span>
           </motion.div>
 
-          {/* Detective rank */}
+          {/* Detective rank / star tally */}
           <motion.div
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6 }}
+            transition={{ delay: 0.56 }}
+            className="mt-4"
           >
             {totalStars > 0 ? (
               <motion.div
-                whileHover={{ scale: 1.03 }}
-                className="inline-flex items-center gap-2 mt-4 rounded-full px-4 py-1.5"
-                style={{
-                  background: "rgba(212,148,74,0.05)",
-                  border: "1px solid rgba(212,148,74,0.18)",
-                  cursor: "default",
-                }}
+                whileHover={{ scale: 1.04 }}
+                className="inline-flex items-center gap-2.5 rounded-full px-4 py-1.5 glass-panel-01"
+                style={{ border: "1px solid rgba(212,148,74,0.18)" }}
               >
                 <motion.span
-                  animate={{ scale: [1, 1.1, 1] }}
-                  transition={{ duration: 2, repeat: Infinity }}
-                  style={{ color: "#fbbf24", fontSize: 12, letterSpacing: "0.05em" }}
+                  animate={{ scale: [1, 1.08, 1] }}
+                  transition={{ duration: 2.5, repeat: Infinity }}
+                  style={{ color: "#fbbf24", fontSize: 12, letterSpacing: "0.06em" }}
                 >
                   {"★".repeat(Math.min(totalStars, 12))}
                 </motion.span>
-                <span style={{ color: "#9CA3AF", fontSize: 10 }}>
+                <span className="font-mono" style={{ color: "#706860", fontSize: 10 }}>
                   {totalStars} {isAr ? "نجمة" : "stars"}
                 </span>
               </motion.div>
             ) : (
-              <span style={{ color: "#2A2A2A", fontSize: 10, marginTop: 12, display: "inline-block", letterSpacing: "0.06em" }}>
+              <p className="font-mono" style={{ color: "#2E2C28", fontSize: 10, letterSpacing: "0.06em" }}>
                 {isAr ? "ابدأ تحقيقك الأول" : "Begin your first investigation"}
-              </span>
+              </p>
             )}
           </motion.div>
 
-          {/* Decorative divider */}
+          {/* Horizontal rule */}
           <motion.div
             initial={{ opacity: 0, scaleX: 0 }}
             animate={{ opacity: 1, scaleX: 1 }}
-            transition={{ delay: 0.65, duration: 0.5 }}
+            transition={{ delay: 0.62, duration: 0.6 }}
             className="mx-auto mt-5"
             style={{
-              width: 120, height: 1.5, borderRadius: 999,
-              background: "linear-gradient(90deg, transparent, rgba(212,148,74,0.25), transparent)",
+              width: 110, height: 1.5, borderRadius: 999,
+              background: "linear-gradient(90deg, transparent, rgba(212,148,74,0.28), transparent)",
             }}
           />
         </motion.header>
 
         {/* ── Case Cards ── */}
-        <main className="flex-1 pb-8 space-y-4">
+        <main className="flex-1 pb-6 space-y-4" role="list">
           {cases.map((c, idx) => (
-            <CaseCard
-              key={`${c.id}-${resetKey}`}
-              caseData={c}
-              index={idx}
-              isUnlocked={isCaseUnlocked(c.id, allIds)}
-              onSelect={handleSelect}
-              language={currentLanguage}
-            />
+            <div key={`${c.id}-${resetKey}`} role="listitem">
+              <CaseCard
+                caseData={c}
+                index={idx}
+                isUnlocked={isCaseUnlocked(c.id, allIds)}
+                onSelect={handleSelect}
+                language={currentLanguage}
+                onHover={setActiveAccent}
+              />
+            </div>
           ))}
 
           {cases.length === 0 && (
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              className="text-center py-16 px-6 rounded-2xl"
-              style={{ background: "rgba(255,255,255,0.015)", border: "1px solid rgba(255,255,255,0.04)" }}
+              className="text-center py-16 px-6 rounded-2xl glass-panel-01"
             >
-              <p style={{ fontSize: 48, marginBottom: 12 }}>🗂</p>
-              <p style={{ color: "#6B7280", fontSize: 14 }}>{isAr ? "لا توجد قضايا متاحة" : "No cases available"}</p>
+              <p style={{ fontSize: 42, marginBottom: 12 }}>🗂</p>
+              <p style={{ color: "#6B6860", fontSize: 14 }}>{isAr ? "لا توجد قضايا متاحة" : "No cases available"}</p>
             </motion.div>
           )}
         </main>
@@ -779,29 +769,27 @@ export default function CaseSelectScreen({ onCaseSelect }: CaseSelectScreenProps
                 initial={{ opacity: 0, y: 10, scale: 0.95 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                transition={{ duration: 0.2 }}
-                className="rounded-2xl p-4"
-                style={{ background: "rgba(239,68,68,0.05)", border: "1px solid rgba(239,68,68,0.2)" }}
+                transition={{ duration: 0.22 }}
+                className="rounded-2xl p-4 glass-panel-01"
+                style={{ border: "1px solid rgba(224,48,76,0.22)" }}
               >
                 <p style={{ color: "#fca5a5", fontSize: 12.5, marginBottom: 14 }}>
                   {isAr ? "⚠️ هل أنت متأكد؟ كل التقدم سيُحذف!" : "⚠️ Are you sure? All progress will be lost!"}
                 </p>
                 <div className="flex gap-3 justify-center">
                   <motion.button
-                    whileHover={{ scale: 1.03 }}
-                    whileTap={{ scale: 0.93 }}
+                    whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.93 }}
                     onClick={handleResetAll}
                     className="px-5 py-2.5 rounded-xl text-xs font-bold"
-                    style={{ background: "rgba(239,68,68,0.12)", border: "1px solid rgba(239,68,68,0.4)", color: "#fca5a5", cursor: "pointer" }}
+                    style={{ background: "rgba(224,48,76,0.10)", border: "1px solid rgba(224,48,76,0.38)", color: "#fca5a5", cursor: "pointer" }}
                   >
                     {isAr ? "نعم، احذف الكل" : "Yes, Reset All"}
                   </motion.button>
                   <motion.button
-                    whileHover={{ scale: 1.03 }}
-                    whileTap={{ scale: 0.93 }}
+                    whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.93 }}
                     onClick={() => setShowResetConfirm(false)}
                     className="px-5 py-2.5 rounded-xl text-xs font-bold"
-                    style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", color: "#9CA3AF", cursor: "pointer" }}
+                    style={{ background: "rgba(255,255,255,0.025)", border: "1px solid rgba(255,255,255,0.07)", color: "#706860", cursor: "pointer" }}
                   >
                     {isAr ? "إلغاء" : "Cancel"}
                   </motion.button>
@@ -810,14 +798,11 @@ export default function CaseSelectScreen({ onCaseSelect }: CaseSelectScreenProps
             ) : (
               <motion.button
                 key="reset-btn"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                whileHover={{ scale: 1.05, color: "#ef4444" }}
-                whileTap={{ scale: 0.9 }}
+                initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+                whileHover={{ color: "#E0304C" }} whileTap={{ scale: 0.9 }}
                 onClick={() => { playClick(); setShowResetConfirm(true); }}
-                className="text-xs font-mono transition-colors"
-                style={{ color: "#333", cursor: "pointer", background: "none", border: "none" }}
+                className="font-mono transition-colors"
+                style={{ color: "#2A2826", fontSize: 10.5, cursor: "pointer", background: "none", border: "none", letterSpacing: "0.06em" }}
               >
                 {isAr ? "إعادة ضبط التقدم" : "Reset All Progress"}
               </motion.button>
@@ -825,17 +810,15 @@ export default function CaseSelectScreen({ onCaseSelect }: CaseSelectScreenProps
           </AnimatePresence>
 
           <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1 }}
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1 }}
             className="font-mono mt-4"
-            style={{ color: "#1A1A1A", fontSize: 8.5, letterSpacing: "0.12em" }}
+            style={{ color: "#1C1C1A", fontSize: 8, letterSpacing: "0.14em" }}
           >
             UNVEILED TRUTH v1.2.0
           </motion.p>
         </footer>
 
-        {/* ── Tutorial ── */}
+        {/* ── Tutorial overlay ── */}
         <AnimatePresence>
           {showTutorial && (
             <GameTutorial

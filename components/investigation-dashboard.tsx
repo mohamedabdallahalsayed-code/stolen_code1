@@ -1267,110 +1267,181 @@ export default function InvestigationDashboard({ caseId, onExitToSelect }: Inves
           </SheetContent>
         </Sheet>
 
-        {/* ── Header ── */}
+        {/* ── AAA Header ── */}
         <header
-          className="flex items-center justify-between px-4 py-2.5 flex-shrink-0"
-          style={{
-            background: "linear-gradient(180deg, var(--noir-bg-alt, #2A2018), rgba(22,16,12,0.95))",
-            borderBottom: "1px solid var(--noir-border, rgba(245,166,35,0.25))",
-            zIndex: 30,
-            backdropFilter: "blur(8px)",
-            WebkitBackdropFilter: "blur(8px)",
-          }}
+          className="flex items-center justify-between px-4 py-3 flex-shrink-0 dashboard-header"
+          style={{ zIndex: 30 }}
         >
+          {/* Left cluster: settings + score */}
           <div className="flex items-center gap-3">
+            {/* Settings button */}
             <motion.button
-              whileHover={{ scale: 1.05, background: "rgba(255,255,255,0.08)" }}
-              whileTap={{ scale: 0.88 }}
+              whileHover={{ scale: 1.06, boxShadow: "0 0 20px rgba(212,148,74,0.18)" }}
+              whileTap={{ scale: 0.86 }}
               onClick={() => { playClick(); setSettingsOpen(true); }}
-              className="flex items-center justify-center rounded-xl transition-colors"
+              className="flex items-center justify-center rounded-[14px] glass-panel-02 transition-shadow"
               style={{
-                width: 46, height: 46,
-                background: "var(--noir-ghost, rgba(255,255,255,0.04))",
-                border: "1px solid var(--noir-border, rgba(245,166,35,0.25))",
-                color: "var(--noir-accent, #D4944A)", cursor: "pointer", position: "relative",
+                width: 44, height: 44,
+                border: "1px solid rgba(212,148,74,0.22)",
+                color: "#D4944A", cursor: "pointer", position: "relative",
+                flexShrink: 0,
               }}
               aria-label={t("settings_title")}
             >
-              ⚙️
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                <circle cx="9" cy="9" r="2.2" stroke="#D4944A" strokeWidth="1.4"/>
+                <path d="M9 1.5v1.5M9 15v1.5M1.5 9H3M15 9h1.5M3.6 3.6l1.1 1.1M13.3 13.3l1.1 1.1M3.6 14.4l1.1-1.1M13.3 4.7l1.1-1.1"
+                  stroke="#D4944A" strokeWidth="1.3" strokeLinecap="round"/>
+              </svg>
               {showTutorialBadge && (
                 <motion.span
-                  animate={{ scale: [1, 1.3, 1] }}
-                  transition={{ duration: 1.5, repeat: Infinity }}
-                  style={{ position: "absolute", top: -2, right: -2, width: 10, height: 10, borderRadius: "50%", background: "#ef4444", border: "2px solid var(--noir-bg-alt, #2A2018)" }}
+                  animate={{ scale: [1, 1.4, 1], opacity: [1, 0.7, 1] }}
+                  transition={{ duration: 1.8, repeat: Infinity }}
+                  style={{
+                    position: "absolute", top: -3, right: -3, width: 10, height: 10,
+                    borderRadius: "50%", background: "#E0304C",
+                    border: "1.5px solid rgba(4,4,8,0.95)",
+                    boxShadow: "0 0 8px rgba(224,48,76,0.55)",
+                  }}
                 />
               )}
             </motion.button>
-            <div className="flex flex-col items-start">
-              <div className="flex items-baseline gap-1.5">
-                <span className="font-mono font-bold" style={{ color: "var(--noir-accent, #D4944A)", fontSize: 15 }}>
+
+            {/* Score + timer cluster */}
+            <div className="flex flex-col items-start gap-0.5">
+              {/* Score value */}
+              <motion.div
+                key={score}
+                initial={{ y: -4, opacity: 0.6 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ duration: 0.22 }}
+                className="flex items-baseline gap-1"
+              >
+                <span className="font-mono font-black" style={{ color: "#D4944A", fontSize: 17, letterSpacing: "-0.01em", lineHeight: 1 }}>
                   {score.toString().padStart(4, "0")}
                 </span>
-                <span style={{ color: "#6B7280", fontSize: 8 }}>pts</span>
-              </div>
-              <div className="flex items-center gap-2 mt-0.5">
+                <span className="font-mono" style={{ color: "rgba(212,148,74,0.42)", fontSize: 7.5, letterSpacing: "0.08em" }}>
+                  {isAr ? "نق" : "PTS"}
+                </span>
+              </motion.div>
+
+              {/* Timer + accusations row */}
+              <div className="flex items-center gap-3">
                 <motion.span
-                  animate={timerIsUrgent && !gameResult ? { color: ["#ef4444", "#fca5a5", "#ef4444"] } : {}}
-                  transition={{ duration: 1.5, repeat: Infinity }}
+                  animate={timerIsUrgent && !gameResult ? { color: ["#E0304C", "#FF4D6A", "#E0304C"] } : {}}
+                  transition={{ duration: 1.2, repeat: Infinity }}
                   className="font-mono"
-                  style={{ color: timerIsUrgent && !gameResult ? "#ef4444" : "var(--noir-text-muted, #6B7280)", fontSize: 9, fontWeight: timerIsUrgent ? 700 : 400 }}
+                  style={{ color: timerIsUrgent && !gameResult ? "#E0304C" : "rgba(176,172,164,0.38)", fontSize: 9.5, fontWeight: timerIsUrgent ? 700 : 400, letterSpacing: "0.04em" }}
                 >
-                  ⏱ {formatTime(elapsedSeconds)}
+                  {timerIsUrgent ? "⚡" : "◷"} {formatTime(elapsedSeconds)}
                 </motion.span>
-                <span className="font-mono" style={{ color: accusationsRemaining <= 1 ? "#ef4444" : "var(--noir-text-muted, #6B7280)", fontSize: 9 }}>
-                  ⚖️ ×{accusationsRemaining}
+                <span className="font-mono" style={{
+                  color: accusationsRemaining <= 1 ? "rgba(224,48,76,0.80)" : "rgba(176,172,164,0.38)",
+                  fontSize: 9.5, letterSpacing: "0.03em",
+                }}>
+                  ⚖ ×{accusationsRemaining}
                 </span>
               </div>
             </div>
           </div>
 
-          <div dir={isAr ? "rtl" : "ltr"} className="text-right">
-            <h1 className="font-semibold tracking-tight text-balance" style={{ color: "var(--noir-text, #F3F4F6)", fontSize: 14, lineHeight: 1.2 }}>
-              {isAr ? CASE?.meta?.title : (CASE?.meta?.title_en || CASE?.meta?.title)}
-            </h1>
-            <div className="flex items-center gap-2 justify-end mt-0.5">
-              <span className="font-mono" style={{ color: "#6B7280", fontSize: 7.5, letterSpacing: "0.08em" }}>
-                {isAr ? (casesFile as unknown as CasesFile)?.game_meta?.name : (casesFile as unknown as CasesFile)?.game_meta?.name_en}
-              </span>
-              <span style={{ color: "#4B5563", fontSize: 6 }}>•</span>
-              <span style={{ color: "var(--noir-accent, #D4944A)", fontSize: 6.5, gap: 1, display: "flex", alignItems: "center" }}>
-                {Array.from({ length: 4 }).map((_, i) => (
-                  <span key={i} style={{ color: i < (CASE?.meta?.difficulty_score ?? 1) ? "var(--noir-accent, #D4944A)" : "rgba(255,255,255,0.08)" }}>
-                    ●
-                  </span>
-                ))}
-              </span>
+          {/* Right cluster: case title + scratchpad */}
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div dir={isAr ? "rtl" : "ltr"} className="text-right min-w-0">
+              <h1 className="font-semibold tracking-tight text-balance leading-tight truncate" style={{ color: "#F0EBE2", fontSize: 13.5, maxWidth: 148 }}>
+                {isAr ? CASE?.meta?.title : (CASE?.meta?.title_en || CASE?.meta?.title)}
+              </h1>
+              {/* Difficulty pips */}
+              <div className="flex items-center gap-1.5 justify-end mt-0.5">
+                <span className="font-mono" style={{ color: "rgba(176,172,164,0.28)", fontSize: 7.5, letterSpacing: "0.08em" }}>
+                  {isAr ? "الصعوبة" : "DIFF"}
+                </span>
+                <div className="flex items-center gap-0.5">
+                  {Array.from({ length: 4 }).map((_, i) => (
+                    <motion.span
+                      key={i}
+                      animate={i < (CASE?.meta?.difficulty_score ?? 1) ? { opacity: [0.6, 1, 0.6] } : {}}
+                      transition={{ duration: 2 + i * 0.5, repeat: Infinity, delay: i * 0.3 }}
+                      style={{
+                        width: 4, height: 4, borderRadius: "50%", display: "inline-block",
+                        background: i < (CASE?.meta?.difficulty_score ?? 1)
+                          ? "radial-gradient(circle, #EDAA5C, #D4944A)"
+                          : "rgba(255,255,255,0.06)",
+                        boxShadow: i < (CASE?.meta?.difficulty_score ?? 1) ? "0 0 4px rgba(212,148,74,0.50)" : "none",
+                      }}
+                    />
+                  ))}
+                </div>
+              </div>
             </div>
+
+            {/* Scratchpad quick-access */}
+            <motion.button
+              whileHover={{ scale: 1.06, boxShadow: "0 0 16px rgba(212,148,74,0.14)" }}
+              whileTap={{ scale: 0.86 }}
+              onClick={() => { playClick(); setScratchpadOpen(true); }}
+              className="flex items-center justify-center rounded-[14px] glass-panel-02 flex-shrink-0"
+              style={{ width: 44, height: 44, border: "1px solid rgba(212,148,74,0.18)", cursor: "pointer" }}
+              aria-label={t("scratchpad_title")}
+            >
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <rect x="2" y="2" width="12" height="12" rx="2.5" stroke="#D4944A" strokeWidth="1.3" strokeOpacity="0.75"/>
+                <path d="M5 5.5h6M5 8h6M5 10.5h4" stroke="#D4944A" strokeWidth="1.2" strokeLinecap="round" strokeOpacity="0.65"/>
+              </svg>
+            </motion.button>
           </div>
         </header>
 
-        {/* Progress bar */}
-        <div className="flex-shrink-0 px-4 py-2 border-b"
-          style={{ background: "var(--noir-bg-alt, #16100C)", borderColor: "var(--noir-border, rgba(245,166,35,0.15))", zIndex: 25 }}
+        {/* ── AAA Progress bar ── */}
+        <div
+          className="flex-shrink-0 px-4 py-2"
+          style={{
+            background: "linear-gradient(180deg, rgba(4,4,8,0.97) 0%, rgba(4,4,8,0.94) 100%)",
+            borderBottom: "1px solid rgba(255,255,255,0.03)",
+            zIndex: 25,
+          }}
           dir={isAr ? "rtl" : "ltr"}
         >
-          <div className="flex items-center justify-between mb-1.5">
-            <span className="text-[11px] font-medium" style={{ color: "var(--noir-text-muted, #9CA3AF)" }}>
-              {isAr ? "رتبة المحقق:" : "Detective Rank:"}{" "}
-              <span className="text-[11px] font-bold" style={{ color: "var(--noir-accent, #D4944A)" }}>
+          {/* Label row */}
+          <div className="flex items-center justify-between mb-2">
+            <span className="font-mono" style={{ color: "rgba(176,172,164,0.45)", fontSize: 9, letterSpacing: "0.10em" }}>
+              {isAr ? "رتبة:" : "RANK:"}{"  "}
+              <span className="font-bold" style={{ color: "#D4944A" }}>
                 {getDetectiveTitle(score >= 1100 ? 3 : score >= 850 ? 2 : 1, currentLanguage)}
               </span>
             </span>
-            <span className="font-mono text-xs font-bold" style={{ color: "var(--noir-accent, #D4944A)" }}>
-              {isAr ? `اكتمل: ${progressPct}%` : `Resolved: ${progressPct}%`}
-            </span>
+            <motion.span
+              key={progressPct}
+              initial={{ opacity: 0, y: -4 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="font-mono font-black"
+              style={{ color: progressPct >= 80 ? "#22c55e" : "#D4944A", fontSize: 10.5, letterSpacing: "0.06em" }}
+            >
+              {progressPct}%
+            </motion.span>
           </div>
-          <div className="w-full bg-black/50 rounded-full h-2 overflow-hidden border border-white/5">
-            <div className="h-full bg-gradient-to-r from-[#D97706] to-[#D4944A] rounded-full transition-[width] duration-700 ease-out"
-              style={{ width: `${progressPct}%` }} />
+          {/* Track */}
+          <div className="w-full rounded-full relative" style={{ height: 4, background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.03)" }}>
+            <motion.div
+              className="h-full rounded-full progress-bar-neon"
+              animate={{ width: `${progressPct}%` }}
+              transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+              style={{
+                background: progressPct >= 80
+                  ? "linear-gradient(90deg, #22c55e, #4ade80)"
+                  : "linear-gradient(90deg, #AA7030, #D4944A, #EDAA5C)",
+                boxShadow: `0 0 8px ${progressPct >= 80 ? "rgba(34,197,94,0.40)" : "rgba(212,148,74,0.40)"}`,
+              }}
+            />
           </div>
         </div>
 
-        {/* Tab bar */}
-        <nav className="flex flex-shrink-0 overflow-x-auto snap-x flex-nowrap"
+        {/* ── AAA Tab bar ── */}
+        <nav
+          className="flex flex-shrink-0 overflow-x-auto snap-x flex-nowrap"
           style={{
-            background: "linear-gradient(180deg, var(--noir-bg-alt, #16100C), rgba(22,16,12,0.9))",
-            borderBottom: "1px solid var(--noir-border, rgba(245,166,35,0.2))",
+            background: "linear-gradient(180deg, rgba(4,4,8,0.98) 0%, rgba(6,6,12,0.97) 100%)",
+            borderBottom: "1px solid rgba(212,148,74,0.10)",
             zIndex: 30,
             scrollbarWidth: "none",
             WebkitOverflowScrolling: "touch",
@@ -1380,49 +1451,84 @@ export default function InvestigationDashboard({ caseId, onExitToSelect }: Inves
           {TABS.map((tItem) => {
             const active = tab === tItem.id;
             return (
-              <motion.button key={tItem.id} role="tab" aria-selected={active}
-                whileTap={{ scale: 0.92 }}
-                whileHover={{ color: active ? "var(--noir-accent, #D4944A)" : "#9CA3AF" }}
+              <motion.button
+                key={tItem.id}
+                role="tab"
+                aria-selected={active}
+                whileTap={{ scale: 0.90 }}
                 onClick={() => { playClick(); setTab(tItem.id); setActiveSuspectId(null); }}
-                className="flex-shrink-0 flex flex-col items-center justify-center gap-0.5 snap-center"
+                className="flex-shrink-0 flex flex-col items-center justify-center gap-0.5 snap-center relative"
                 style={{
-                  minWidth: "76px",
+                  minWidth: "72px",
                   flex: "1 1 auto",
-                  minHeight: 48,
-                  background: "none",
+                  minHeight: 50,
+                  background: active ? "rgba(212,148,74,0.04)" : "none",
                   border: "none",
-                  color: active ? "var(--noir-accent, #D4944A)" : "var(--noir-text-muted, #6B7280)",
+                  color: active ? "#D4944A" : "rgba(176,172,164,0.38)",
                   cursor: "pointer",
-                  position: "relative",
-                  transition: "color 0.2s ease",
+                  transition: "color 0.22s ease, background 0.22s ease",
                 }}
               >
-                {/* Animated active indicator */}
+                {/* Active tab glow spotlight */}
+                {active && (
+                  <motion.div
+                    layoutId="tab-glow"
+                    transition={{ type: "spring", stiffness: 400, damping: 28 }}
+                    style={{
+                      position: "absolute", inset: 0,
+                      background: "linear-gradient(180deg, rgba(212,148,74,0.06) 0%, transparent 100%)",
+                      pointerEvents: "none",
+                    }}
+                  />
+                )}
+                {/* Bottom indicator */}
                 {active && (
                   <motion.div
                     layoutId="tab-indicator"
-                    transition={{ type: "spring", stiffness: 300, damping: 25 }}
-                    className="absolute bottom-0 left-2 right-2"
-                    style={{ height: 2.5, borderRadius: "2px 2px 0 0", background: "linear-gradient(90deg, #D4944A, #fbbf24, #D4944A)" }}
+                    transition={{ type: "spring", stiffness: 400, damping: 28 }}
+                    style={{
+                      position: "absolute", bottom: 0,
+                      left: 8, right: 8, height: 2,
+                      borderRadius: "2px 2px 0 0",
+                      background: "linear-gradient(90deg, transparent, #D4944A, transparent)",
+                      boxShadow: "0 0 8px rgba(212,148,74,0.50)",
+                    }}
                   />
                 )}
-                <span style={{ fontSize: 15, opacity: active ? 1 : 0.5 }} aria-hidden="true">{tItem.icon}</span>
-                <span style={{ fontSize: 9, fontWeight: active ? 700 : 400, letterSpacing: active ? "0.04em" : "normal" }}>
+
+                {/* Icon */}
+                <motion.span
+                  animate={active ? { scale: [1, 1.12, 1] } : {}}
+                  transition={{ duration: 0.35, ease: [0.34, 1.56, 0.64, 1] }}
+                  style={{ fontSize: 15, opacity: active ? 1 : 0.38, filter: active ? "drop-shadow(0 0 4px rgba(212,148,74,0.55))" : "none" }}
+                  aria-hidden="true"
+                >
+                  {tItem.icon}
+                </motion.span>
+
+                {/* Label */}
+                <span
+                  className="font-mono"
+                  style={{ fontSize: 8.5, fontWeight: active ? 700 : 400, letterSpacing: active ? "0.05em" : "0.02em", lineHeight: 1 }}
+                >
                   {t(`tab_${tItem.id}`)}
                 </span>
+
+                {/* Evidence count badge */}
                 {(tItem.id === "notebook" && EVIDENCE.length > 0) && (
                   <motion.span
                     key={collectedIds.size}
-                    initial={{ scale: 1.5 }}
-                    animate={{ scale: 1 }}
+                    initial={{ scale: 1.6, opacity: 0.5 }}
+                    animate={{ scale: 1, opacity: 1 }}
                     transition={{ type: "spring", stiffness: 500, damping: 18 }}
                     style={{
-                      position: "absolute", top: 1,
-                      [isAr ? "left" : "right"]: 10,
-                      background: "linear-gradient(135deg, var(--noir-accent, #D4944A), #fbbf24)",
-                      color: "#000", borderRadius: 999, fontSize: 7, fontWeight: 800,
-                      padding: "1px 5px", minWidth: 17, textAlign: "center", lineHeight: "14px",
-                      boxShadow: "0 2px 8px rgba(212,148,74,0.35)",
+                      position: "absolute", top: 3,
+                      [isAr ? "left" : "right"]: 8,
+                      background: "linear-gradient(135deg, #D4944A, #EDAA5C)",
+                      color: "#020205",
+                      borderRadius: 999, fontSize: 7, fontWeight: 900,
+                      padding: "1px 4.5px", minWidth: 16, textAlign: "center", lineHeight: "14px",
+                      boxShadow: "0 2px 8px rgba(212,148,74,0.45)",
                     }}
                   >
                     {collectedIds.size}

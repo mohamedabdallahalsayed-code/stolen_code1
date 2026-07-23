@@ -619,7 +619,7 @@ h1, h2, h3, h4, .font-serif {
 
 /* ═══════════════════════════════════════════════════════════════════════════
    DEPTH SHADOW SYSTEM (3-layer spatial depth)
-═══════════════════════════════════════════════════════════════════════════ */
+════════════════════════════════════════════════════════════════════════��══ */
 .depth-01 { box-shadow: 0 2px 8px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,255,255,0.025); }
 .depth-02 { box-shadow: 0 8px 32px rgba(0,0,0,0.65), 0 2px 8px rgba(0,0,0,0.45), 0 0 0 1px rgba(212,148,74,0.07); }
 .depth-03 { box-shadow: 0 24px 64px rgba(0,0,0,0.88), 0 8px 24px rgba(0,0,0,0.65), 0 0 64px rgba(212,148,74,0.05), 0 0 0 1px rgba(212,148,74,0.11); }
@@ -783,3 +783,137 @@ h1, h2, h3, h4, .font-serif {
 ::-webkit-scrollbar-thumb { background: rgba(212,148,74,0.22); border-radius: 2px; }
 ::-webkit-scrollbar-thumb:hover { background: rgba(212,148,74,0.48); }
 * { scrollbar-width: thin; scrollbar-color: rgba(212,148,74,0.22) transparent; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   DESK LAMP GLOW — atmospheric top spotlight
+═══════════════════════════════════════════════════════════════════════════ */
+@keyframes lampPulse {
+  0%, 100% { opacity: 0.55; transform: translateX(-50%) scale(1); }
+  50%       { opacity: 0.78; transform: translateX(-50%) scale(1.04); }
+}
+
+.desk-lamp-glow {
+  position: fixed;
+  top: -15vh;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 130vw;
+  height: 100vh;
+  background: radial-gradient(
+    ellipse 50% 38% at 50% 0%,
+    rgba(212,148,74,0.06) 0%,
+    rgba(180,120,50,0.028) 32%,
+    transparent 68%
+  );
+  pointer-events: none;
+  z-index: 2;
+  animation: lampPulse 7.5s ease-in-out infinite;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SCROLL HELPERS
+═══════════════════════════════════════════════════════════════════════════ */
+.noir-scroll-contain {
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   CASE SELECT — ATMOSPHERIC GRID WATERMARK
+═══════════════════════════════════════════════════════════════════════════ */
+.void-grid {
+  background-image:
+    linear-gradient(rgba(212,148,74,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(212,148,74,0.025) 1px, transparent 1px);
+  background-size: 52px 52px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   INVESTIGATION DASHBOARD — HEADER GLASS
+═══════════════════════════════════════════════════════════════════════════ */
+.dashboard-header {
+  background: linear-gradient(180deg,
+    rgba(6,6,10,0.98) 0%,
+    rgba(4,4,8,0.96) 100%);
+  backdrop-filter: blur(24px) saturate(1.6);
+  -webkit-backdrop-filter: blur(24px) saturate(1.6);
+  border-bottom: 1px solid rgba(212,148,74,0.14);
+  box-shadow: 0 1px 0 rgba(255,255,255,0.03) inset, 0 4px 32px rgba(0,0,0,0.55);
+}
+
+.tab-glow-active {
+  color: #D4944A;
+  text-shadow: 0 0 12px rgba(212,148,74,0.60), 0 0 28px rgba(212,148,74,0.25);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   NEON TEXT GLOWS
+═══════════════════════════════════════════════════════════════════════════ */
+.neon-amber-text {
+  color: #D4944A;
+  text-shadow:
+    0 0 6px rgba(212,148,74,0.80),
+    0 0 20px rgba(212,148,74,0.40),
+    0 0 40px rgba(212,148,74,0.18);
+}
+
+.neon-cyan-text {
+  color: #2ABAC8;
+  text-shadow:
+    0 0 6px rgba(42,186,200,0.80),
+    0 0 20px rgba(42,186,200,0.40),
+    0 0 40px rgba(42,186,200,0.18);
+}
+
+/* ── Progress bar neon tip ── */
+.progress-bar-neon {
+  position: relative;
+  overflow: visible;
+}
+.progress-bar-neon::after {
+  content: '';
+  position: absolute;
+  right: 0; top: -1px;
+  width: 6px; height: 5px;
+  border-radius: 50%;
+  background: #EDAA5C;
+  box-shadow: 0 0 8px #EDAA5C, 0 0 16px rgba(212,148,74,0.60);
+}
+
+/* ── Status badge ── */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 8.5px;
+  font-weight: 700;
+  font-family: var(--font-mono-family);
+  letter-spacing: 0.07em;
+  border: 1px solid;
+  text-transform: uppercase;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SELECTION + FOCUS
+═══════════════════════════════════════════════════════════════════════════ */
+::selection {
+  background: rgba(212,148,74,0.22);
+  color: #F0EBE2;
+}
+
+:focus-visible {
+  outline: 1.5px solid rgba(212,148,74,0.55);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   REDUCED MOTION
+═══════════════════════════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  .film-grain, .dust-mote, .venetian-shadow,
+  .desk-lamp-glow, .amber-pulse, .neon-flicker,
+  .evidence-thread-animated, .evidence-thread-glow { animation: none !important; }
+}
